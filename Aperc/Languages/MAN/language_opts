@@ -11,7 +11,7 @@ preprocess_only_flag
 link_flags              
 debugger                
 debugger_backtrace_cmd  
-run_prefix              man
+run_prefix              man -l
 upload_prefix           
 executable_name         \fn
 executable_source       Standard Output
