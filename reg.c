@@ -33,7 +33,7 @@
 void    _reg(opt_t *options)
 
 {
-    win_t  *win;
+    tw_win_t  *win;
     char    *buttons[2] = OK_BUTTON,
 	    title[80],
 	    *p;

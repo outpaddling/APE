@@ -37,26 +37,26 @@ int
 main (void)
 
 {
-    term_t  *term;
+    tw_term_t  *term;
     
-    term = init_term(stdin,stdout,stderr,NULL,0);
-    traw_mode(term);
+    term = tw_init_term(stdin,stdout,stderr,NULL,0);
+    tw_traw_mode(term);
 
     pause(term,NORMAL);
     show_chars(term,NORMAL);
-    if ( THAS_ACS(term) )
+    if ( TW_THAS_ACS(term) )
     {
 	pause(term,ALT);
 	show_chars(term,ALT);
     }
-    tset_startup_tty(term);
-    tset_modes(term,NORMAL_MODE);
+    tw_tset_startup_tty(term);
+    tw_tset_modes(term,TW_MODE_NORMAL);
     return 0;
 }
 
 
 void 
-show_chars (term_t *term, charmode_t mode)
+show_chars (tw_term_t *term, charmode_t mode)
 
 {
     unsigned int     c,i;
@@ -71,8 +71,8 @@ show_chars (term_t *term, charmode_t mode)
     names[132]=names[133]=names[144]=" ";
 
     for (i=0; i<4; ++i)
-	tprintf(term,"Oct Dec Hex Char   ");
-    tputs(term,"\n\r");
+	tw_tprintf(term,"Oct Dec Hex Char   ");
+    tw_tputs(term,"\n\r");
     
     for (c=0; c<64; ++c)
     {
@@ -80,25 +80,25 @@ show_chars (term_t *term, charmode_t mode)
 	{
 	    ch = c + i;
 	    if ( (ch < 32) || (ch == 127) || (ch == 132) || (ch == 133) || (ch == 144) )
-		tprintf(term,"%03o %3u %02X  %-3s    ",ch,ch,ch,names[ch]);
+		tw_tprintf(term,"%03o %3u %02X  %-3s    ",ch,ch,ch,names[ch]);
 	    else
 	    switch(mode)
 	    {
 		case    NORMAL:
-		    tprintf(term,"%03o %3u %02X  '%c'    ",ch,ch,ch,ch);
+		    tw_tprintf(term,"%03o %3u %02X  '%c'    ",ch,ch,ch,ch);
 		    break;
 		case    ALT:
-		    tprintf(term,"%03o %3u %02X  '",ch,ch,ch);
-		    tset_modes(term,ACS_MODE);
-		    tputc(term,ch);
-		    tset_modes(term,NORMAL_MODE);
-		    tprintf(term,"'    ");
+		    tw_tprintf(term,"%03o %3u %02X  '",ch,ch,ch);
+		    tw_tset_modes(term,TW_MODE_ACS);
+		    tw_tputc(term,ch);
+		    tw_tset_modes(term,TW_MODE_NORMAL);
+		    tw_tprintf(term,"'    ");
 		    break;
 		default:
 		    break;
 	    }
 	}
-	tputs(term,"\n\r");
+	tw_tputs(term,"\n\r");
 	if ( (c+1) % 23 == 0 )
 	    pause(term,mode);
     }
@@ -107,19 +107,19 @@ show_chars (term_t *term, charmode_t mode)
 
 
 void 
-pause (term_t *term, int mode)
+pause (tw_term_t *term, int mode)
 
 {
     int     ch;
     char    seq[20],
 	    *msg[2]={"Standard character set", "Alternate character set"};
     
-    tprintf(term,"%s: *** Press any key to continue ***\r",msg[mode]);
-    TFLUSH_OUT(term);
-    ch = tgetseq(term,seq,19);
+    tw_tprintf(term,"%s: *** Press any key to continue ***\r",msg[mode]);
+    TW_TFLUSH_OUT(term);
+    ch = tw_tgetseq(term,seq,19);
     if ( (ch == 'q') || (ch == 'Q') )
     {
-	tset_modes(term,NORMAL_MODE);
+	tw_tset_modes(term,TW_MODE_NORMAL);
 	exit(0);
     }
 }

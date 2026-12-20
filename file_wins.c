@@ -46,7 +46,7 @@ void
 update_win (file_t *file, opt_t *options, buff_t *cut_buff)
 
 {
-    win_t   *text = file->text;
+    tw_win_t   *text = file->text;
     int     line, l;
 
     /* Redraw - check for marked area and highlight if necessary */
@@ -76,7 +76,7 @@ update_line (file_t *file, opt_t *options, buff_t *cut_buff, size_t line, int st
 	    area=0;
     int     in_pattern = FALSE;
     char    *p, *endp;
-    win_t   *text = file->text;
+    tw_win_t   *text = file->text;
     char    *end_pattern = NULL;
     size_t  line1,line2;
     buff_len_t   col1,col2;
@@ -170,17 +170,17 @@ void
 set_color (file_t *file, int no_color, int fg, int bg)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     
-    if ( TCOLOR_TERM(Terminal) && !no_color )
+    if ( TW_TCOLOR_TERM(Terminal) && !no_color )
     {
 	tw_set_foreground(file->window,fg);
 	tw_set_background(file->window,bg);
     }
     else
     {
-	tw_set_foreground(file->window,WHITE);
-	tw_set_background(file->window,BLACK);
+	tw_set_foreground(file->window,TW_WHITE);
+	tw_set_background(file->window,TW_BLACK);
     }
 }
 
@@ -193,7 +193,7 @@ void
 edit_border (file_t *file, opt_t *options)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     int     c, edit_border, top_right, name_len, left_tee, right_tee;
     char    full_path[FULL_PATH_MAX+10+1];
     
@@ -206,10 +206,10 @@ edit_border (file_t *file, opt_t *options)
     }
     else
     {
-	edit_border = ACS_HLINE(Terminal);
-	top_right = ACS_URCORNER(Terminal);
-	left_tee = ACS_LTEE(Terminal);
-	right_tee = ACS_RTEE(Terminal);
+	edit_border = TW_ACS_HLINE(Terminal);
+	top_right = TW_ACS_URCORNER(Terminal);
+	left_tee = TW_ACS_LTEE(Terminal);
+	right_tee = TW_ACS_RTEE(Terminal);
     }
     
     if ( strcmp(file->cwd,"/") == 0 )
@@ -224,34 +224,34 @@ edit_border (file_t *file, opt_t *options)
     tw_move_to(file->window, 0, 0);
     set_color(file,MONO_MODE(options),options->text_fg,options->text_bg);
     if ( !options->no_acs )
-	TW_SET_MODES(file->window,ACS_MODE);
+	TW_SET_MODES(file->window,TW_MODE_ACS);
     for (c = 0; c < TW_CENTER_STRING_COL(file->window,full_path); ++c)
 	tw_putc(file->window, edit_border);
     tw_putc(file->window,right_tee);
     
     /* Draw name */
     if ( !options->no_acs )
-	TW_SET_MODES(file->window,NORMAL_MODE);
-    if ( TCOLOR_TERM(Terminal) && !MONO_MODE(options) )
+	TW_SET_MODES(file->window,TW_MODE_NORMAL);
+    if ( TW_TCOLOR_TERM(Terminal) && !MONO_MODE(options) )
     {
 	tw_set_foreground(file->window,options->title_fg);
 	tw_set_background(file->window,options->title_bg);
     }
     else
     {
-	if ( THAS_REVERSE_MODE(Terminal) )
-	    TW_SET_MODES(file->window,REVERSE_MODE|BOLD_MODE);
+	if ( TW_THAS_REVERSE_MODE(Terminal) )
+	    TW_SET_MODES(file->window,TW_MODE_REVERSE|TW_MODE_BOLD);
 	else
-	    TW_SET_MODES(file->window,STANDOUT_MODE|BOLD_MODE);
+	    TW_SET_MODES(file->window,TW_MODE_STANDOUT|TW_MODE_BOLD);
     }
     tw_puts(file->window,full_path);
     
     /* Draw border right of name */
     set_color(file,MONO_MODE(options),options->text_fg,options->text_bg);
     if ( !options->no_acs )
-	TW_SET_MODES(file->window,ACS_MODE);
+	TW_SET_MODES(file->window,TW_MODE_ACS);
     else
-	TW_SET_MODES(file->window,NORMAL_MODE);
+	TW_SET_MODES(file->window,TW_MODE_NORMAL);
     tw_putc(file->window,left_tee);
     for (c+=name_len+2; c < TW_COLS(file->window)-1; ++c)
 	tw_putc(file->window, edit_border);
@@ -262,11 +262,11 @@ edit_border (file_t *file, opt_t *options)
     else
 	tw_putc(file->window,edit_border);
     if ( !options->no_acs )
-	TW_SET_MODES(file->window,NORMAL_MODE);
+	TW_SET_MODES(file->window,TW_MODE_NORMAL);
 
     /* Restore normal colors */
-    if ( !TCOLOR_TERM(Terminal) || MONO_MODE(options) )
-	TW_SET_MODES(file->window,NORMAL_MODE);
+    if ( !TW_TCOLOR_TERM(Terminal) || MONO_MODE(options) )
+	TW_SET_MODES(file->window,TW_MODE_NORMAL);
 
     if ( options->scroll_bars_at_startup )
     {
@@ -276,15 +276,15 @@ edit_border (file_t *file, opt_t *options)
 	
 	/* Draw lower right corner to connect scroll bars */
 	tw_move_to(file->window,TW_LINES(file->window)-1,TW_COLS(file->window)-1);
-	tw_set_foreground(file->window,WHITE);
-	tw_set_background(file->window,BLACK);
+	tw_set_foreground(file->window,TW_WHITE);
+	tw_set_background(file->window,TW_BLACK);
 	if ( options->no_acs )
 	    tw_putc(file->window,options->border.lower_right);
 	else
 	{
-	    TW_SET_MODES(file->window,ACS_MODE);
-	    tw_putc(file->window,ACS_LRCORNER(Terminal));
-	    TW_SET_MODES(file->window,NORMAL_MODE);
+	    TW_SET_MODES(file->window,TW_MODE_ACS);
+	    tw_putc(file->window,TW_ACS_LRCORNER(Terminal));
+	    TW_SET_MODES(file->window,TW_MODE_NORMAL);
 	}
 	set_colors(file,options);
     }
@@ -511,7 +511,7 @@ void
 merge_file (file_t *file, char *path_name, opt_t *options, buff_t *cut_buff)
 
 {
-    extern win_t    *Swin;
+    extern tw_win_t    *Swin;
     int     len, l, curline;
     FILE   *fp;
     char    temp[MAX_LINE_LEN + 1] = "";
@@ -576,7 +576,7 @@ more_lines (file_t *file)
 }
 
 
-int     ape_putc(win_t *text,int ch)
+int     ape_putc(tw_win_t *text,int ch)
 
 {
     switch(ch)

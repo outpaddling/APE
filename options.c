@@ -40,14 +40,14 @@
 #include "protos.h"
 
 
-int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,event_t *event)
+int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,tw_event_t *event)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     int     ch, save=1, start_row = 1,
             max_files = options->max_files,
             old_no_color = MONO_MODE(options);
-    win_t  *options_pop;
+    tw_win_t  *options_pop;
     opt_t   old_options;
     lang_t   old_lang;
     char    /* *buttons[3] = YES_NO_BUTTONS, */
@@ -81,11 +81,11 @@ int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,even
         {
             redraw_screen(options,file+af,cut_buff);
             //sprintw(2,50,"Loading options... %d",options->no_acs);
-            //tgetc(Terminal);
+            //tw_tgetc(Terminal);
             if ( load_options(APERC,options) != CANT_LOAD )
                 stat_mesg("Options have changed - reloaded.");
             //sprintw(2,50,"Loaded options... %d",options->no_acs);
-            //tgetc(Terminal);
+            //tw_tgetc(Terminal);
             redraw_globals(options,old_no_color);
             /* FIXME: Crashes program if scroll_bar is off and 
               vscroll_bar == NULL */
@@ -105,8 +105,8 @@ int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,even
                      options->no_acs, MONO_MODE(options),
                      options->menu_fg, options->menu_bg,
                      options->menu_hl_fg, options->menu_hl_bg);
-    tw_set_win_attr(options_pop,REVERSE_MODE,options->menu_fg,options->menu_bg,
-                    BOLD_MODE,options->menu_hl_fg,options->menu_hl_bg);
+    tw_set_win_attr(options_pop,TW_MODE_REVERSE,options->menu_fg,options->menu_bg,
+                    TW_MODE_BOLD,options->menu_hl_fg,options->menu_hl_bg);
     
     /* Get selection from pop-down menu */
     ch = tw_get_item(options_pop, options_text, event, &start_row,
@@ -205,7 +205,7 @@ int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,even
 void    redraw_globals(opt_t *options, int old_no_color)
 
 {
-    extern win_t   *Swin, *Bar_win;
+    extern tw_win_t   *Swin, *Bar_win;
     
     /* Check for changes to color options */
     if ( MONO_MODE(options) != old_no_color )
@@ -232,8 +232,8 @@ void    redraw_screen(opt_t *options, file_t *file, buff_t *cut_buff)
     edit_border(file,options);
     if ( MONO_MODE(options) )
     {
-        tw_set_foreground(file->text,WHITE);
-        tw_set_background(file->text,BLACK);
+        tw_set_foreground(file->text,TW_WHITE);
+        tw_set_background(file->text,TW_BLACK);
     }
     else
     {
@@ -253,7 +253,7 @@ void    redraw_screen(opt_t *options, file_t *file, buff_t *cut_buff)
 int     load_options (char *filename, opt_t *options)
 
 {
-    extern          win_t *Swin;
+    extern          tw_win_t *Swin;
     FILE            *fp;
     int             extra;
     char            pathname[FULL_PATH_MAX + 2], 
@@ -275,7 +275,7 @@ int     load_options (char *filename, opt_t *options)
     else
     {
         /* Load all but build options */
-        /* TWIN border_t */
+        /* TWIN tw_border_t */
         for (cp = &(options->border.upper_left);
              cp <= &(options->border.right_tee); ++cp)
         {
@@ -393,7 +393,7 @@ void    save_options(char *filename, opt_t *options)
     }
     
     /* Save all but build options */
-    /* TWIN border_t */
+    /* TWIN tw_border_t */
     for (cp = &options->border.upper_left; cp <= &options->border.right_tee; ++cp)
         fprintf(fp,"%u ",*cp);
     putc('\n',fp);
@@ -459,9 +459,9 @@ int     create_lang_options_if_missing(file_t *file, opt_t *options)
 int     debug_options(file_t *file, opt_t *options)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     tw_panel_t panel = TWC_PANEL_INIT;
-    win_t  *win;
+    tw_win_t  *win;
     int     status;
 
     /* Check for options and create if desired */
@@ -483,7 +483,7 @@ int     debug_options(file_t *file, opt_t *options)
 }
 
 
-void    draw_color_bar(win_t *win, int  line, opt_t   *options)
+void    draw_color_bar(tw_win_t *win, int  line, opt_t   *options)
 
 {
     int     c, save_fg = TW_CUR_FOREGROUND(win),
@@ -493,9 +493,9 @@ void    draw_color_bar(win_t *win, int  line, opt_t   *options)
     char    *color_string = " Color sample: ";
     
     /* Draw color bar */
-    if ( TCOLOR_TERM(win->terminal) && !MONO_MODE(options) )
+    if ( TW_TCOLOR_TERM(win->terminal) && !MONO_MODE(options) )
     {
-        colors_to_show = MIN(TMAX_COLORS(win->terminal), 16);
+        colors_to_show = MIN(TW_TMAX_COLORS(win->terminal), 16);
         col = (TW_COLS(win) - strlen(color_string) - colors_to_show * 3) / 2;
         tw_move_to(win, line, col);
         tw_printf(win, color_string);
@@ -518,9 +518,9 @@ void    draw_color_bar(win_t *win, int  line, opt_t   *options)
 int     screen_options(opt_t *options)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     tw_panel_t panel = TWC_PANEL_INIT;
-    win_t  *win;
+    tw_win_t  *win;
     bord_t  borders;
     int     status;
     char    *yes_no[3] = YES_NO_ENUM,
@@ -646,7 +646,7 @@ int     screen_options(opt_t *options)
     set_borders(options,&borders);
     options->smooth_scroll = (strcmp(scroll_mode, "Smooth") == 0);
     //sprintw(2,50,"scroll_mode = %s",scroll_mode);
-    //tgetc(Terminal);
+    //tw_tgetc(Terminal);
     options->no_acs = (strcmp(use_acs, "No") == 0);
     
     if ( strcmp(color_scheme,MONO_SCHEME_STR) == 0)
@@ -663,7 +663,7 @@ int     screen_options(opt_t *options)
         options->color_scheme = USER_DEFINED;
     options->show_column = (strcmp(show_col,"Yes") == 0);
     if ( !options->show_column )
-        sprintw(TCOLS(Terminal)-6,4,"");
+        sprintw(TW_TCOLS(Terminal)-6,4,"");
     options->reverse_menu = (strcmp(reverse_menu,"Yes") == 0);
     options->scroll_bars = (strcmp(enable_sb,"Yes") == 0); 
     tw_del_win(&win);
@@ -674,9 +674,9 @@ int     screen_options(opt_t *options)
 int     misc_options(opt_t *options)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     tw_panel_t panel = TWC_PANEL_INIT;
-    win_t  *win;
+    tw_win_t  *win;
     int     status;
     char    *yes_no[] = YES_NO_ENUM,
             *html[] = {"man","HTML",NULL},
@@ -744,7 +744,7 @@ void    get_borders(opt_t *options, bord_t *borders)
     unsigned char    *bp, *ip;
     int     c;
     
-    ip=(unsigned char *)&(UPPER_LEFT(&options->border));
+    ip=(unsigned char *)&(TW_BORDER_UPPER_LEFT(&options->border));
     bp=(unsigned char *)borders->top_left;
     for (c=0; c<9; ++c)
     {
@@ -764,7 +764,7 @@ void    set_borders(opt_t *options, bord_t  *borders)
     char    *bp, *ip;
     int     c;
     
-    ip=(char *)&(UPPER_LEFT(&options->border));
+    ip=(char *)&(TW_BORDER_UPPER_LEFT(&options->border));
     bp=borders->top_left;
     for (c=0; c<9; ++c)
     {

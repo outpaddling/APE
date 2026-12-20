@@ -37,24 +37,25 @@
 #include <xtend/string.h>
 #include <xtend/proc.h>
 #include <xtend/file.h>
+#include <xtend/mem.h>
 #include "edit.h"
 #include "protos.h"
 
-extern term_t   *Terminal;
+extern tw_term_t   *Terminal;
 
 /*************************************************
  * Display file pop-down menu and get a selection
  *************************************************/
 
 int 
-file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, event_t *event)
+file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, tw_event_t *event)
 
 {
-    extern term_t   *Terminal;
-    //extern win_t    *File_list;
+    extern tw_term_t   *Terminal;
+    //extern tw_win_t    *File_list;
     //char    path_name[APE_PATH_MAX + 1] = "";
     int     ch, af, cancel, start_row = 1;
-    win_t  *file_pop;
+    tw_win_t  *file_pop;
     static char *file_text[] = {".New",".Open file",//"Open .Encrypted file",
                                 ".Close", ".Save (Ctrl+s)",
                                 "Save .As", //"Save Encr.Ypted",
@@ -69,8 +70,8 @@ file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, event_
                      options->no_acs, MONO_MODE(options),
                      options->menu_fg, options->menu_bg,
                      options->menu_hl_fg, options->menu_hl_bg);
-    tw_set_win_attr(file_pop,REVERSE_MODE,options->menu_fg,options->menu_bg,
-                    BOLD_MODE,options->menu_hl_fg,options->menu_hl_bg);
+    tw_set_win_attr(file_pop,TW_MODE_REVERSE,options->menu_fg,options->menu_bg,
+                    TW_MODE_BOLD,options->menu_hl_fg,options->menu_hl_bg);
     af = *af_ptr;
     ch = tw_get_item(file_pop, file_text, event, &start_row,
                     options->reverse_menu, NULL);
@@ -116,11 +117,11 @@ file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, event_
             break;
         /* FIXME: Causes corruption
         case 'm':
-            File_list = panel_win(TLINES(Terminal)-4, TCOLS(Terminal)-1,
+            File_list = panel_win(TW_TLINES(Terminal)-4, TW_TCOLS(Terminal)-1,
                                 2,TWC_CENTER_WIN,options);
-            tw_set_win_attr(File_list,REVERSE_MODE,
+            tw_set_win_attr(File_list,TW_MODE_REVERSE,
                     TW_CUR_FOREGROUND(File_list),TW_CUR_BACKGROUND(File_list),
-                    NORMAL_MODE,TW_CUR_BACKGROUND(File_list),
+                    TW_MODE_NORMAL,TW_CUR_BACKGROUND(File_list),
                     TW_CUR_FOREGROUND(File_list));
             tw_get_pathname(File_list, path_name, options->file_spec);
             tw_del_win(&File_list);
@@ -169,8 +170,8 @@ file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, event_
 int     load_new_file(int ch, file_t files[], opt_t *options, unsigned int flags)
 
 {
-    extern win_t    *File_list;
-    extern term_t   *Terminal;
+    extern tw_win_t    *File_list;
+    extern tw_term_t   *Terminal;
     char    path_name[APE_PATH_MAX + 1] = "", *pn, *button[2] = OK_BUTTON,
             *message = "Sorry, can't open any more files.";
     int     af;
@@ -181,11 +182,11 @@ int     load_new_file(int ch, file_t files[], opt_t *options, unsigned int flags
         return CANT_LOAD;
     }
 
-    File_list = panel_win(TLINES(Terminal)-4,
-                            TCOLS(Terminal)-1,2,TWC_CENTER_WIN,options);
-    tw_set_win_attr(File_list,REVERSE_MODE,
+    File_list = panel_win(TW_TLINES(Terminal)-4,
+                            TW_TCOLS(Terminal)-1,2,TWC_CENTER_WIN,options);
+    tw_set_win_attr(File_list,TW_MODE_REVERSE,
                 TW_CUR_FOREGROUND(File_list),TW_CUR_BACKGROUND(File_list),
-                NORMAL_MODE,TW_CUR_BACKGROUND(File_list),
+                TW_MODE_NORMAL,TW_CUR_BACKGROUND(File_list),
                 TW_CUR_FOREGROUND(File_list));
     tw_get_pathname(File_list, path_name, options->file_spec);
     tw_del_win(&File_list);
@@ -412,7 +413,7 @@ int     prompt_tabs(file_t *file, opt_t *options)
     char    *buttons[] = YES_NO_ASK_BUTTONS,
             msg[TABS_WARNING_MAX + 1],
             name[TABS_FILENAME_MAX + 1];
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     
     if ( options->prompt_tabs )
     {
@@ -603,7 +604,7 @@ init_file (file_t *file, opt_t *options)
     create_edit_win(file,options);
         
     /* Create an edit buffer - make sure file->max_lines is set! */
-    file->line = MALLOC(file->max_lines,line_t);
+    file->line = xt_malloc(file->max_lines,sizeof(line_t));
     
     set_colors(file, options);
     
@@ -616,23 +617,23 @@ void
 create_edit_win (file_t *file, opt_t *options)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     
     /* Create edit window */
-    file->window = tw_new_win(Terminal, TLINES(Terminal) - 2, TCOLS(Terminal),
-                           1, 0, NO_AUTO_SCROLL);
+    file->window = tw_new_win(Terminal, TW_TLINES(Terminal) - 2, TW_TCOLS(Terminal),
+                           1, 0, TW_IMAGE_NO_AUTO_SCROLL);
     if ( options->scroll_bars )
     {
         file->text = tw_sub_win(file->window, TW_LINES(file->window) - 2,
-                         TW_COLS(file->window)-1, 1, 0, NO_AUTO_SCROLL);
+                         TW_COLS(file->window)-1, 1, 0, TW_IMAGE_NO_AUTO_SCROLL);
         file->vscroll_bar = tw_sub_win(file->window, TW_LINES(file->window) - 2,
-                             1, 1, TW_COLS(file->window)-1, NO_AUTO_SCROLL);
+                             1, 1, TW_COLS(file->window)-1, TW_IMAGE_NO_AUTO_SCROLL);
         file->hscroll_bar = tw_sub_win(file->window, 1, TW_COLS(file->window)-1,
-                             TW_LINES(file->window)-1, 0, NO_AUTO_SCROLL);
+                             TW_LINES(file->window)-1, 0, TW_IMAGE_NO_AUTO_SCROLL);
     }
     else
         file->text = tw_sub_win(file->window, TW_LINES(file->window) - 1,
-                         TW_COLS(file->window), 1, 0, NO_AUTO_SCROLL);
+                         TW_COLS(file->window), 1, 0, TW_IMAGE_NO_AUTO_SCROLL);
 }
 
 
@@ -640,17 +641,17 @@ void
 set_colors (file_t *file, opt_t *options)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     
-    if (TCOLOR_TERM(Terminal) && !MONO_MODE(options))
+    if (TW_TCOLOR_TERM(Terminal) && !MONO_MODE(options))
     {
         tw_set_foreground(file->window, options->title_fg);
         tw_set_background(file->window, options->title_bg);
         tw_set_foreground(file->text, options->text_fg);
         tw_set_background(file->text, options->text_bg);
     }
-    TW_SET_MODES(file->window,NORMAL_MODE);
-    TW_SET_MODES(file->text,NORMAL_MODE);
+    TW_SET_MODES(file->window,TW_MODE_NORMAL);
+    TW_SET_MODES(file->text,TW_MODE_NORMAL);
 }
 
 
@@ -723,7 +724,7 @@ void    close_file(file_t files[],int af,opt_t *options,int prompt)
 int     load_file(file_t *file, FILE *fp, opt_t *options)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     int     len, line = 0, nbytes = 0;
     struct stat st;
     char    temp[MAX_LINE_LEN + 1];
@@ -738,7 +739,7 @@ int     load_file(file_t *file, FILE *fp, opt_t *options)
             {
                 stat_mesg( "Could not allocate line: File is read only.");
                 file->read_only = 1;
-                tgetc(Terminal);
+                tw_tgetc(Terminal);
                 break;
             }
             else
@@ -753,7 +754,7 @@ int     load_file(file_t *file, FILE *fp, opt_t *options)
                         {
                             stat_mesg( "Could not allocate more lines: File is read only.");
                             file->read_only = 1;
-                            tgetc(Terminal);
+                            tw_tgetc(Terminal);
                             break;
                         }
                     }
@@ -875,7 +876,7 @@ int     read_line(char string[], FILE *fp, file_t *file, opt_t *options)
 int     save_file(file_t *file, opt_t   *options)
 
 {
-    win_t   *win = NULL;
+    tw_win_t   *win = NULL;
     tw_panel_t panel = TWC_PANEL_INIT;
     int     l = 0, nbytes = 0, lines, status, match;
     FILE   *fp;

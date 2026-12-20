@@ -30,10 +30,10 @@
 #include "protos.h"
 
 
-int     col_to_menu(int col, term_t *term)
+int     col_to_menu(int col, tw_term_t *term)
 
 {
-    if ( col >= TCOLS(term)-11 )
+    if ( col >= TW_TCOLS(term)-11 )
 	return HELP_TWC_MENU;
     else if ( col >= 38 )
 	return CUSTOM_TWC_MENU;
@@ -51,10 +51,10 @@ int     col_to_menu(int col, term_t *term)
 
 
 int 
-button1_press (event_t *event, opt_t *options)
+button1_press (tw_event_t *event, opt_t *options)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     int     line = event->mouse_line,
 	    col = event->mouse_col;
     
@@ -62,33 +62,33 @@ button1_press (event_t *event, opt_t *options)
     {
 	case    0:
 	    /*if ( event->repeat != 0 )
-		return KEY_MOUSE;*/
+		return TW_KEY_MOUSE;*/
 	    return col_to_menu(col,Terminal);
 	case    1:
 	    if ( event->repeat == 0 )
 		return TOGGLE_FILE;
 	    else
-		return KEY_MOUSE;
+		return TW_KEY_MOUSE;
 	default:
 	    if ( options->scroll_bars )
 	    {
-		if ( (line < TLINES(Terminal)-2) && (col < TCOLS(Terminal)-1) )
+		if ( (line < TW_TLINES(Terminal)-2) && (col < TW_TCOLS(Terminal)-1) )
 		    return POSITION_CURSOR;
-		else if ( (col == TCOLS(Terminal)-1) &&  /* Vertical bar */
-			  (line < TLINES(Terminal)-2) )
+		else if ( (col == TW_TCOLS(Terminal)-1) &&  /* Vertical bar */
+			  (line < TW_TLINES(Terminal)-2) )
 		    return VBAR_CLICK;
-		else if ( (line == TLINES(Terminal)-2) && /* Horizontal bar */
-			  (col < TCOLS(Terminal)-1) )
+		else if ( (line == TW_TLINES(Terminal)-2) && /* Horizontal bar */
+			  (col < TW_TCOLS(Terminal)-1) )
 		    return HBAR_CLICK;
 	    }
-	    else if ( line < TLINES(Terminal)-1 )
+	    else if ( line < TW_TLINES(Terminal)-1 )
 		return POSITION_CURSOR;
     }
-    return KEY_MOUSE;
+    return TW_KEY_MOUSE;
 }
 
 
-size_t  get_release_line(file_t *file,event_t *event)
+size_t  get_release_line(file_t *file,tw_event_t *event)
 
 {
     size_t  line = event->mouse_line;

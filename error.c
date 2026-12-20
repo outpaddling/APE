@@ -35,7 +35,7 @@
 #include "edit.h"
 #include "protos.h"
 
-extern term_t   *Terminal;
+extern tw_term_t   *Terminal;
 
 /*
  * Simple view of error message file
@@ -260,7 +260,7 @@ read_error_msg (err_t *errfile, char mesg[], char source_file[], char **text, fi
                         have_text = 1;
                     /*sprintw(2, 50, "text = '%s'  have_text = %d",
                         *text, have_text);
-                    tgetc(Terminal);*/
+                    tw_tgetc(Terminal);*/
                 }
                 
                 /* Some compiler errors contain useless fluff to discard */
@@ -327,23 +327,23 @@ int     display_error(file_t *file, size_t line, char *msg, opt_t *options)
     //stat_mesg(msg);
     
     /* New format using error window */
-    static win_t   *win = NULL, *text_win;
+    static tw_win_t   *win = NULL, *text_win;
     static char *buttons[] = {"[ Next ]", "[ Quit ]", NULL};
     int     c;
     
     if ( win == NULL )
     {
-        win = panel_win(ERROR_WIN_ROWS, TCOLS(Terminal)-2,
-                        TLINES(Terminal)-8, 1, options);
-        text_win = tw_sub_win(win, 4, TW_COLS(win)-2, 1, 1, NO_AUTO_SCROLL);
+        win = panel_win(ERROR_WIN_ROWS, TW_TCOLS(Terminal)-2,
+                        TW_TLINES(Terminal)-8, 1, options);
+        text_win = tw_sub_win(win, 4, TW_COLS(win)-2, 1, 1, TW_IMAGE_NO_AUTO_SCROLL);
         set_popup_color(text_win, options);
     }
 
     //sprintw(2, 50, "line = %d", line);
     if ( (line > 0) && (line < file->total_lines) )
     {
-        tw_set_foreground(file->text, BLACK);
-        tw_set_background(file->text, WHITE);
+        tw_set_foreground(file->text, TW_BLACK);
+        tw_set_background(file->text, TW_WHITE);
         tw_move_to(file->text, line - file->topline - 1, 0);
         for (c=0; c < MIN(TW_COLS(file->text), file->line[line-1].length); ++c)
             tw_putc(file->text, file->line[line-1].buff[c]);

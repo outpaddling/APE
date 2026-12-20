@@ -33,7 +33,7 @@
 #include "edit.h"
 #include "protos.h"
 
-extern term_t   *Terminal;
+extern tw_term_t   *Terminal;
 
 void    insert_char(file_t *file, int key, opt_t *options, buff_t *cut_buff)
 
@@ -566,10 +566,10 @@ new_line (file_t *file, opt_t *options, buff_t *cut_buff, unsigned long time_dif
 {
     int     line, col, already_inserted = 0;
     size_t  curline = file->curline;
-    //extern term_t *Terminal;
+    //extern tw_term_t *Terminal;
     
     //sprintw(2,50, "new_line(): curline = %d", curline);
-    //tgetc(Terminal);
+    //tw_tgetc(Terminal);
     
     /* Update current line before we go */
     synhigh_update(file,curline,options,cut_buff);

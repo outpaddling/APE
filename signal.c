@@ -44,13 +44,13 @@ void
 kamakaze (void)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     
-    tset_modes(Terminal, NORMAL_MODE);
-    tset_foreground(Terminal, WHITE);
-    tset_background(Terminal, BLACK);
-    TFLUSH_OUT(Terminal);
-    tpop_tty(Terminal);
+    tw_tset_modes(Terminal, TW_MODE_NORMAL);
+    tw_tset_foreground(Terminal, TW_WHITE);
+    tw_tset_background(Terminal, TW_BLACK);
+    TW_TFLUSH_OUT(Terminal);
+    tw_tpop_tty(Terminal);
     nice_exit(1, Errfile, "APE killed by external SIGTERM signal.");
 }
 
@@ -64,7 +64,7 @@ notify (void)
 
 {
     int     pid, status;
-    extern win_t    *Swin;
+    extern tw_win_t    *Swin;
 
     pid = wait(&status);
     if (pid == Pid)

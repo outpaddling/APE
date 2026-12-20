@@ -42,50 +42,50 @@
 
 
 void 
-load_keymap (term_t *terminal)
+load_keymap (tw_term_t *terminal)
 
 {
     char    *term_type;
     
     /* Pop-down menu esc sequences */
-    taddseq(terminal, "\033f", FILE_TWC_MENU);
-    taddseq(terminal, "\033e", EDIT_TWC_MENU);
-    taddseq(terminal, "\033s", SEARCH_TWC_MENU);
-    taddseq(terminal, "\033b", BUILD_TWC_MENU);
-    taddseq(terminal, "\033o", OPTIONS_TWC_MENU);
-    taddseq(terminal, "\033c", CUSTOM_TWC_MENU);
-    taddseq(terminal, "\033h", HELP_TWC_MENU);
-    taddseq(terminal, "\033k", RESUME_SEARCH);
+    tw_taddseq(terminal, "\033f", FILE_TWC_MENU);
+    tw_taddseq(terminal, "\033e", EDIT_TWC_MENU);
+    tw_taddseq(terminal, "\033s", SEARCH_TWC_MENU);
+    tw_taddseq(terminal, "\033b", BUILD_TWC_MENU);
+    tw_taddseq(terminal, "\033o", OPTIONS_TWC_MENU);
+    tw_taddseq(terminal, "\033c", CUSTOM_TWC_MENU);
+    tw_taddseq(terminal, "\033h", HELP_TWC_MENU);
+    tw_taddseq(terminal, "\033k", RESUME_SEARCH);
     
     /* Pop down menus with ALT keys */
-    taddseq(terminal, "\346", FILE_TWC_MENU);
-    taddseq(terminal, "\345", EDIT_TWC_MENU);
-    taddseq(terminal, "\363", SEARCH_TWC_MENU);
-    taddseq(terminal, "\342", BUILD_TWC_MENU);
-    taddseq(terminal, "\357", OPTIONS_TWC_MENU);
-    taddseq(terminal, "\343", CUSTOM_TWC_MENU);
-    taddseq(terminal, "\350", HELP_TWC_MENU);
+    tw_taddseq(terminal, "\346", FILE_TWC_MENU);
+    tw_taddseq(terminal, "\345", EDIT_TWC_MENU);
+    tw_taddseq(terminal, "\363", SEARCH_TWC_MENU);
+    tw_taddseq(terminal, "\342", BUILD_TWC_MENU);
+    tw_taddseq(terminal, "\357", OPTIONS_TWC_MENU);
+    tw_taddseq(terminal, "\343", CUSTOM_TWC_MENU);
+    tw_taddseq(terminal, "\350", HELP_TWC_MENU);
 
     /* Various Esc followed by other keys */
-    taddseq(terminal, "\033a", PAGE_TOP);
-    /*taddseq(terminal, "\033g", GOTO_LINE);*/
-    taddseq(terminal, "\033i", COMPILE_PROG);
-    taddseq(terminal, "\033l", LAST_LINE);
-    taddseq(terminal, "\033m", MARK_AREA);
-    taddseq(terminal, "\033n", NEXT_ERROR);
-    taddseq(terminal, "\033r", RUN_PROG);
-    taddseq(terminal, "\033w", UPLOAD_PROG);
-    taddseq(terminal, "\033p", PASTE_AREA);
-    taddseq(terminal, "\033t", FIRST_LINE);
-    taddseq(terminal, "\033u", UNDO);
-    taddseq(terminal, "\033y", SYNTAX_CHECK);
-    taddseq(terminal, "\033x", BUILD_PROG);
-    taddseq(terminal, "\033\033", SAVE_FILE);
-    taddseq(terminal, "\033/", QUICK_FIND);
-    taddseq(terminal, "\033\r", INVOKE_MACRO);
-    taddseq(terminal, "\033?", KEY_HELP);
-    taddseq(terminal, "\033j", JOIN_LINES);
-    taddseq(terminal, "\0331", MARK_COL1);
+    tw_taddseq(terminal, "\033a", PAGE_TOP);
+    /*tw_taddseq(terminal, "\033g", GOTO_LINE);*/
+    tw_taddseq(terminal, "\033i", COMPILE_PROG);
+    tw_taddseq(terminal, "\033l", LAST_LINE);
+    tw_taddseq(terminal, "\033m", MARK_AREA);
+    tw_taddseq(terminal, "\033n", NEXT_ERROR);
+    tw_taddseq(terminal, "\033r", RUN_PROG);
+    tw_taddseq(terminal, "\033w", UPLOAD_PROG);
+    tw_taddseq(terminal, "\033p", PASTE_AREA);
+    tw_taddseq(terminal, "\033t", FIRST_LINE);
+    tw_taddseq(terminal, "\033u", UNDO);
+    tw_taddseq(terminal, "\033y", SYNTAX_CHECK);
+    tw_taddseq(terminal, "\033x", BUILD_PROG);
+    tw_taddseq(terminal, "\033\033", SAVE_FILE);
+    tw_taddseq(terminal, "\033/", QUICK_FIND);
+    tw_taddseq(terminal, "\033\r", INVOKE_MACRO);
+    tw_taddseq(terminal, "\033?", TW_KEY_HELP);
+    tw_taddseq(terminal, "\033j", JOIN_LINES);
+    tw_taddseq(terminal, "\0331", MARK_COL1);
     
     term_type = getenv("TERM");
     if (term_type == NULL)
@@ -269,16 +269,16 @@ void
 setup_terminal (void)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     
-    if ((Terminal = init_term(stdin, stdout, stderr,
+    if ((Terminal = tw_init_term(stdin, stdout, stderr,
                               NULL, MOUSE_ON)) == NULL)
     {
         fprintf(stderr, "APE: Cannot use \"%s\" terminal.\n",
                 Terminal->term_type);
         exit(1);
     }
-    if ((TLINES(Terminal) < 24) || (TCOLS(Terminal) < 80))
+    if ((TW_TLINES(Terminal) < 24) || (TW_TCOLS(Terminal) < 80))
     {
         fprintf(stderr, "APE: Sorry, terminal must have at least 24 lines and 80 columns.\n");
         exit(1);
@@ -286,12 +286,12 @@ setup_terminal (void)
 
     /* Set terminal screen attributes */
     if ( Terminal->ena_acs != NULL )
-        raw_print(Terminal,Terminal->ena_acs);
-    tset_modes(Terminal, NORMAL_MODE);
-    tset_foreground(Terminal, WHITE);
-    tset_background(Terminal, BLACK);
-    tclear_screen(Terminal);
-    TCURSOR_NORMAL(Terminal);
+        tw_traw_print(Terminal,Terminal->ena_acs);
+    tw_tset_modes(Terminal, TW_MODE_NORMAL);
+    tw_tset_foreground(Terminal, TW_WHITE);
+    tw_tset_background(Terminal, TW_BLACK);
+    tw_tclear_screen(Terminal);
+    TW_TCURSOR_NORMAL(Terminal);
 
 #if 0
     /* Initialize xterm mouse if possible */
@@ -300,7 +300,7 @@ setup_terminal (void)
         define_cursor(XC_left_ptr);
     }
 #endif
-    TFLUSH_OUT(Terminal);
+    TW_TFLUSH_OUT(Terminal);
 }
 
 

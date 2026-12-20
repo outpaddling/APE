@@ -36,15 +36,15 @@
 #include "protos.h"
 
 
-extern term_t   *Terminal;
+extern tw_term_t   *Terminal;
 
 int 
-edit_menu (file_t files[], int *aw, buff_t *cut_buff, opt_t *options, event_t *event)
+edit_menu (file_t files[], int *aw, buff_t *cut_buff, opt_t *options, tw_event_t *event)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     int     ch, start_row = 1;
-    win_t  *edit_pop;
+    tw_win_t  *edit_pop;
     static char *edit_text[] =
     {
 	".Begin area (Ctrl+c or F4)",
@@ -71,8 +71,8 @@ edit_menu (file_t files[], int *aw, buff_t *cut_buff, opt_t *options, event_t *e
 		      options->no_acs, MONO_MODE(options),
 		      options->menu_fg, options->menu_bg,
 		      options->menu_hl_fg, options->menu_hl_bg);
-    tw_set_win_attr (edit_pop, REVERSE_MODE, options->menu_fg, options->menu_bg,
-		   BOLD_MODE, options->menu_hl_fg, options->menu_hl_bg);
+    tw_set_win_attr (edit_pop, TW_MODE_REVERSE, options->menu_fg, options->menu_bg,
+		   TW_MODE_BOLD, options->menu_hl_fg, options->menu_hl_bg);
     ch = tw_get_item (edit_pop, edit_text, event, &start_row,
 		    options->reverse_menu,NULL);
     switch (ch)
@@ -446,7 +446,7 @@ insert_lines (file_t *file, buff_t *cut_buff, int indent)
     char    temp[MAX_LINE_LEN + 1];
 
     //sprintw(2, 50, "Indent = %d", indent);
-    //tgetc(Terminal);
+    //tw_tgetc(Terminal);
     
     /* If new line, blank it up to indent */
     memset (temp, ' ', indent);
@@ -461,7 +461,7 @@ insert_lines (file_t *file, buff_t *cut_buff, int indent)
 	((ch = getc(fp)) != EOF) )
     {
 	//sprintw(2, 50, "%ld %lx", line_count, cut_buff->marked_lines);
-	//tgetc(Terminal);
+	//tw_tgetc(Terminal);
 	if (ch == '\n') 
 	{
 	    /* End current line */
@@ -479,7 +479,7 @@ insert_lines (file_t *file, buff_t *cut_buff, int indent)
     }
     
     //sprintw(2, 50, "temp = %s", temp);
-    //tgetc(Terminal);
+    //tw_tgetc(Terminal);
     
     /* Insert partial last line if present */
     //sprintw(2, 50, "Inserting partial last line.");
@@ -724,9 +724,9 @@ int
 further (buff_t *cut_buff, int new_line, int new_col)
 
 {
-    int     dol = ABS ((int) (cut_buff->old_line - cut_buff->start_line)),
-	    dnl = ABS ((int) (new_line - cut_buff->start_line)), doc = ABS ((int) (cut_buff->old_col - cut_buff->start_col)),
-	    dnc = ABS ((int) (new_col - cut_buff->start_col));
+    int     dol = TW_ABS ((int) (cut_buff->old_line - cut_buff->start_line)),
+	    dnl = TW_ABS ((int) (new_line - cut_buff->start_line)), doc = TW_ABS ((int) (cut_buff->old_col - cut_buff->start_col)),
+	    dnc = TW_ABS ((int) (new_col - cut_buff->start_col));
 
     if (dnl != dol)
 	return dnl - dol;
@@ -789,13 +789,13 @@ void
 set_highlight (file_t *file, opt_t *options)
 
 {
-    if (TCOLOR_TERM (file->text->terminal) && !MONO_MODE(options))
+    if (TW_TCOLOR_TERM (file->text->terminal) && !MONO_MODE(options))
     {
 	tw_set_foreground (file->text, options->text_bg);
 	tw_set_background (file->text, options->text_fg);
     }
     else
-	TW_SET_MODES (file->text, HIGHLIGHT_MODE);
+	TW_SET_MODES (file->text, TW_MODE_HIGHLIGHT);
 }
 
 
@@ -803,13 +803,13 @@ void
 unset_highlight (file_t *file, opt_t *options)
 
 {
-    if (TCOLOR_TERM (file->text->terminal) && !MONO_MODE(options))
+    if (TW_TCOLOR_TERM (file->text->terminal) && !MONO_MODE(options))
     {
 	tw_set_foreground (file->text, options->text_fg);
 	tw_set_background (file->text, options->text_bg);
     }
     else
-	TW_SET_MODES (file->text, NORMAL_MODE);
+	TW_SET_MODES (file->text, TW_MODE_NORMAL);
 }
 
 

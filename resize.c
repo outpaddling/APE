@@ -38,7 +38,7 @@ file_t          *File;
 int             *Aw;
 opt_t           *Options;
 buff_t          *Cut_buff;
-win_t           *File_list;
+tw_win_t           *File_list;
 extern int      Shelled_out;
 int             Resized = 0;
 
@@ -46,8 +46,8 @@ void
 win_resize (void)
 
 {
-    extern win_t    *Swin, *Bar_win;
-    extern term_t   *Terminal;
+    extern tw_win_t    *Swin, *Bar_win;
+    extern tw_term_t   *Terminal;
     static volatile int  too_small = 0;
     int             c, min_lines=24, min_cols=80;
     static char     msg[]="APE: Resize your terminal to at least %d x %d...";
@@ -76,7 +76,7 @@ win_resize (void)
     Resized = 1;
     
     /* Reopen terminal in resized window */
-    del_image(&Terminal->image,0);
+    tw_del_image(&Terminal->image,0);
     resize_terminal(Terminal);
 
     /* Check screen size */
@@ -89,11 +89,11 @@ win_resize (void)
     if ( too_small )
     {
 	/* Display pause message */
-	tclear_screen(Terminal);
-	tmove_to(Terminal,TLINES(Terminal)/2-1,MAX(0,
-		(int)(TCOLS(Terminal)-sizeof(msg))/2));
-	tprintf(Terminal,msg,min_cols, min_lines);
-	TFLUSH_OUT(Terminal);
+	tw_tclear_screen(Terminal);
+	tw_tmove_to(Terminal,TW_TLINES(Terminal)/2-1,MAX(0,
+		(int)(TW_TCOLS(Terminal)-sizeof(msg))/2));
+	tw_tprintf(Terminal,msg,min_cols, min_lines);
+	TW_TFLUSH_OUT(Terminal);
 	
 	/* Wait for resize signal */
 	// FIXME: sigpause() is deprecated.  Test replacement with sigwait().
@@ -166,7 +166,7 @@ win_resize (void)
     tw_redraw_all(Terminal);
     if ( File_list != NULL )
 	TW_SYNC_CURSOR(File_list);
-    TFLUSH_OUT(Terminal);
+    TW_TFLUSH_OUT(Terminal);
     
     /* FIXME: Re-list windows in case tw_redraw_all() is used elsewhere */
 }

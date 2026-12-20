@@ -118,30 +118,30 @@ void    set_group_standout(file_t *file,opt_t *options)
 
 {
     int     mode;
-    win_t   *win = file->text;
+    tw_win_t   *win = file->text;
     
     /* Leave this in place in case NCV problems show up in the future */
-    if ( TCOLOR_TERM(win->terminal) && !MONO_MODE(options) &&
-	 TNCV(win->terminal,NCV_BOLD) )
+    if ( TW_TCOLOR_TERM(win->terminal) && !MONO_MODE(options) &&
+	 TW_TNCV(win->terminal,TW_NCV_BOLD) )
     {
-	TW_SET_MODES(win,STANDOUT_MODE);
+	TW_SET_MODES(win,TW_MODE_STANDOUT);
     }
     else
     {
-	if ( THAS_BOLD_MODE(win->terminal) &&
-	    !TNCV(win->terminal,NCV_BOLD) )
-	    mode = BOLD_MODE;
-	else if ( THAS_STANDOUT_MODE(win->terminal) &&
-	    !TNCV(win->terminal,NCV_STANDOUT) )
-	    mode = STANDOUT_MODE;
-	else if ( THAS_REVERSE_MODE(win->terminal) &&
-	    !TNCV(win->terminal,NCV_REVERSE) )
-	    mode = REVERSE_MODE;
-	else if ( THAS_DIM_MODE(win->terminal) &&
-	    !TNCV(win->terminal,NCV_DIM) )
-	    mode = DIM_MODE;
+	if ( TW_THAS_BOLD_MODE(win->terminal) &&
+	    !TW_TNCV(win->terminal,TW_NCV_BOLD) )
+	    mode = TW_MODE_BOLD;
+	else if ( TW_THAS_STANDOUT_MODE(win->terminal) &&
+	    !TW_TNCV(win->terminal,TW_NCV_STANDOUT) )
+	    mode = TW_MODE_STANDOUT;
+	else if ( TW_THAS_REVERSE_MODE(win->terminal) &&
+	    !TW_TNCV(win->terminal,TW_NCV_REVERSE) )
+	    mode = TW_MODE_REVERSE;
+	else if ( TW_THAS_DIM_MODE(win->terminal) &&
+	    !TW_TNCV(win->terminal,TW_NCV_DIM) )
+	    mode = TW_MODE_DIM;
 	else
-	    mode = HIGHLIGHT_MODE;
+	    mode = TW_MODE_HIGHLIGHT;
 	TW_SET_MODES(win,mode);
     }
 }
@@ -156,7 +156,7 @@ unmatch_group (file_t *file, opt_t *options, buff_t *cut_buff)
     {
 	/* Restore orignal color of character that was highlighted */
 	TW_SET_MODES(file->text,file->high_modes);
-	if ( TCOLOR_TERM(file->text->terminal) && !MONO_MODE(options) )
+	if ( TW_TCOLOR_TERM(file->text->terminal) && !MONO_MODE(options) )
 	{
 	    tw_set_foreground(file->text,file->high_fg);
 	    tw_set_background(file->text,file->high_bg);
@@ -165,8 +165,8 @@ unmatch_group (file_t *file, opt_t *options, buff_t *cut_buff)
 	/* Redraw the character */
 	rewrite(file,options,cut_buff,file->high_line,file->high_col,
 		file->high_line,file->high_col+1);
-	TW_SET_MODES(file->text,NORMAL_MODE);
-	if ( TCOLOR_TERM(file->text->terminal) && !MONO_MODE(options) )
+	TW_SET_MODES(file->text,TW_MODE_NORMAL);
+	if ( TW_TCOLOR_TERM(file->text->terminal) && !MONO_MODE(options) )
 	{
 	    tw_set_foreground(file->text,options->text_fg);
 	    tw_set_background(file->text,options->text_bg);
@@ -198,6 +198,6 @@ highlight_char (file_t *file, char *p, size_t line, opt_t *options, buff_t *cut_
     set_group_standout(file,options);
     rewrite(file,options,cut_buff,file->high_line,file->high_col,
 	    file->high_line,file->high_col+1);
-    TW_SET_MODES(file->text,NORMAL_MODE);
+    TW_SET_MODES(file->text,TW_MODE_NORMAL);
 }
 

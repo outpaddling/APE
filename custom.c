@@ -41,14 +41,14 @@
 int     custom_menu(file_t files[],
 		    int *af_ptr,
 		    opt_t *options,
-		    event_t *event)
+		    tw_event_t *event)
 
 {
-    extern term_t   *Terminal;
-    extern win_t    *Swin;
+    extern tw_term_t   *Terminal;
+    extern tw_win_t    *Swin;
     static int ch, item_count;
     int     c, ch2, start_row = 1, skip;
-    win_t  *custom_pop;
+    tw_win_t  *custom_pop;
     char    *pos, *ok_button[2] = OK_BUTTON;
     static char *custom_text[MAX_CUSTOM_ITEMS + FIXED_CUSTOM_ITEMS + 1] = {
 					".Unix shell prompt (F10)",
@@ -65,8 +65,8 @@ int     custom_menu(file_t files[],
 		     options->no_acs, MONO_MODE(options),
 		     options->menu_fg, options->menu_bg,
 		     options->menu_hl_fg, options->menu_hl_bg);
-    tw_set_win_attr(custom_pop,REVERSE_MODE,options->menu_fg,options->menu_bg,
-		    BOLD_MODE,options->menu_hl_fg,options->menu_hl_bg);
+    tw_set_win_attr(custom_pop,TW_MODE_REVERSE,options->menu_fg,options->menu_bg,
+		    TW_MODE_BOLD,options->menu_hl_fg,options->menu_hl_bg);
     ch = tw_get_item(custom_pop, custom_text, event, &start_row,
 		    options->reverse_menu,NULL);
 
@@ -137,19 +137,19 @@ int     custom_menu(file_t files[],
 	    /*
 	    sprintw(2, 50, "active_file = %d  file->window = %p",
 		*af_ptr, files[*af_ptr].window);
-	    tgetc(Terminal);
+	    tw_tgetc(Terminal);
 	    */
 	    
 	    run_unix(files, *af_ptr, options);
 	    break;
 	case 'u':
 	    suspend(options);
-	    /* Assume tgetevent() missed release event because
+	    /* Assume tw_tgetevent() missed release event because
 	       begin_full_screen() masks them */
-	    Terminal->button_status = BUTTON_UNKNOWN;
+	    Terminal->button_status = TW_BUTTON_UNKNOWN;
 	    break;
-	case KEY_LEFT:
-	case KEY_RIGHT:
+	case TW_KEY_LEFT:
+	case TW_KEY_RIGHT:
 	    break;
 	default:
 	    run_custom_item(files,af_ptr,options,menu_items,item_count,ch);
@@ -168,7 +168,7 @@ int     custom_menu(file_t files[],
 int     run_unix(file_t files[], int aw, opt_t *options)
 
 {
-    extern win_t    *Swin;
+    extern tw_win_t    *Swin;
     static char    cmd[APE_CMD_MAX+1] = "";
     int     status;
     
@@ -263,8 +263,8 @@ int     edit_item(cust_t menu_items[],
 	int new_item)
 
 {
-    extern term_t   *Terminal;
-    win_t  *win;
+    extern tw_term_t   *Terminal;
+    tw_win_t  *win;
     tw_panel_t panel = TWC_PANEL_INIT;
     static char *execution_modes[] = {"Foreground", "Background", NULL}, *echo_options[] = {"Yes", "No", NULL}, echo[YES_NO_LEN + 1];
     int     no_hot_key=0, key_taken = 0, status;
@@ -474,7 +474,7 @@ void    expand_command(char *source_file, char *executable,
 		       char *command, char *expanded, size_t maxlen)
 
 {
-    extern win_t    *Swin;
+    extern tw_win_t    *Swin;
     char    base[APE_PATH_MAX + 1], input[APE_CMD_MAX + 1], *p, *temp = expanded;
 
     while ( (*command != '\0') && (temp - expanded < maxlen) )

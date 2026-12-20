@@ -43,7 +43,7 @@ void
 invalid_key (int key, char key_seq[])
 
 {
-    extern win_t    *Swin;
+    extern tw_win_t    *Swin;
     
     sprintw(2, TWC_ST_LEN, "Invalid key sequence: %d: ", key);
     print_seq(Swin, key_seq);
@@ -55,7 +55,7 @@ invalid_key (int key, char key_seq[])
  */
  
 void 
-print_seq (win_t *win, char *key_seq)
+print_seq (tw_win_t *win, char *key_seq)
 
 {
     char   *p;
@@ -89,7 +89,7 @@ void    trap_noise()
 
     stat_mesg( "Line noise detected: Press <Ctrl>-q 3 times.");
     for (c = 0; c < 3;)
-	if (tgetc(Terminal) == RESUME)
+	if (tw_tgetc(Terminal) == RESUME)
 	    ++c;
 }
 */
@@ -102,7 +102,7 @@ void
 display_mode (file_t *file)
 
 {
-    extern win_t    *Swin;
+    extern tw_win_t    *Swin;
     
     if (file->insert)
 	sprintw(TW_COLS(Swin) - 22, 9, "<insert>");
@@ -115,7 +115,7 @@ void
 show_cursor_pos (opt_t *options, file_t *file)
 
 {
-    extern win_t    *Swin;
+    extern tw_win_t    *Swin;
     static int  oldline = -1, len, old_len=0;
     char    num_str[20];
     
@@ -147,7 +147,7 @@ show_cursor_pos (opt_t *options, file_t *file)
 int     popup_mesg(char *format,char *buttons[],opt_t *options,...)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     char    *msg2[20], temp[1024];
     size_t  c;
     int     status;

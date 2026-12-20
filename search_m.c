@@ -39,11 +39,11 @@
 
 
 int 
-search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, event_t *event)
+search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, tw_event_t *event)
 
 {
-    extern term_t   *Terminal;
-    win_t  *search_pop;
+    extern tw_term_t   *Terminal;
+    tw_win_t  *search_pop;
     int     ch = 'f', start_row = 1;
     static char search_direction[] = ".Direction: Forward ", case_sensitive[] = ".Case sensitive: No ", *search_text[] = {
 	".Find (Esc-/)",
@@ -94,7 +94,7 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, event
 	    replace_string(file, string, options, cut_buff, TRUE);
 	    break;
 	case 'd':
-	    if ( event->type != BUTTON1_RELEASE )
+	    if ( event->type != TW_BUTTON1_RELEASE )
 	    {
 		if ((options->search_forward = !options->search_forward))
 		    strlcpy(search_direction + 12, "Forward ", 8);
@@ -111,7 +111,7 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, event
 	    }
 	    break;
 	case 'c':
-	    if ( event->type != BUTTON1_RELEASE )
+	    if ( event->type != TW_BUTTON1_RELEASE )
 	    {
 		if ((options->case_sensitive = !options->case_sensitive))
 		    strlcpy(case_sensitive + 17, "Yes", 3);
@@ -140,7 +140,7 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, event
 	}
     } while (strchr("cd", ch) != NULL);
     /* Special case for search menu */
-    if ((ch != KEY_RIGHT) && (ch != KEY_LEFT))
+    if ((ch != TW_KEY_RIGHT) && (ch != TW_KEY_LEFT))
 	stat_mesg(BAR_HELP);
     tw_del_win(&search_pop);
     TW_RESTORE_WIN(file->window);
@@ -149,10 +149,10 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, event
 
 
 void 
-display_case_sens (win_t *search_pop, opt_t *options)
+display_case_sens (tw_win_t *search_pop, opt_t *options)
 
 {
-    imove_to(&search_pop->image, CSENS + 1, 2);
+    tw_imove_to(&search_pop->image, CSENS + 1, 2);
     if (options->case_sensitive)
 	tw_high_print(search_pop, options->menu_fg, options->menu_bg,
 	  options->menu_hl_fg, options->menu_hl_bg, ".Case sensitive: Yes");
@@ -168,10 +168,10 @@ display_case_sens (win_t *search_pop, opt_t *options)
  */
 
 void 
-display_search_direction (win_t *search_pop, opt_t *options)
+display_search_direction (tw_win_t *search_pop, opt_t *options)
 
 {
-    imove_to(&search_pop->image, DIREC + 1, 2);
+    tw_imove_to(&search_pop->image, DIREC + 1, 2);
     if (options->search_forward)
 	tw_high_print(search_pop, options->menu_fg, options->menu_bg,
 		    options->menu_hl_fg, options->menu_hl_bg,
@@ -195,7 +195,7 @@ void    new_search_start(file_t *file)
 void    find_string(file_t *file, char *string, opt_t *options, buff_t *cut_buff)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     int             status;
     
     new_search_start(file);
@@ -228,8 +228,8 @@ void
 replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, int resume_old_search)
 
 {
-    extern term_t   *Terminal;
-    win_t  *win = NULL, *resp_win = NULL;
+    extern tw_term_t   *Terminal;
+    tw_win_t  *win = NULL, *resp_win = NULL;
     tw_panel_t panel = TWC_PANEL_INIT;
     int     response, c, old_len, new_len, x, y, start_col,
 	    save, status = 0, cap, choice, len, bytes;
@@ -309,7 +309,7 @@ replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, in
 		if ( resp_win == NULL )
 		{
 		    resp_win = panel_win(RESP_WIN_LINES, 66,
-			TLINES(Terminal)-RESP_WIN_LINES-2, TWC_CENTER_WIN,
+			TW_TLINES(Terminal)-RESP_WIN_LINES-2, TWC_CENTER_WIN,
 			options);
 		    for (c=0; c<4; ++c)
 			tw_print_at(resp_win,2,2+c*15,"%d) %-.10s",c+1,
@@ -618,19 +618,19 @@ void    search_libs(file_t *file, opt_t *options)
 
 
 void 
-set_popup_color (win_t *win, opt_t *options)
+set_popup_color (tw_win_t *win, opt_t *options)
 
 {
-    if (TCOLOR_TERM(win->terminal) && !MONO_MODE(options))
+    if (TW_TCOLOR_TERM(win->terminal) && !MONO_MODE(options))
     {
 	tw_set_foreground(win, options->menu_fg);
-	tw_set_background(win, WHITE);
+	tw_set_background(win, TW_WHITE);
     }
-    else if (THAS_REVERSE_MODE(win->terminal))
-	TW_SET_MODES(win, REVERSE_MODE);
+    else if (TW_THAS_REVERSE_MODE(win->terminal))
+	TW_SET_MODES(win, TW_MODE_REVERSE);
     else
-	TW_SET_MODES(win, HIGHLIGHT_MODE);
-    iclear_image(&win->image);  /* Fill with new color or mode */
+	TW_SET_MODES(win, TW_MODE_HIGHLIGHT);
+    tw_clear_image(&win->image);  /* Fill with new color or mode */
 }
 
 

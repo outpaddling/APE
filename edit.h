@@ -114,8 +114,8 @@
 #include "macros.h"
 
 /* Convert options flag to tw_new_win flag */
-#define NOCOLOR(o)      BOOL_TO_NO_COLOR(MONO_MODE(o))
-#define NOACS(o)        BOOL_TO_NO_ACS((o)->no_acs)
+#define NOCOLOR(o)      TW_BOOL_TO_NO_COLOR(MONO_MODE(o))
+#define NOACS(o)        TW_BOOL_TO_NO_ACS((o)->no_acs)
 
 /* Color schemes */
 enum { MONO_SCHEME, WHITE_SCHEME, BLUE_SCHEME, BLACK_SCHEME, CYAN_SCHEME, USER_DEFINED };
@@ -170,7 +170,7 @@ typedef struct
     lang_t  *lang_head;
     
     /* Window borders */
-    border_t    border;     /* Border characters for pop-up windows */
+    tw_border_t    border;     /* Border characters for pop-up windows */
     
     /* Booleans: Keep use_delays first and expand_tabs last */
     int     use_delays;     /* Use terminfo delays */
@@ -265,10 +265,10 @@ typedef struct
 typedef struct
 {
     /* Window info */
-    win_t   *window;        /* Outer window boundary */
-    win_t   *text;          /* Writable area of window */
-    win_t   *vscroll_bar;
-    win_t   *hscroll_bar;
+    tw_win_t   *window;        /* Outer window boundary */
+    tw_win_t   *text;          /* Writable area of window */
+    tw_win_t   *vscroll_bar;
+    tw_win_t   *hscroll_bar;
 
     /* Buffer manipulation info */
     line_t  *line;
@@ -378,10 +378,10 @@ typedef struct
 #define PREVIOUS_WORD   '\020'  /* Ctrl+p */
 #define RESUME          '\021'  /* Ctrl+q */
 #define TOGGLE_INS      '\022'  /* Ctrl+r */
-#define KEY_SAVE_FILE   '\023'  /* Ctrl+s */
+#define TW_KEY_SAVE_FILE   '\023'  /* Ctrl+s */
 #define TOGGLE_FILE     '\024'  /* Ctrl+t */
 #define PREVIOUS_PAGE   '\025'  /* Ctrl+u */
-#define KEY_PASTE_AREA  '\026'  /* Ctrl+v */
+#define TW_KEY_PASTE_AREA  '\026'  /* Ctrl+v */
 #define NEXT_WORD       '\027'  /* Ctrl+w */
 #define CUT_AREA        '\030'  /* Ctrl+x */
 #define NEXT_PAGE       '\031'  /* Ctrl+y */

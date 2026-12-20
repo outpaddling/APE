@@ -34,7 +34,7 @@
 #include "edit.h"
 #include "protos.h"
 
-extern term_t  *Terminal;
+extern tw_term_t  *Terminal;
 
 /***************************************************************
  * Print a message in the Swin window, blanking out a specified
@@ -44,7 +44,7 @@ extern term_t  *Terminal;
 void    sprintw(int start_col, int field_len, char *format,...)
 
 {
-    extern win_t    *Swin;
+    extern tw_win_t    *Swin;
     int     c, len;
     char    string[1024] = "";
     va_list arg_ptr;
@@ -93,17 +93,17 @@ void
 global_wins (opt_t *options)
 
 {
-    extern win_t    *Swin, *Bar_win;
-    extern term_t   *Terminal;
+    extern tw_win_t    *Swin, *Bar_win;
+    extern tw_term_t   *Terminal;
 
     /* Set up menu bar on top of screen */
-    Bar_win = tw_new_win(Terminal, 1, TCOLS(Terminal), 0, 0,
-	NO_AUTO_SCROLL|NOCOLOR(options)|NOACS(options));
+    Bar_win = tw_new_win(Terminal, 1, TW_TCOLS(Terminal), 0, 0,
+	TW_IMAGE_NO_AUTO_SCROLL|NOCOLOR(options)|NOACS(options));
     draw_menu_bar(options);
 
     /* Set up status bar at bottom of screen */
-    Swin = tw_new_win(Terminal, 1, TCOLS(Terminal)-1, TLINES(Terminal) - 1, 0,
-	NO_AUTO_SCROLL|NOCOLOR(options)|NOACS(options));
+    Swin = tw_new_win(Terminal, 1, TW_TCOLS(Terminal)-1, TW_TLINES(Terminal) - 1, 0,
+	TW_IMAGE_NO_AUTO_SCROLL|NOCOLOR(options)|NOACS(options));
     draw_status_bar(options);
 }
 
@@ -113,12 +113,12 @@ draw_menu_bar (opt_t *options)
 
 {
     char    menu_bar[256];
-    extern win_t    *Bar_win;
+    extern tw_win_t    *Bar_win;
     
-    iclear_image(&Bar_win->image);
+    tw_clear_image(&Bar_win->image);
     snprintf(menu_bar, 256, "  .File  .Edit  .Search  .Build  .Options  .Custom  %*s  .Help       ",
 	TW_COLS(Bar_win)-59," ");
-    imove_to(&Bar_win->image,0,0);
+    tw_imove_to(&Bar_win->image,0,0);
     tw_high_print(Bar_win,options->bar_fg,options->bar_bg,
 	options->bar_hl_fg,options->bar_hl_bg,menu_bar);
     TW_REDRAW_WIN(Bar_win);   /* Should be able to use TW_RESTORE_WIN */
@@ -143,36 +143,36 @@ draw_menu_bar (opt_t *options)
 void    draw_status_bar(opt_t *options)
 
 {
-    extern term_t   *Terminal;
-    extern win_t    *Swin;
+    extern tw_term_t   *Terminal;
+    extern tw_win_t    *Swin;
 
-    if ( TCOLOR_TERM(Terminal) && !MONO_MODE(options) )
+    if ( TW_TCOLOR_TERM(Terminal) && !MONO_MODE(options) )
     {
 	tw_set_foreground(Swin,options->status_fg);
 	tw_set_background(Swin,options->status_bg);
     }
-    else if ( THAS_REVERSE_MODE(Terminal) )
-	TW_SET_MODES(Swin, REVERSE_MODE);
+    else if ( TW_THAS_REVERSE_MODE(Terminal) )
+	TW_SET_MODES(Swin, TW_MODE_REVERSE);
     else
-	TW_SET_MODES(Swin, HIGHLIGHT_MODE);
+	TW_SET_MODES(Swin, TW_MODE_HIGHLIGHT);
 	
     sprintw(2, TW_COLS(Swin), BAR_HELP);
     sprintw(TW_COLS(Swin)-22,8,"<insert>");
-    tmove_to(Terminal,TLINES(Terminal)-1,TCOLS(Terminal)-2);
-    tinsert_ch(Terminal,' ');
+    tw_tmove_to(Terminal,TW_TLINES(Terminal)-1,TW_TCOLS(Terminal)-2);
+    tw_tinsert_ch(Terminal,' ');
 }
 
 
-win_t    *panel_win(int rows, int cols,
+tw_win_t    *panel_win(int rows, int cols,
 		    int start_row, int start_col, opt_t *options)
 
 {
-    extern term_t   *Terminal;
-    win_t   *win;
+    extern tw_term_t   *Terminal;
+    tw_win_t   *win;
     
     win = tw_new_win(Terminal, rows, cols,
 	    start_row, start_col,
-	    NO_AUTO_SCROLL | SHADOW | NOACS(options) | NOCOLOR(options));
+	    TW_IMAGE_NO_AUTO_SCROLL | TW_IMAGE_SHADOW | NOACS(options) | NOCOLOR(options));
     tw_shadow(win);
     set_popup_color(win, options);
     TW_SET_BORDER(win, options->border);
@@ -182,7 +182,7 @@ win_t    *panel_win(int rows, int cols,
 }
 
 
-win_t   *centered_panel_win(int rows, int cols, opt_t *options)
+tw_win_t   *centered_panel_win(int rows, int cols, opt_t *options)
 
 {
     return panel_win(rows, cols, TWC_CENTER_WIN, TWC_CENTER_WIN, options);
@@ -195,7 +195,7 @@ int     panel_get_string(file_t *file, opt_t *options,
 
 {
     int     status;
-    win_t   *win = NULL;
+    tw_win_t   *win = NULL;
     tw_panel_t panel = TWC_PANEL_INIT;
 
     /* Set up input window */

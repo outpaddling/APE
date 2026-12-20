@@ -37,12 +37,12 @@
 #include "protos.h"
 
 
-int     help_menu(file_t *file, opt_t *options, event_t *event)
+int     help_menu(file_t *file, opt_t *options, tw_event_t *event)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     int     ch, start_row = 1;
-    win_t *help_pop;
+    tw_win_t *help_pop;
     static char cmd[APE_CMD_MAX + 1] = "",
                 topic[APE_CMD_MAX + 1];
     static char *help_text[] = {
@@ -62,8 +62,8 @@ int     help_menu(file_t *file, opt_t *options, event_t *event)
                      options->no_acs, MONO_MODE(options),
                      options->menu_fg, options->menu_bg,
                      options->menu_hl_fg, options->menu_hl_bg);
-    tw_set_win_attr(help_pop,REVERSE_MODE,options->menu_fg,options->menu_bg,
-                    BOLD_MODE,options->menu_hl_fg,options->menu_hl_bg);
+    tw_set_win_attr(help_pop,TW_MODE_REVERSE,options->menu_fg,options->menu_bg,
+                    TW_MODE_BOLD,options->menu_hl_fg,options->menu_hl_bg);
     ch = tw_get_item(help_pop, help_text, event, &start_row,
                     options->reverse_menu,NULL);
     

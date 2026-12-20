@@ -42,7 +42,7 @@
 /* Macro menu */
 
 int     macro_menu(file_t files[], int *af_ptr, opt_t *options,
-                   event_t *event, macro_expand_t expand)
+                   tw_event_t *event, macro_expand_t expand)
 
 {
     int     ch;
@@ -58,16 +58,16 @@ int     macro_menu(file_t files[], int *af_ptr, opt_t *options,
 }
 
 
-int     macro_get_key(file_t *file,opt_t *options,event_t *event,
+int     macro_get_key(file_t *file,opt_t *options,tw_event_t *event,
                     char selected_text[],int line,int col)
 
 {
-    extern term_t   *Terminal;
-    extern win_t    *Swin;
+    extern tw_term_t   *Terminal;
+    extern tw_win_t    *Swin;
     
     int     ch, start_row = 1, count;
     char    *menu_text[MACRO_MAX_MENU_ITEMS+2], *ok_button[2] = OK_BUTTON;
-    win_t   *macro_menu;
+    tw_win_t   *macro_menu;
     
     if ( (count = read_macros(file,menu_text)) == -1 )
     {
@@ -85,15 +85,15 @@ int     macro_get_key(file_t *file,opt_t *options,event_t *event,
                      options->menu_fg, options->menu_bg,
                      options->menu_hl_fg, options->menu_hl_bg);
 
-    tw_set_win_attr(macro_menu,REVERSE_MODE,options->menu_fg,options->menu_bg,
-                    BOLD_MODE,options->menu_hl_fg,options->menu_hl_bg);
+    tw_set_win_attr(macro_menu,TW_MODE_REVERSE,options->menu_fg,options->menu_bg,
+                    TW_MODE_BOLD,options->menu_hl_fg,options->menu_hl_bg);
     ch = tw_get_item(macro_menu, menu_text, event, &start_row,
                     options->reverse_menu, selected_text);
     
     if ( (selected_text != NULL) && (memcmp(selected_text, "SUBMENU", 7) == 0) )
     {
         sprintw(2, 50, "Submenu selected.");
-        tgetc(Terminal);
+        tw_tgetc(Terminal);
     }
 
     tw_del_win(&macro_menu);
@@ -118,7 +118,7 @@ int     macro_valid_key(int ch, char *menu_text[])
     {
         p = strchr(menu_text[c], '.');
         /*sprintw(2, 50, "%s %c %c", menu_text[c], ch, p[1]);
-        tgetc(Terminal);*/
+        tw_tgetc(Terminal);*/
         if ( (p != NULL) && (ch == tolower(p[1])) )
             return 1;
     }
@@ -144,7 +144,7 @@ int     macro_new_item(file_t files[],
     int     ch, done, flags, status;
     size_t  save_line, save_col, save_topline;
     char    *save_curchar;
-    win_t   *win;
+    tw_win_t   *win;
     tw_panel_t panel = TWC_PANEL_INIT;
     
     strlcpy(menu_text,default_text,TWC_MENU_TEXT_LEN+1);
@@ -265,7 +265,7 @@ int     macro_new_item(file_t files[],
 
 
 int 
-macro_remove (file_t *file, opt_t *options, event_t *event, char selected_text[])
+macro_remove (file_t *file, opt_t *options, tw_event_t *event, char selected_text[])
 
 {
     int     ch;
@@ -736,7 +736,7 @@ int     menu_text_cmp(char **pp1,char **pp2)
 
 
 int     macro_replace(file_t files[], int *af_ptr, opt_t *options,
-                    buff_t *cut_buff, event_t *event)
+                    buff_t *cut_buff, tw_event_t *event)
 
 {
     char    selected_text[TWC_MENU_TEXT_LEN+1];
@@ -753,7 +753,7 @@ int     macro_edit(
     int *af_ptr,
     opt_t *options,
     buff_t *cut_buff,
-    event_t *event )
+    tw_event_t *event )
 
 {
     int     ch;
@@ -785,9 +785,9 @@ int     macro_new_submenu(file_t files[],
     struct stat st;
     FILE    *fp;
     int     done, status;
-    win_t   *win;
+    tw_win_t   *win;
     tw_panel_t panel = TWC_PANEL_INIT;
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     
     strlcpy(menu_text,default_text,TWC_MENU_TEXT_LEN+1);
 

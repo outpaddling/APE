@@ -46,12 +46,12 @@
  *******************************************************/
 
 int 
-build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t *errfile, buff_t *cut_buff, event_t *event)
+build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t *errfile, buff_t *cut_buff, tw_event_t *event)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     int     ch, start_row = 1, c, status = 0;
-    win_t *build_pop;
+    tw_win_t *build_pop;
     struct stat mkst;
     static char *build_text[20];
 
@@ -60,8 +60,8 @@ build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t 
                      options->no_acs, MONO_MODE(options),
                      options->menu_fg, options->menu_bg,
                      options->menu_hl_fg, options->menu_hl_bg);
-    tw_set_win_attr(build_pop, REVERSE_MODE, options->menu_fg, options->menu_bg,
-                    BOLD_MODE, options->menu_hl_fg, options->menu_hl_bg);
+    tw_set_win_attr(build_pop, TW_MODE_REVERSE, options->menu_fg, options->menu_bg,
+                    TW_MODE_BOLD, options->menu_hl_fg, options->menu_hl_bg);
     ch = tw_get_item(build_pop, build_text, event, &start_row,
                     options->reverse_menu, NULL);
     switch (ch)
@@ -374,7 +374,7 @@ int
 run_prog (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *options, int flags)
 
 {
-    extern term_t   *Terminal;
+    extern tw_term_t   *Terminal;
     char    run_cmd[APE_CMD_MAX + 6] = "",
             upload_cmd[APE_CMD_MAX + 6] = "";
     int     run_status,
@@ -404,7 +404,7 @@ run_prog (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *option
         {
             sprintw(2, TWC_ST_LEN, "Cannot chdir to %s",
                     project->make_directory);
-            tgetc(Terminal);
+            tw_tgetc(Terminal);
         }
     }
     else
@@ -422,7 +422,7 @@ run_prog (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *option
         {
             sprintw(2, TWC_ST_LEN, "Cannot chdir to %s",
                     files[af].run_directory);
-            tgetc(Terminal);
+            tw_tgetc(Terminal);
         }
     }
 
@@ -753,7 +753,7 @@ void    set_makefile(proj_t *project, char *makefile, file_t *file,
                     opt_t *options)
 
 {
-    win_t   *win;
+    tw_win_t   *win;
     tw_panel_t panel = TWC_PANEL_INIT;
     int     nogood, status;
     char    *ok_button[2] = OK_BUTTON;
@@ -1179,7 +1179,7 @@ void    parse_makefile(proj_t *project, char *makefile, opt_t *options)
         if ( *ident != '\0' )
         {
             //sprintw(2,50,"Parsed %s", ident);
-            //tgetc(Terminal);
+            //tw_tgetc(Terminal);
             skip_space(&p);
             
             if ( (strcmp(ident, "include") == 0) ||
