@@ -29,7 +29,7 @@
 #include <string.h>
 #include <fcntl.h>
 #include <stdlib.h>
-#include "twintk_term.h"
+#include "twintk-term.h"
 #include "ascii.h"
 #include "protos.h"
 
