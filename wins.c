@@ -66,13 +66,13 @@ void    sprintw(int start_col, int field_len, char *format,...)
     }
 
     /* Print message */
-    tw_move_to(Swin, 0, start_col);
-    tw_puts(Swin, string);
+    tw_wmove_to(Swin, 0, start_col);
+    tw_wputs(Swin, string);
 
     /* Clear to end of field */
     for (c = len; c < field_len; ++c)
-	tw_putc(Swin, ' ');
-    tw_move_to(Swin,0,start_col+len);
+	tw_wputc(Swin, ' ');
+    tw_wmove_to(Swin,0,start_col+len);
     va_end(arg_ptr);
 }
 
@@ -97,12 +97,12 @@ global_wins (opt_t *options)
     extern tw_term_t   *Terminal;
 
     /* Set up menu bar on top of screen */
-    Bar_win = tw_new_win(Terminal, 1, TW_TCOLS(Terminal), 0, 0,
+    Bar_win = tw_wnew_win(Terminal, 1, TW_TCOLS(Terminal), 0, 0,
 	TW_IMAGE_NO_AUTO_SCROLL|NOCOLOR(options)|NOACS(options));
     draw_menu_bar(options);
 
     /* Set up status bar at bottom of screen */
-    Swin = tw_new_win(Terminal, 1, TW_TCOLS(Terminal)-1, TW_TLINES(Terminal) - 1, 0,
+    Swin = tw_wnew_win(Terminal, 1, TW_TCOLS(Terminal)-1, TW_TLINES(Terminal) - 1, 0,
 	TW_IMAGE_NO_AUTO_SCROLL|NOCOLOR(options)|NOACS(options));
     draw_status_bar(options);
 }
@@ -117,11 +117,11 @@ draw_menu_bar (opt_t *options)
     
     tw_clear_image(&Bar_win->image);
     snprintf(menu_bar, 256, "  .File  .Edit  .Search  .Build  .Options  .Custom  %*s  .Help       ",
-	TW_COLS(Bar_win)-59," ");
+	TW_WCOLS(Bar_win)-59," ");
     tw_imove_to(&Bar_win->image,0,0);
-    tw_high_print(Bar_win,options->bar_fg,options->bar_bg,
+    tw_whigh_print(Bar_win,options->bar_fg,options->bar_bg,
 	options->bar_hl_fg,options->bar_hl_bg,menu_bar);
-    TW_REDRAW_WIN(Bar_win);   /* Should be able to use TW_RESTORE_WIN */
+    TW_WREDRAW_WIN(Bar_win);   /* Should be able to use TW_WRESTORE_WIN */
 }
 
 
@@ -148,16 +148,16 @@ void    draw_status_bar(opt_t *options)
 
     if ( TW_TCOLOR_TERM(Terminal) && !MONO_MODE(options) )
     {
-	tw_set_foreground(Swin,options->status_fg);
-	tw_set_background(Swin,options->status_bg);
+	tw_wset_foreground(Swin,options->status_fg);
+	tw_wset_background(Swin,options->status_bg);
     }
     else if ( TW_THAS_REVERSE_MODE(Terminal) )
-	TW_SET_MODES(Swin, TW_MODE_REVERSE);
+	TW_WSET_MODES(Swin, TW_MODE_REVERSE);
     else
-	TW_SET_MODES(Swin, TW_MODE_HIGHLIGHT);
+	TW_WSET_MODES(Swin, TW_MODE_HIGHLIGHT);
 	
-    sprintw(2, TW_COLS(Swin), BAR_HELP);
-    sprintw(TW_COLS(Swin)-22,8,"<insert>");
+    sprintw(2, TW_WCOLS(Swin), BAR_HELP);
+    sprintw(TW_WCOLS(Swin)-22,8,"<insert>");
     tw_tmove_to(Terminal,TW_TLINES(Terminal)-1,TW_TCOLS(Terminal)-2);
     tw_tinsert_ch(Terminal,' ');
 }
@@ -170,14 +170,14 @@ tw_win_t    *panel_win(int rows, int cols,
     extern tw_term_t   *Terminal;
     tw_win_t   *win;
     
-    win = tw_new_win(Terminal, rows, cols,
+    win = tw_wnew_win(Terminal, rows, cols,
 	    start_row, start_col,
 	    TW_IMAGE_NO_AUTO_SCROLL | TW_IMAGE_SHADOW | NOACS(options) | NOCOLOR(options));
-    tw_shadow(win);
+    tw_wshadow(win);
     set_popup_color(win, options);
-    TW_SET_BORDER(win, options->border);
-    tw_draw_border(win);
-    TW_RESTORE_WIN(win);
+    TW_WSET_BORDER(win, options->border);
+    tw_wdraw_border(win);
+    TW_WRESTORE_WIN(win);
     return win;
 }
 
@@ -185,13 +185,13 @@ tw_win_t    *panel_win(int rows, int cols,
 tw_win_t   *centered_panel_win(int rows, int cols, opt_t *options)
 
 {
-    return panel_win(rows, cols, TWC_CENTER_WIN, TWC_CENTER_WIN, options);
+    return panel_win(rows, cols, TW_WCENTER_WIN, TW_WCENTER_WIN, options);
 }
 
 
 int     panel_get_string(file_t *file, opt_t *options,
 	    size_t len, const char *prompt, const char *help,
-	    tw_str_t string_type, char *string)
+	    tw_wstr_t string_type, char *string)
 
 {
     int     status;
@@ -203,10 +203,10 @@ int     panel_get_string(file_t *file, opt_t *options,
     tw_init_string(&panel, 2, 3, len, 40, string_type,
 		(char *)prompt, (char *)help, string);
 
-    status = tw_input_panel(win, &panel, TW_LINES(win) - 3);
-    tw_del_win(&win);
+    status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
+    tw_wdel_win(&win);
     
-    TW_RESTORE_WIN(file->window);
+    TW_WRESTORE_WIN(file->window);
     
     return status;
 }

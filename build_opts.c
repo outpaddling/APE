@@ -96,52 +96,52 @@ language_options (file_t *file, opt_t *options)
     win = centered_panel_win(20, 75, options);
 
     /* Input options */
-    tw_init_string(&panel, 2, 2, LANG_ID_LEN, 15, TWC_VERBATIM,
+    tw_init_string(&panel, 2, 2, LANG_ID_LEN, 15, TW_WVERBATIM,
                    "Language name:   ",
                    " Common name of the language. (Case sensitive) ",
                    file->lang->lang_name);
     tw_init_string(&panel, 2, 35, SPEC_LEN, 23,
-                    TWC_VERBATIM, "File spec(s): ",
+                    TW_WVERBATIM, "File spec(s): ",
             " Filespec matching source file name, e.g. '*.c', 'Makefile'. ",
                    file->lang->name_spec);
-    tw_init_string(&panel, 3, 2, LANG_ID_LEN, TW_COLS(win) - 21, TWC_VERBATIM,
+    tw_init_string(&panel, 3, 2, LANG_ID_LEN, TW_WCOLS(win) - 21, TW_WVERBATIM,
                    "Language ID:     ",
                    " Comment on first line of script identifying language. ",
                    file->lang->id_comment);
-    tw_init_string(&panel, 4, 2, APE_PATH_MAX, TW_COLS(win) - 21, TWC_VERBATIM, "Compiler:        ",
+    tw_init_string(&panel, 4, 2, APE_PATH_MAX, TW_WCOLS(win) - 21, TW_WVERBATIM, "Compiler:        ",
                    " Compile command name. ", file->lang->compiler_cmd);
-    tw_init_string(&panel, 5, 2, OPTION_LEN, TW_COLS(win) - 21, TWC_VERBATIM, "Compile options: ",
+    tw_init_string(&panel, 5, 2, OPTION_LEN, TW_WCOLS(win) - 21, TW_WVERBATIM, "Compile options: ",
     " Compiler options preceding source file name in all compile commands. ",
                    file->lang->compile_flags);
-    tw_init_string(&panel, 6, 2, COMPILE_ONLY_LEN, TW_COLS(win) - 21, TWC_VERBATIM,
+    tw_init_string(&panel, 6, 2, COMPILE_ONLY_LEN, TW_WCOLS(win) - 21, TW_WVERBATIM,
                    "Compile only:    ",
                    " Options used to compile to object (no link). ",
                    file->lang->compile_only_flag);
-    tw_init_string(&panel, 7, 2, OPTION_LEN, TW_COLS(win) - 21, TWC_VERBATIM, "Link options:    ",
+    tw_init_string(&panel, 7, 2, OPTION_LEN, TW_WCOLS(win) - 21, TW_WVERBATIM, "Link options:    ",
                    " Compiler options that go after the source file name. ",
                    file->lang->link_flags);
-    tw_init_string(&panel, 8, 2, SYNTAX_CHECK_LEN, TW_COLS(win) - 21, TWC_VERBATIM, "Syntax check:    ",
+    tw_init_string(&panel, 8, 2, SYNTAX_CHECK_LEN, TW_WCOLS(win) - 21, TW_WVERBATIM, "Syntax check:    ",
                    " Compiler options to run syntax check only. ",
                    file->lang->syntax_check_flag);
-    tw_init_string(&panel, 9, 2, APE_PATH_MAX, TW_COLS(win) - 21,
-                   TWC_VERBATIM, "Run prefix:      ",
+    tw_init_string(&panel, 9, 2, APE_PATH_MAX, TW_WCOLS(win) - 21,
+                   TW_WVERBATIM, "Run prefix:      ",
                    " Command preceding executable name in execute command. ",
                    file->lang->run_prefix);
-    tw_init_string(&panel, 10, 2, APE_PATH_MAX, TW_COLS(win) - 21,
-                   TWC_VERBATIM, "Upload prefix:   ",
+    tw_init_string(&panel, 10, 2, APE_PATH_MAX, TW_WCOLS(win) - 21,
+                   TW_WVERBATIM, "Upload prefix:   ",
                    " Command preceding executable name in upload command. ",
                    file->lang->upload_prefix);
-    tw_init_string(&panel, 11, 2, ERR_FORMAT_LEN, TW_COLS(win) - 21, TWC_VERBATIM, "Error format:    ",
+    tw_init_string(&panel, 11, 2, ERR_FORMAT_LEN, TW_WCOLS(win) - 21, TW_WVERBATIM, "Error format:    ",
          " \\fn=filename, \\ln=line #, \\te=message, \\ig=text to ignore. ",
                    file->lang->error_msg_format);
-    tw_init_string(&panel, 12, 2, APE_PATH_MAX, TW_COLS(win) - 21, TWC_VERBATIM, "Executable name: ",
+    tw_init_string(&panel, 12, 2, APE_PATH_MAX, TW_WCOLS(win) - 21, TW_WVERBATIM, "Executable name: ",
          " \\fn = source file name, \\st = source name without extension. ",
                    file->lang->executable_name);
     tw_init_enum(&panel, 13, 2, EXE_SRC_LEN, exe_options, "Compiler output: ",
                  " Where does compiler output go?  Hit <space> to toggle. ",
                  file->lang->executable_spec);
-    tw_init_string(&panel, 13, 40, OUTPUT_FLAG_LEN, TW_COLS(win) - 63,
-                   TWC_VERBATIM, "Compile output flag: ",
+    tw_init_string(&panel, 13, 40, OUTPUT_FLAG_LEN, TW_WCOLS(win) - 63,
+                   TW_WVERBATIM, "Compile output flag: ",
                    " E.g. '-o ', '-O='.  Include trailing space! ",
                    file->lang->compile_output_flag);
     tw_init_enum(&panel, 14, 2, 4, yes_no, "Auto wrap?       ",
@@ -155,8 +155,8 @@ language_options (file_t *file, opt_t *options)
 
     do
     {
-        status = tw_input_panel(win, &panel, TW_LINES(win) - 3);
-        if ( (TW_EXIT_KEY(status) == TWC_INPUT_CANCEL) ||
+        status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
+        if ( (TW_EXIT_KEY(status) == TW_WINPUT_CANCEL) ||
               xt_strblank(file->lang->error_msg_format) ||
               ( strstr(file->lang->error_msg_format,"\\ln") &&
                 strstr(file->lang->error_msg_format,"\\fn") &&
@@ -172,7 +172,7 @@ language_options (file_t *file, opt_t *options)
                 "or contain \\ln, \\fn, and \\te.", buttons, options);
             options_ok = 0;
         }
-        TW_RESTORE_WIN(win);
+        TW_WRESTORE_WIN(win);
     }   while ( ! options_ok );
     
     file->lang->auto_wrap = (strcmp(auto_wrap, "Yes") == 0);
@@ -206,10 +206,10 @@ language_options (file_t *file, opt_t *options)
     snprintf(file->run_cmd, APE_CMD_MAX,
              "%s ./%s", file->lang->run_prefix, file->executable);
 
-    tw_del_win(&win);
+    tw_wdel_win(&win);
 
     /* Cause options to be saved if necessary */
-    return TW_EXIT_KEY(status) == TWC_INPUT_DONE;
+    return TW_EXIT_KEY(status) == TW_WINPUT_DONE;
 }
 
 

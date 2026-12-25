@@ -160,7 +160,7 @@ check_makefile (proj_t *project, char *makefile, file_t *file, opt_t *options)
     }
     else
         retcode = -1;   /* File does not exist */
-    TW_RESTORE_WIN(file->window);
+    TW_WRESTORE_WIN(file->window);
     return retcode;
 }
 

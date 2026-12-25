@@ -84,12 +84,12 @@ void    insert_expand_tabs(file_t *file, int key,
 	*/
 	if ((file->insert) || (file->curcol == file->line[curline].length))
 	{
-	    tw_insertc(file->text, key);
+	    tw_winsertc(file->text, key);
 	    memmove(file->curchar + 1, file->curchar, len - file->curcol + 1);
 	    ++file->line[curline].length;
 	}
 	else    /* Otherwise, just replace the char at curchar */
-	    tw_putc(file->text, key);
+	    tw_wputc(file->text, key);
 	
 	undo_stack_push(&file->undo_record, file->curline, ACTUAL_COL(file),
 		  UNDO_ITEM_INSERT_CHAR, UNDO_ITEM_NO_TEXT);
@@ -178,7 +178,7 @@ void    insert_real_tabs(file_t *file, int key,
 	}
 	update_cursor_no_snap(file,options,cut_buff);
 
-	tw_putc(file->text, key);
+	tw_wputc(file->text, key);
 	*file->curchar = key;
 	++file->curchar;
 	++file->curcol;
@@ -420,15 +420,15 @@ int     del_under_expand_tabs(file_t *file,opt_t *options,buff_t *cut_buff)
     len = --file->line[file->curline].length;
     xt_strlbasecpy(ptr, file->line[file->curline].buff, ptr + 1,
 	       LINE_BUFF_SIZE(len + 1));
-    last = file->leftcol + TW_COLS(file->text) - 2;
-    tw_del_ch(file->text);
+    last = file->leftcol + TW_WCOLS(file->text) - 2;
+    tw_wdel_ch(file->text);
     if (len > last)         /* Bring in character from beyond right
 			     * margin */
     {
-	TW_FIND_CURSOR(file->text, y, x);
-	tw_move_to(file->text, y, last-file->leftcol);
-	tw_putc(file->text, file->line[file->curline].buff[last]);
-	tw_move_to(file->text, y, x);
+	TW_WFIND_CURSOR(file->text, y, x);
+	tw_wmove_to(file->text, y, last-file->leftcol);
+	tw_wputc(file->text, file->line[file->curline].buff[last]);
+	tw_wmove_to(file->text, y, x);
     }
     return 0;
 }
@@ -463,12 +463,12 @@ combine_lines (file_t *file, opt_t *options, buff_t *cut_buff)
 
 	/* Update text window */
 	update_line(file, options, cut_buff, curline, file->leftcol);
-	line = TW_CUR_LINE(file->text);
-	if (line != TW_LINES(file->text) - 1)
+	line = TW_WCUR_LINE(file->text);
+	if (line != TW_WLINES(file->text) - 1)
 	{
-	    tw_move_to(file->text, line + 1, 0);
-	    tw_del_line(file->text);
-	    update_line(file, options, cut_buff, file->topline + TW_LINES(file->text) - 1, file->leftcol);
+	    tw_wmove_to(file->text, line + 1, 0);
+	    tw_wdel_line(file->text);
+	    update_line(file, options, cut_buff, file->topline + TW_WLINES(file->text) - 1, file->leftcol);
 	}
 	update_cursor(file,options,cut_buff);
     }
@@ -544,7 +544,7 @@ void    del_left_expand_tabs(file_t *file, opt_t *options,
 	else
 	{
 	    *file->curchar = ' ';
-	    tw_puts(file->text, " \b");
+	    tw_wputs(file->text, " \b");
 	    SET_MODIFIED(file); /* Also handled by del_under */
 	}
     }
@@ -581,36 +581,36 @@ new_line (file_t *file, opt_t *options, buff_t *cut_buff, unsigned long time_dif
     check_column(file, options, cut_buff);
 
     /* Make sure new line is in screen */
-    TW_FIND_CURSOR(file->text, line, col);
-    if (line == TW_LINES(file->text) - 1)
+    TW_WFIND_CURSOR(file->text, line, col);
+    if (line == TW_WLINES(file->text) - 1)
     {
 	move_down(file, options, cut_buff);       /* Cause a scroll */
 	move_up(file, options, cut_buff);
-	TW_FIND_CURSOR(file->text, line, col);
+	TW_WFIND_CURSOR(file->text, line, col);
 	if (!options->smooth_scroll)
 	    already_inserted = 1;
     }
 
     if (col > 0)                /* Splitting line? */
     {
-	/* tw_move_to(file->text,line+1,0); *//* Why? */
+	/* tw_wmove_to(file->text,line+1,0); *//* Why? */
 	if (!already_inserted)
 	{
 	    /* Insert a new line below current line */
-	    if ( line < TW_LINES(file->text)-1 )
-		tw_move_to(file->text,line+1,col);
-	    tw_insert_line(file->text);
-	    tw_move_to(file->text,line,col);
+	    if ( line < TW_WLINES(file->text)-1 )
+		tw_wmove_to(file->text,line+1,col);
+	    tw_winsert_line(file->text);
+	    tw_wmove_to(file->text,line,col);
 	}
 	update_line(file, options, cut_buff, file->curline, file->leftcol);    /* First half of split line */
 	update_line(file, options, cut_buff, file->curline + 1, file->leftcol);        /* Second half */
     }
     else if (!already_inserted)
     {
-	tw_insert_line(file->text);       /* Not splitting line */
+	tw_winsert_line(file->text);       /* Not splitting line */
     }
 
-    tw_move_to(file->text, line, col);
+    tw_wmove_to(file->text, line, col);
     move_ret(file, options, cut_buff);
 
     /* Retag in case new line is within a token */
@@ -863,7 +863,7 @@ auto_wrap (file_t *file, opt_t *options, buff_t *cut_buff)
     
     /* Find last space in line */
     start_line = file->line[curline].buff;
-    end_line = start_line+TW_COLS(file->text)-4;
+    end_line = start_line+TW_WCOLS(file->text)-4;
     for (p=end_line-1; !isspace(*p) && (p>start_line); --p)
 	;
     
@@ -958,7 +958,7 @@ format_paragraph (file_t *file, opt_t *options, buff_t *cut_buff)
     {
 	curline = file->curline;
 	/* Fill up the current line */
-	while ( (file->line[curline].length < TW_COLS(file->text) - right_margin) &&
+	while ( (file->line[curline].length < TW_WCOLS(file->text) - right_margin) &&
 		(curline < file->total_lines-1) &&
 		!xt_strblank(file->line[curline+1].buff) )
 	{
@@ -973,9 +973,9 @@ format_paragraph (file_t *file, opt_t *options, buff_t *cut_buff)
 	}
 	
 	/* Find a place to break the line */
-	if ( file->line[curline].length > TW_COLS(file->text) - right_margin )
+	if ( file->line[curline].length > TW_WCOLS(file->text) - right_margin )
 	{
-	    for (c=TW_COLS(file->text) - right_margin; 
+	    for (c=TW_WCOLS(file->text) - right_margin; 
 		!isspace(file->line[curline].buff[c]); --c)
 		;
 	    file->curcol = c;

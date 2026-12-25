@@ -70,8 +70,8 @@ notify (void)
     if (pid == Pid)
     {
 	stat_mesg("Background job ended. Type Ctrl+a.");
-	TW_FLUSH_OUT(Swin);
-	while (tw_getc(Swin) != '\001')
+	TW_WFLUSH_OUT(Swin);
+	while (tw_wgetc(Swin) != '\001')
 	    ;
 	stat_mesg("Thanks for using notify()...");
 	Pid = 0;

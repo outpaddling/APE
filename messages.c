@@ -63,15 +63,15 @@ print_seq (tw_win_t *win, char *key_seq)
     for (p = key_seq; *p != '\0'; ++p)
     {
 	if (isgraph(*p))
-	    tw_putc(win, *p);
+	    tw_wputc(win, *p);
 	else
 	if (*p == 033)
-	    tw_printf(win, "<Esc>-");
+	    tw_wprintf(win, "<Esc>-");
 	else
 	if ((*p >= 0) && (*p <= 26))
-	    tw_printf(win, "Ctrl+%c", *p + -1 + 'a');
+	    tw_wprintf(win, "Ctrl+%c", *p + -1 + 'a');
 	else
-	    tw_printf(win, "\\%03o", (unsigned) *p % 0xff);
+	    tw_wprintf(win, "\\%03o", (unsigned) *p % 0xff);
     }
 }
 
@@ -105,9 +105,9 @@ display_mode (file_t *file)
     extern tw_win_t    *Swin;
     
     if (file->insert)
-	sprintw(TW_COLS(Swin) - 22, 9, "<insert>");
+	sprintw(TW_WCOLS(Swin) - 22, 9, "<insert>");
     else
-	sprintw(TW_COLS(Swin) - 22, 9, "<replace>");
+	sprintw(TW_WCOLS(Swin) - 22, 9, "<replace>");
 }
 
 
@@ -130,15 +130,15 @@ show_cursor_pos (opt_t *options, file_t *file)
     oldline = file->curline;
     
     /* Display numbers */
-    tw_move_to(Swin,0,TW_COLS(Swin)-12);
-    tw_puts(Swin,num_str);
+    tw_wmove_to(Swin,0,TW_WCOLS(Swin)-12);
+    tw_wputs(Swin,num_str);
     
     /* Blank out garbage left by previous larger numbers */
     if ( old_len < len )
 	old_len = len;
     while ( old_len > len )
     {
-	tw_putc(Swin,' ');
+	tw_wputc(Swin,' ');
 	--old_len;
     }
 }
@@ -159,7 +159,7 @@ int     popup_mesg(char *format,char *buttons[],opt_t *options,...)
     msg2[0] = strtok(temp,"\n");
     for (c=1; (msg2[c] = strtok(NULL,"\n")) != NULL; ++c)
 	;
-    status = tw_response_win(Terminal, TWC_CENTER_WIN, TWC_CENTER_WIN,
+    status = tw_wresponse_win(Terminal, TW_WCENTER_WIN, TW_WCENTER_WIN,
 			msg2, buttons,
 			NOCOLOR(options)|NOACS(options),&options->border);
     va_end(ap);

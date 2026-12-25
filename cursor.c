@@ -42,9 +42,9 @@ scroll_file (file_t *file, opt_t *options, buff_t *cut_buff, direc_t direction)
     if ( !options->smooth_scroll )   /* 1/2 page up or down */
     {
 	if (direction == SCROLL_FORWARD)
-	    lines = MIN(TW_LINES(file->text) / 2, file->total_lines - file->curline); /* ;lkasjfk;lsjf;klsajfk;lsk;lf;kasfkasjfkasfk;asfjasfj */
+	    lines = MIN(TW_WLINES(file->text) / 2, file->total_lines - file->curline); /* ;lkasjfk;lsjf;klsajfk;lsk;lf;kasfkasjfkasfk;asfjasfj */
 	else
-	    lines = -MIN(TW_LINES(file->text) / 2, file->curline + 1);
+	    lines = -MIN(TW_WLINES(file->text) / 2, file->curline + 1);
 	file->topline += lines;
 	update_win(file,options,cut_buff);
     }
@@ -55,8 +55,8 @@ scroll_file (file_t *file, opt_t *options, buff_t *cut_buff, direc_t direction)
 		if ( file->curline < file->total_lines)
 		{
 		    file->topline++;
-		    tw_scroll_forward(file->text);
-		    update_line(file,options,cut_buff,file->topline+TW_LINES(file->text)-1,file->leftcol);
+		    tw_wscroll_forward(file->text);
+		    update_line(file,options,cut_buff,file->topline+TW_WLINES(file->text)-1,file->leftcol);
 		    update_cursor(file,options,cut_buff);
 		}
 		break;
@@ -64,7 +64,7 @@ scroll_file (file_t *file, opt_t *options, buff_t *cut_buff, direc_t direction)
 		if ( (int)file->curline >= 0 )
 		{
 		    file->topline--;
-		    tw_scroll_reverse(file->text);
+		    tw_wscroll_reverse(file->text);
 		    update_line(file,options,cut_buff,file->topline,file->leftcol);
 		    update_cursor(file,options,cut_buff);
 		}
@@ -84,13 +84,13 @@ move_up (file_t *file, opt_t *options, buff_t *cut_buff)
     synhigh_update(file,file->curline,options,cut_buff);
     if (file->curline != 0)
     {
-	// TW_FIND_CURSOR(file->text, y, x);
+	// TW_WFIND_CURSOR(file->text, y, x);
 	--file->curline;
 
 	newcol = MIN(file->line[file->curline].length, file->curcol);
 	file->curchar = file->line[file->curline].buff + newcol;
     
-	if (TW_CUR_LINE(file->text) == 0)
+	if (TW_WCUR_LINE(file->text) == 0)
 	    scroll_file(file, options, cut_buff, SCROLL_REVERSE);
 	update_cursor(file,options,cut_buff);
     }
@@ -106,8 +106,8 @@ move_down (file_t *file, opt_t *options, buff_t *cut_buff)
     synhigh_update(file,file->curline,options,cut_buff);
     if (file->curline < file->total_lines - 1)
     {
-	// TW_FIND_CURSOR(file->text, y, x);
-	curline = TW_CUR_LINE(file->text);
+	// TW_WFIND_CURSOR(file->text, y, x);
+	curline = TW_WCUR_LINE(file->text);
 	++file->curline;
 
 	/* Check line length before moving directly down */
@@ -115,7 +115,7 @@ move_down (file_t *file, opt_t *options, buff_t *cut_buff)
 	file->curchar = file->line[file->curline].buff + newcol;
 
 	/* Scroll if necessary */
-	if (curline == TW_LINES(file->text) - 1)
+	if (curline == TW_WLINES(file->text) - 1)
 	    scroll_file(file, options, cut_buff, SCROLL_FORWARD);
 	update_cursor(file,options,cut_buff);
     }
@@ -206,14 +206,14 @@ move_ret (file_t *file, opt_t *options, buff_t *cut_buff)
     synhigh_update(file,file->curline,options,cut_buff);
     if (file->curline < file->total_lines - 1)
     {
-	// TW_FIND_CURSOR(file->text, y, x);
+	// TW_WFIND_CURSOR(file->text, y, x);
 	++file->curline;
 	lptr = file->line[file->curline].buff;
 	file->curchar = lptr;
 	while (isspace(*(file->curchar)))
 	    ++file->curchar;
 	file->curcol = file->curchar - lptr;
-	if (TW_CUR_LINE(file->text) == TW_LINES(file->text) - 1)
+	if (TW_WCUR_LINE(file->text) == TW_WLINES(file->text) - 1)
 	    scroll_file(file, options, cut_buff, SCROLL_FORWARD);
 	update_cursor(file,options,cut_buff);
     }
@@ -259,7 +259,7 @@ void    end_file_no_redraw(file_t *file)
 
 {
     file->curline = file->total_lines - 1;
-    file->topline = MAX((long)file->total_lines - TW_LINES(file->text), 0);
+    file->topline = MAX((long)file->total_lines - TW_WLINES(file->text), 0);
     file->curchar = file->line[file->curline].buff;
     file->curcol = 0;
 }
@@ -292,7 +292,7 @@ page_up (file_t *file, opt_t *options, buff_t *cut_buff)
 {
     int     lines_up;
     
-    lines_up = MIN(TW_LINES(file->text)-1, file->topline);
+    lines_up = MIN(TW_WLINES(file->text)-1, file->topline);
     file->curline -= lines_up;
     file->topline -= lines_up;
     file->curchar = file->line[file->curline].buff +
@@ -310,10 +310,10 @@ page_down (file_t *file, opt_t *options, buff_t *cut_buff)
     int     lines;
 
     /* Don't try to scroll if end of file is on screen */
-    if (file->total_lines - file->topline > TW_LINES(file->text)-1)
+    if (file->total_lines - file->topline > TW_WLINES(file->text)-1)
     {
-	lines = MIN(TW_LINES(file->text)-1,
-	    file->total_lines - file->topline - TW_LINES(file->text));
+	lines = MIN(TW_WLINES(file->text)-1,
+	    file->total_lines - file->topline - TW_WLINES(file->text));
 	file->curline += lines;
 	file->topline += lines;
 	file->curchar = file->line[file->curline].buff +
@@ -362,7 +362,7 @@ page_top (file_t *file, opt_t *options, buff_t *cut_buff)
 
 {
     file->topline = file->curline;
-    // TW_FIND_CURSOR(file->text, y, x);
+    // TW_WFIND_CURSOR(file->text, y, x);
     update_win(file,options,cut_buff);
 }
 
@@ -390,11 +390,11 @@ gotoline (file_t *file, opt_t *options, buff_t *cut_buff)
     tw_init_long(&panel, 2, 3, 0, file->total_lines,
 		"Go to line? ","", &linenum);
 
-    status = tw_input_panel(win, &panel, TW_LINES(win) - 3);
-    tw_del_win(&win);
-    TW_RESTORE_WIN(file->window);
+    status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
+    tw_wdel_win(&win);
+    TW_WRESTORE_WIN(file->window);
 
-    if ( (status != TWC_INPUT_CANCEL) && (linenum >= 1) )
+    if ( (status != TW_WINPUT_CANCEL) && (linenum >= 1) )
     {
 	move_to(file,options,cut_buff,linenum-1,0L);
 	update_win(file,options,cut_buff);
@@ -412,8 +412,8 @@ move_to (file_t *file, opt_t *options, buff_t *cut_buff, long linenum, long col)
     
     /* Need to scroll? */
     if ( (linenum < file->topline) ||
-	 (linenum >= file->topline + TW_LINES(file->text)) )
-	file->topline = MAX(file->curline - (int)TW_LINES(file->text) / 2, 0);
+	 (linenum >= file->topline + TW_WLINES(file->text)) )
+	file->topline = MAX(file->curline - (int)TW_WLINES(file->text) / 2, 0);
     update_cursor(file,options,cut_buff);
 }
 
@@ -428,7 +428,7 @@ update_cursor (file_t *file, opt_t *options, buff_t *cut_buff)
 {
     check_column(file,options,cut_buff);
     //sprintw(40,20,"Updating to %d %d",file->leftcol,ACTUAL_COL(file));
-    tw_move_to(file->text,file->curline-file->topline,
+    tw_wmove_to(file->text,file->curline-file->topline,
 		ACTUAL_COL(file)-file->leftcol);
 }
 
@@ -443,7 +443,7 @@ update_cursor_no_snap (file_t *file, opt_t *options, buff_t *cut_buff)
 {
     check_column_no_snap(file,options,cut_buff);
     //sprintw(40,20,"Updating to %d %d",file->leftcol,ACTUAL_COL(file));
-    tw_move_to(file->text,file->curline-file->topline,
+    tw_wmove_to(file->text,file->curline-file->topline,
 		ACTUAL_COL(file)-file->leftcol);
 }
 
@@ -481,7 +481,7 @@ check_column_no_snap (file_t *file, opt_t *options, buff_t *cut_buff)
 
 {
     int     cur_col,
-	    text_width = TW_COLS(file->text) - 1,   // Win width - scroll bar
+	    text_width = TW_WCOLS(file->text) - 1,   // Win width - scroll bar
 	    moved = 0;
     
     cur_col = ACTUAL_COL(file);

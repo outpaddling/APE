@@ -56,13 +56,13 @@ build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t 
     static char *build_text[20];
 
     create_build_menu(build_text, project, files[*af_ptr].lang);
-    build_pop = tw_menu(Terminal, 1, 20, build_text, &options->border,
+    build_pop = tw_wmenu(Terminal, 1, 20, build_text, &options->border,
                      options->no_acs, MONO_MODE(options),
                      options->menu_fg, options->menu_bg,
                      options->menu_hl_fg, options->menu_hl_bg);
-    tw_set_win_attr(build_pop, TW_MODE_REVERSE, options->menu_fg, options->menu_bg,
+    tw_wset_attr(build_pop, TW_MODE_REVERSE, options->menu_fg, options->menu_bg,
                     TW_MODE_BOLD, options->menu_hl_fg, options->menu_hl_bg);
-    ch = tw_get_item(build_pop, build_text, event, &start_row,
+    ch = tw_wget_item(build_pop, build_text, event, &start_row,
                     options->reverse_menu, NULL);
     switch (ch)
     {
@@ -142,7 +142,7 @@ build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t 
                 set_makefile(project, "makefile", files+*af_ptr, options);
             else
                 panel_get_string(files+*af_ptr, options, APE_CMD_MAX,
-                    "Command? ", "", TWC_VERBATIM, files[*af_ptr].run_cmd);
+                    "Command? ", "", TW_WVERBATIM, files[*af_ptr].run_cmd);
             break;
         case 'm':
             if ( stat("makefile", &mkst) == 0 )
@@ -163,8 +163,8 @@ build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t 
             break;
     }
 
-    TW_RESTORE_WIN(files[*af_ptr].window);
-    tw_del_win(&build_pop);
+    TW_WRESTORE_WIN(files[*af_ptr].window);
+    tw_wdel_win(&build_pop);
     return(ch);
 }
 
@@ -213,7 +213,7 @@ void    create_build_menu(char *build_text[], proj_t *project, lang_t *lang)
     if ( (lang != NULL) && !xt_strblank(lang->preprocess_only_flag) )
         build_text[c++] = "View .Preprocessor output";
     
-    build_text[c++] = TWC_HLINE;
+    build_text[c++] = TW_WHLINE;
     line_c = c;
     
     /* Feature: Make this work while viewing a non-source file */
@@ -233,7 +233,7 @@ void    create_build_menu(char *build_text[], proj_t *project, lang_t *lang)
         build_text[c++] = "View e.Xecution profile";
     
     if ( line_c != c )
-        build_text[c++] = TWC_HLINE;
+        build_text[c++] = TW_WHLINE;
     
     build_text[c++] = "Select .Makefile";
     /*"Set execute d.Irectory",*/
@@ -763,34 +763,34 @@ void    set_makefile(proj_t *project, char *makefile, file_t *file,
     if ( *project->makefile == '\0' )
         init_makefile(project, makefile, file, options);
         
-    tw_init_string(&panel, 2, 2, APE_CMD_MAX, 40, TWC_VERBATIM,
+    tw_init_string(&panel, 2, 2, APE_CMD_MAX, 40, TW_WVERBATIM,
         "Make command:    ",
             " Name of make command (make, gmake, etc.) ", project->make_cmd);
-    tw_init_string(&panel, 3, 2, APE_PATH_MAX, 40, TWC_VERBATIM,
+    tw_init_string(&panel, 3, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
         "Makefile:        ",
             " Enter name of makefile in the current directory. ", project->makefile);
-    tw_init_string(&panel, 4, 2, APE_PATH_MAX, 40, TWC_VERBATIM,
+    tw_init_string(&panel, 4, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
         "Executable:      ",
             " Name of executable produced by makefile. ", project->executable);
-    tw_init_string(&panel, 5, 2, APE_PATH_MAX, 40, TWC_VERBATIM,
+    tw_init_string(&panel, 5, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
         "Directory:       ",
             " Directory where makefile is located. ", project->make_directory);
-    tw_init_string(&panel, 6, 2, OPTION_LEN, 40, TWC_VERBATIM,
+    tw_init_string(&panel, 6, 2, OPTION_LEN, 40, TW_WVERBATIM,
         "Make Arguments:  ",
             " Additional command line arguments to make command.",
             project->make_args);
-    tw_init_string(&panel, 7, 2, APE_CMD_MAX, 40, TWC_VERBATIM,
+    tw_init_string(&panel, 7, 2, APE_CMD_MAX, 40, TW_WVERBATIM,
         "Run prefix:      ",
             " Prefixed to executable when running program. ",
             project->run_prefix);
-    tw_init_string(&panel, 8, 2, OPTION_LEN, 40, TWC_VERBATIM,
+    tw_init_string(&panel, 8, 2, OPTION_LEN, 40, TW_WVERBATIM,
         "Run Arguments:   ",
             " Command line arguments to executable.",
             project->run_args);
     do
     {
-        status = tw_input_panel(win, &panel, TW_LINES(win)-2);
-        nogood = ( (TW_EXIT_KEY(status) == TWC_INPUT_DONE)
+        status = tw_input_panel(win, &panel, TW_WLINES(win)-2);
+        nogood = ( (TW_EXIT_KEY(status) == TW_WINPUT_DONE)
             && (*project->makefile != '\0')
             && (*project->executable == '\0') );
         if ( nogood )
@@ -798,13 +798,13 @@ void    set_makefile(proj_t *project, char *makefile, file_t *file,
             popup_mesg("You must enter an executable name here or assign\n"
                         "it to the variable BIN or BIN1 in the makefile.",
                     ok_button, options);
-            TW_RESTORE_WIN(win);
+            TW_WRESTORE_WIN(win);
         }
     }   while ( nogood );
     
     /* Reset run command */
     set_project_run_cmd(project,file);
-    tw_del_win(&win);
+    tw_wdel_win(&win);
 }
 
 

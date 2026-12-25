@@ -47,24 +47,24 @@ int     help_menu(file_t *file, opt_t *options, tw_event_t *event)
                 topic[APE_CMD_MAX + 1];
     static char *help_text[] = {
                                 "A.Bout APE",
-                                TWC_HLINE,
+                                TW_WHLINE,
                                 ".Help on APE",
                                 ".Keyboard",
                                 ".ASCII table",
-                                TWC_HLINE,
+                                TW_WHLINE,
                                 ".Unix command or function",
                                 ".Word at cursor (F1 or Esc-?)",
                                 ".Search manuals for topic",
                                 "GNU .Info",
                                 ""};
 
-    help_pop = tw_menu(Terminal, 1, -33, help_text, &options->border,
+    help_pop = tw_wmenu(Terminal, 1, -33, help_text, &options->border,
                      options->no_acs, MONO_MODE(options),
                      options->menu_fg, options->menu_bg,
                      options->menu_hl_fg, options->menu_hl_bg);
-    tw_set_win_attr(help_pop,TW_MODE_REVERSE,options->menu_fg,options->menu_bg,
+    tw_wset_attr(help_pop,TW_MODE_REVERSE,options->menu_fg,options->menu_bg,
                     TW_MODE_BOLD,options->menu_hl_fg,options->menu_hl_bg);
-    ch = tw_get_item(help_pop, help_text, event, &start_row,
+    ch = tw_wget_item(help_pop, help_text, event, &start_row,
                     options->reverse_menu,NULL);
     
     switch(ch)
@@ -81,12 +81,12 @@ int     help_menu(file_t *file, opt_t *options, tw_event_t *event)
             break;
         case 'u':
             panel_get_string(file, options, APE_CMD_MAX, 
-                            "Command or function? ", "", TWC_VERBATIM, cmd);
+                            "Command or function? ", "", TW_WVERBATIM, cmd);
             man(cmd, NULL);
             break;
         case 's':
             panel_get_string(file, options, APE_CMD_MAX, 
-                            "Topic? ", "", TWC_VERBATIM, topic);
+                            "Topic? ", "", TW_WVERBATIM, topic);
             apropos(topic);
             break;
         case 'b':
@@ -113,8 +113,8 @@ int     help_menu(file_t *file, opt_t *options, tw_event_t *event)
         default:
             break;
     }
-    tw_del_win(&help_pop);
-    TW_RESTORE_WIN(file->window);
+    tw_wdel_win(&help_pop);
+    TW_WRESTORE_WIN(file->window);
     return(ch);
 }
 

@@ -94,8 +94,8 @@ size_t  get_release_line(file_t *file,tw_event_t *event)
     size_t  line = event->mouse_line;
     
     /* If beyond scroll bar limits, push back in */
-    line = line < 3 ? 3 : ((event->mouse_line - 3) % (TW_LINES(file->text)-2));
+    line = line < 3 ? 3 : ((event->mouse_line - 3) % (TW_WLINES(file->text)-2));
     
-    return line * file->total_lines / TW_LINES(file->text);
+    return line * file->total_lines / TW_WLINES(file->text);
 }
 

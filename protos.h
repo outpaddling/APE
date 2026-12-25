@@ -343,5 +343,5 @@ void draw_menu_bar(opt_t *options);
 void draw_status_bar(opt_t *options);
 tw_win_t *panel_win(int rows, int cols, int start_row, int start_col, opt_t *options);
 tw_win_t *centered_panel_win(int rows, int cols, opt_t *options);
-int panel_get_string(file_t *file, opt_t *options, size_t len, const char *prompt, const char *help, tw_str_t string_type, char *string);
+int panel_get_string(file_t *file, opt_t *options, size_t len, const char *prompt, const char *help, tw_wstr_t string_type, char *string);
 

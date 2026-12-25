@@ -138,11 +138,11 @@ end_full_screen (int pause)
     Shelled_out = FALSE;    /* Win resize aborts if Shelled_out is TRUE */
     win_resize();
     
-    TW_RESTORE_WIN(Swin);
+    TW_WRESTORE_WIN(Swin);
     tw_tmove_to(Terminal,TW_TLINES(Terminal)-1,TW_TCOLS(Terminal)-2);
     // Why?? If we really need this, set the FG/BG color first.
     // tw_tinsert_ch(Terminal,' ');
-    TW_RESTORE_WIN(Bar_win);
+    TW_WRESTORE_WIN(Bar_win);
     TW_TFLUSH_OUT(Terminal);
     
     /* Empty garbage mouse input that occurred during shell-out */

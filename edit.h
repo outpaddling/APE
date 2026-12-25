@@ -113,7 +113,7 @@
 
 #include "macros.h"
 
-/* Convert options flag to tw_new_win flag */
+/* Convert options flag to tw_wnew_win flag */
 #define NOCOLOR(o)      TW_BOOL_TO_NO_COLOR(MONO_MODE(o))
 #define NOACS(o)        TW_BOOL_TO_NO_ACS((o)->no_acs)
 

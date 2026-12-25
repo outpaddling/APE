@@ -82,8 +82,8 @@ win_resize (void)
     /* Check screen size */
     if ( File_list != NULL )
     {
-	min_lines = TW_LINES(File_list)+4;
-	min_cols = TW_COLS(File_list)+1;
+	min_lines = TW_WLINES(File_list)+4;
+	min_cols = TW_WCOLS(File_list)+1;
     }
     too_small = (Terminal->lines < min_lines) || (Terminal->columns < min_cols);
     if ( too_small )
@@ -110,39 +110,39 @@ win_resize (void)
     }
 
     /* Resize all file windows, menu bar, status window, and terminal */
-    tw_del_win(&Swin);
-    tw_del_win(&Bar_win);
+    tw_wdel_win(&Swin);
+    tw_wdel_win(&Bar_win);
     
     /* Re-create global windows */
     global_wins(Options);
     
     /*
      *  Unlist basic windows like menus, file text, etc. so that they
-     *  don't get redrawn again by tw_redraw_all(), which is used to redraw
+     *  don't get redrawn again by tw_wredraw_all(), which is used to redraw
      *  non-standard windows like popups, file browsers, etc.
      */
-    tw_unlist_win(Swin);
-    tw_unlist_win(Bar_win);
+    tw_wunlist_win(Swin);
+    tw_wunlist_win(Bar_win);
     
     /* Re-create all file windows */
     for (c=0; c<Options->max_files; ++c)
     {
 	if ( File[c].window != NULL )
 	{
-	    tw_del_win(&File[c].text);
+	    tw_wdel_win(&File[c].text);
 	    if ( Options->scroll_bars )
 	    {
-		tw_del_win(&File[c].hscroll_bar);
-		tw_del_win(&File[c].vscroll_bar);
+		tw_wdel_win(&File[c].hscroll_bar);
+		tw_wdel_win(&File[c].vscroll_bar);
 	    }
-	    tw_del_win(&File[c].window);
+	    tw_wdel_win(&File[c].window);
 	    create_edit_win(File+c,Options);
-	    tw_unlist_win(File[c].window);
-	    tw_unlist_win(File[c].text);
+	    tw_wunlist_win(File[c].window);
+	    tw_wunlist_win(File[c].text);
 	    if ( Options->scroll_bars )
 	    {
-		tw_unlist_win(File[c].hscroll_bar);
-		tw_unlist_win(File[c].vscroll_bar);
+		tw_wunlist_win(File[c].hscroll_bar);
+		tw_wunlist_win(File[c].vscroll_bar);
 	    }
 	    if ( c != *Aw ) /* Do aw later so it's the last drawn */
 	    {
@@ -163,12 +163,12 @@ win_resize (void)
      *  and annoying terminal I/O since some functions above redraw
      *  individual windows.
      */
-    tw_redraw_all(Terminal);
+    tw_wredraw_all(Terminal);
     if ( File_list != NULL )
-	TW_SYNC_CURSOR(File_list);
+	TW_WSYNC_CURSOR(File_list);
     TW_TFLUSH_OUT(Terminal);
     
-    /* FIXME: Re-list windows in case tw_redraw_all() is used elsewhere */
+    /* FIXME: Re-list windows in case tw_wredraw_all() is used elsewhere */
 }
 
 

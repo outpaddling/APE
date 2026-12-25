@@ -61,7 +61,7 @@ int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,tw_e
                                 ".Screen and keyboard",
                                 "Syntax .Highlighting",
                                 ".Miscellaneous",
-                                TWC_HLINE,
+                                TW_WHLINE,
                                 ".Reset default options and macros",
                                 /*
                                 "S.Ave as personal defaults",
@@ -101,15 +101,15 @@ int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,tw_e
         memset(&old_lang,0,sizeof(old_lang));
     
     /* Create options pop-down menu */
-    options_pop = tw_menu(Terminal, 1, 27, options_text, &options->border,
+    options_pop = tw_wmenu(Terminal, 1, 27, options_text, &options->border,
                      options->no_acs, MONO_MODE(options),
                      options->menu_fg, options->menu_bg,
                      options->menu_hl_fg, options->menu_hl_bg);
-    tw_set_win_attr(options_pop,TW_MODE_REVERSE,options->menu_fg,options->menu_bg,
+    tw_wset_attr(options_pop,TW_MODE_REVERSE,options->menu_fg,options->menu_bg,
                     TW_MODE_BOLD,options->menu_hl_fg,options->menu_hl_bg);
     
     /* Get selection from pop-down menu */
-    ch = tw_get_item(options_pop, options_text, event, &start_row,
+    ch = tw_wget_item(options_pop, options_text, event, &start_row,
                     options->reverse_menu,NULL);
     switch (ch)
     {
@@ -190,7 +190,7 @@ int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,tw_e
     }
     options->max_files = max_files;
     
-    tw_del_win(&options_pop);
+    tw_wdel_win(&options_pop);
     return (ch);
 }
 
@@ -210,8 +210,8 @@ void    redraw_globals(opt_t *options, int old_no_color)
     /* Check for changes to color options */
     if ( MONO_MODE(options) != old_no_color )
     {
-        tw_del_win(&Swin);
-        tw_del_win(&Bar_win);
+        tw_wdel_win(&Swin);
+        tw_wdel_win(&Bar_win);
         global_wins(options);
     }
 }
@@ -232,13 +232,13 @@ void    redraw_screen(opt_t *options, file_t *file, buff_t *cut_buff)
     edit_border(file,options);
     if ( MONO_MODE(options) )
     {
-        tw_set_foreground(file->text,TW_WHITE);
-        tw_set_background(file->text,TW_BLACK);
+        tw_wset_foreground(file->text,TW_WHITE);
+        tw_wset_background(file->text,TW_BLACK);
     }
     else
     {
-        tw_set_foreground(file->text,options->text_fg);
-        tw_set_background(file->text,options->text_bg);
+        tw_wset_foreground(file->text,options->text_fg);
+        tw_wset_background(file->text,options->text_bg);
     }
     update_win(file,options,cut_buff);
 }
@@ -451,7 +451,7 @@ int     create_lang_options_if_missing(file_t *file, opt_t *options)
         else
             status = 1;
     }
-    TW_RESTORE_WIN(file->window);
+    TW_WRESTORE_WIN(file->window);
     return status;
 }
 
@@ -470,25 +470,25 @@ int     debug_options(file_t *file, opt_t *options)
     
     win = centered_panel_win(9, 75, options);
 
-    tw_init_string(&panel, 2, 2, APE_PATH_MAX, TW_COLS(win)-22, TWC_VERBATIM,
+    tw_init_string(&panel, 2, 2, APE_PATH_MAX, TW_WCOLS(win)-22, TW_WVERBATIM,
                 "Debugger command:  ",
                 " \\ex = executable name ", file->lang->debugger_cmd);
-    tw_init_string(&panel, 3, 2, BACKTRACE_LEN, TW_COLS(win)-22, TWC_VERBATIM,
+    tw_init_string(&panel, 3, 2, BACKTRACE_LEN, TW_WCOLS(win)-22, TW_WVERBATIM,
                 "Backtrace command: ",
                 " Debugger command that shows function call trace. ",
                 file->lang->debugger_backtrace_cmd);
-    status = tw_input_panel(win, &panel, TW_LINES(win) - 2);
-    tw_del_win(&win);
-    return TW_EXIT_KEY(status) == TWC_INPUT_DONE;
+    status = tw_input_panel(win, &panel, TW_WLINES(win) - 2);
+    tw_wdel_win(&win);
+    return TW_EXIT_KEY(status) == TW_WINPUT_DONE;
 }
 
 
 void    draw_color_bar(tw_win_t *win, int  line, opt_t   *options)
 
 {
-    int     c, save_fg = TW_CUR_FOREGROUND(win),
-            save_bg = TW_CUR_BACKGROUND(win),
-            save_modes = TW_CUR_MODES(win),
+    int     c, save_fg = TW_WCUR_FOREGROUND(win),
+            save_bg = TW_WCUR_BACKGROUND(win),
+            save_modes = TW_WCUR_MODES(win),
             col, colors_to_show;
     char    *color_string = " Color sample: ";
     
@@ -496,21 +496,21 @@ void    draw_color_bar(tw_win_t *win, int  line, opt_t   *options)
     if ( TW_TCOLOR_TERM(win->terminal) && !MONO_MODE(options) )
     {
         colors_to_show = MIN(TW_TMAX_COLORS(win->terminal), 16);
-        col = (TW_COLS(win) - strlen(color_string) - colors_to_show * 3) / 2;
-        tw_move_to(win, line, col);
-        tw_printf(win, color_string);
+        col = (TW_WCOLS(win) - strlen(color_string) - colors_to_show * 3) / 2;
+        tw_wmove_to(win, line, col);
+        tw_wprintf(win, color_string);
         for (c = 0; c < colors_to_show; ++c)
         {
-            tw_set_background(win, c);
+            tw_wset_background(win, c);
             if (c == 7)
-                tw_set_foreground(win, 0);
+                tw_wset_foreground(win, 0);
             else
-                tw_set_foreground(win, 7);
-            tw_printf(win, " %d ", c);
+                tw_wset_foreground(win, 7);
+            tw_wprintf(win, " %d ", c);
         }
-        tw_set_foreground(win, save_fg);
-        tw_set_background(win, save_bg);
-        TW_SET_MODES(win, save_modes);
+        tw_wset_foreground(win, save_fg);
+        tw_wset_background(win, save_bg);
+        TW_WSET_MODES(win, save_modes);
     }
 }
 
@@ -586,23 +586,23 @@ int     screen_options(opt_t *options)
                 " Hit <space> to toggle. ",
                 enable_sb );
         
-    tw_init_string(&panel, 5, 4, 4, 4, TWC_VERBATIM, "Top left:     ",
+    tw_init_string(&panel, 5, 4, 4, 4, TW_WVERBATIM, "Top left:     ",
              border_help, borders.top_left);
-    tw_init_string(&panel, 5, 24, 4, 4, TWC_VERBATIM, "Top:          ",
+    tw_init_string(&panel, 5, 24, 4, 4, TW_WVERBATIM, "Top:          ",
              border_help, borders.top);
-    tw_init_string(&panel, 5, 44, 4, 4, TWC_VERBATIM, "Top right:    ",
+    tw_init_string(&panel, 5, 44, 4, 4, TW_WVERBATIM, "Top right:    ",
              border_help, borders.top_right);
-    tw_init_string(&panel, 6, 4, 4, 4, TWC_VERBATIM, "Right:        ",
+    tw_init_string(&panel, 6, 4, 4, 4, TW_WVERBATIM, "Right:        ",
              border_help, borders.right);
-    tw_init_string(&panel, 6, 24, 4, 4, TWC_VERBATIM, "Bottom right: ",
+    tw_init_string(&panel, 6, 24, 4, 4, TW_WVERBATIM, "Bottom right: ",
              border_help, borders.bottom_right);
-    tw_init_string(&panel, 6, 44, 4, 4, TWC_VERBATIM, "Bottom:       ",
+    tw_init_string(&panel, 6, 44, 4, 4, TW_WVERBATIM, "Bottom:       ",
              border_help, borders.bottom);
-    tw_init_string(&panel, 7, 4, 4, 4, TWC_VERBATIM, "Bottom left:  ",
+    tw_init_string(&panel, 7, 4, 4, 4, TW_WVERBATIM, "Bottom left:  ",
              border_help, borders.bottom_left);
-    tw_init_string(&panel, 7, 24, 4, 4, TWC_VERBATIM, "Left:         ",
+    tw_init_string(&panel, 7, 24, 4, 4, TW_WVERBATIM, "Left:         ",
              border_help, borders.left);
-    tw_init_string(&panel, 7, 44, 4, 4, TWC_VERBATIM, "Edit border:  ",
+    tw_init_string(&panel, 7, 44, 4, 4, TW_WVERBATIM, "Edit border:  ",
              border_help, borders.edit_border);
 
     tw_init_uint(&panel,  9, 4, 0, 7, "Menu bar Fg:   ",
@@ -637,12 +637,12 @@ int     screen_options(opt_t *options)
             "Preconfigured color sets.  Hit <space> to toggle.",
             color_scheme);
     
-    draw_color_bar(win,TW_LINES(win)-6,options);
-    /* Clears window - tw_draw_border() needed after */
+    draw_color_bar(win,TW_WLINES(win)-6,options);
+    /* Clears window - tw_wdraw_border() needed after */
     set_popup_color(win,options);
-    tw_draw_border(win);
+    tw_wdraw_border(win);
     
-    status = tw_input_panel(win, &panel, TW_LINES(win) - 3);
+    status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
     set_borders(options,&borders);
     options->smooth_scroll = (strcmp(scroll_mode, "Smooth") == 0);
     //sprintw(2,50,"scroll_mode = %s",scroll_mode);
@@ -666,8 +666,8 @@ int     screen_options(opt_t *options)
         sprintw(TW_TCOLS(Terminal)-6,4,"");
     options->reverse_menu = (strcmp(reverse_menu,"Yes") == 0);
     options->scroll_bars = (strcmp(enable_sb,"Yes") == 0); 
-    tw_del_win(&win);
-    return TW_EXIT_KEY(status) == TWC_INPUT_DONE;
+    tw_wdel_win(&win);
+    return TW_EXIT_KEY(status) == TW_WINPUT_DONE;
 }
 
 
@@ -687,7 +687,7 @@ int     misc_options(opt_t *options)
     tw_init_uint(&panel, 2, 2, 1, 1000, "Maximum open files:   ",
                 " Limit on number of files users can edit at once. ",
                 &options->max_files);
-    tw_init_string(&panel, 2, 32, APE_PATH_MAX,TW_COLS(win)-56, TWC_VERBATIM,
+    tw_init_string(&panel, 2, 32, APE_PATH_MAX,TW_WCOLS(win)-56, TW_WVERBATIM,
                 "Command shell:    ",
                 " Shell used to run programs from build and custom menus. ",
                 options->shell);
@@ -697,29 +697,29 @@ int     misc_options(opt_t *options)
     tw_init_enum(&panel, 3, 32, 4, yes_no,
                 "Detect makefiles: ",
                 " Hit <space> to toggle. Looks for makefiles at startup time. ", seek_make );
-    tw_init_string(&panel, 4, 2, APE_PATH_MAX,TW_COLS(win)-26, TWC_VERBATIM,
+    tw_init_string(&panel, 4, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Interactive shell:    ",
                 " Shell used for File menu/Unix shell prompt. ",
                 options->ishell);
-    tw_init_string(&panel, 5, 2, APE_PATH_MAX,TW_COLS(win)-26, TWC_VERBATIM,
+    tw_init_string(&panel, 5, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Include search path:  ",
                 " Extra include directory for \"Search Header files\" and \"View Header\". ",
                 options->include_path);
-    tw_init_string(&panel, 6, 2, APE_PATH_MAX,TW_COLS(win)-26, TWC_VERBATIM,
+    tw_init_string(&panel, 6, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Library search path:  ",
                 " Additional lib directory for \"Search Libraries\". ",
                 options->lib_path);
-    tw_init_string(&panel, 7, 2, TWC_SPEC_LEN,TW_COLS(win)-26, TWC_VERBATIM,
+    tw_init_string(&panel, 7, 2, TWC_SPEC_LEN,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Default file spec:    ",
                 " File specification for File menu \"List Files\" item. ",
                 options->file_spec);
     tw_init_enum(&panel, 8, 2, 5, html,
                 "Documentation type:   ",
                 " Hit <space> to toggle. ", docs);
-    tw_init_string(&panel, 9, 2, APE_PATH_MAX,TW_COLS(win)-26, TWC_VERBATIM,
+    tw_init_string(&panel, 9, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Browser:              ",
                 " Browser and options to use for HTML docs. ",options->browser);
-    tw_init_string(&panel, 10, 2, APE_PATH_MAX,TW_COLS(win)-26, TWC_VERBATIM,
+    tw_init_string(&panel, 10, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Install prefix:       ",
                 " Location of APE installation. ",
                 options->install_prefix);
@@ -728,12 +728,12 @@ int     misc_options(opt_t *options)
     strlcpy(seek_make,options->seek_make?"Yes":"No",4);
     strlcpy(docs,options->use_html?"HTML":"man",5);
         
-    status = tw_input_panel(win, &panel, TW_LINES(win) - 3);
-    tw_del_win(&win);
+    status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
+    tw_wdel_win(&win);
     Terminal->use_delays = options->use_delays = (strcmp(use_delays,"Yes") == 0);
     options->seek_make = (strcmp(seek_make,"Yes") == 0); 
     options->use_html = (strcmp(docs,"HTML")==0);
-    return TW_EXIT_KEY(status) == TWC_INPUT_DONE;
+    return TW_EXIT_KEY(status) == TW_WINPUT_DONE;
 }
 
 

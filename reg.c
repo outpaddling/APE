@@ -43,11 +43,11 @@ void    _reg(opt_t *options)
     snprintf(title, 79, "Another Programmer's Editor %s", APE_VERSION);
     if ( (p = strrchr(title, '-')) != NULL )
 	*p = '\0';
-    tw_print_center(win,2,title);
-    tw_print_center(win,3,"(c) Copyright 1994-Present by Acadix Consulting, LLC.");
-    tw_print_center(win,4,"APE is free software, published under the BSD license.");
+    tw_wprint_center(win,2,title);
+    tw_wprint_center(win,3,"(c) Copyright 1994-Present by Acadix Consulting, LLC.");
+    tw_wprint_center(win,4,"APE is free software, published under the BSD license.");
 
-    tw_button_response(win,6,buttons);
-    tw_del_win(&win);
+    tw_wbutton_response(win,6,buttons);
+    tw_wdel_win(&win);
 }
 

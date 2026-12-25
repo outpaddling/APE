@@ -89,9 +89,9 @@ match_group (file_t *file, opt_t *options, buff_t *cut_buff)
     {
 	ochar = *p;
 	cchar = MATCHING_CLOSE_TWC_CHAR(*p);
-	lastline = MIN(file->topline+TW_LINES(file->text)-1,file->total_lines-1);
+	lastline = MIN(file->topline+TW_WLINES(file->text)-1,file->total_lines-1);
 	lastcol = MIN(file->line[lastline].length,
-		      file->leftcol+TW_COLS(file->text)-1);
+		      file->leftcol+TW_WCOLS(file->text)-1);
 	while ( !done )
 	{
 	    if ( TOKEN_MATCH(p,ochar) )
@@ -124,7 +124,7 @@ void    set_group_standout(file_t *file,opt_t *options)
     if ( TW_TCOLOR_TERM(win->terminal) && !MONO_MODE(options) &&
 	 TW_TNCV(win->terminal,TW_NCV_BOLD) )
     {
-	TW_SET_MODES(win,TW_MODE_STANDOUT);
+	TW_WSET_MODES(win,TW_MODE_STANDOUT);
     }
     else
     {
@@ -142,7 +142,7 @@ void    set_group_standout(file_t *file,opt_t *options)
 	    mode = TW_MODE_DIM;
 	else
 	    mode = TW_MODE_HIGHLIGHT;
-	TW_SET_MODES(win,mode);
+	TW_WSET_MODES(win,mode);
     }
 }
 
@@ -155,21 +155,21 @@ unmatch_group (file_t *file, opt_t *options, buff_t *cut_buff)
     if ( file->high_line != -1 )
     {
 	/* Restore orignal color of character that was highlighted */
-	TW_SET_MODES(file->text,file->high_modes);
+	TW_WSET_MODES(file->text,file->high_modes);
 	if ( TW_TCOLOR_TERM(file->text->terminal) && !MONO_MODE(options) )
 	{
-	    tw_set_foreground(file->text,file->high_fg);
-	    tw_set_background(file->text,file->high_bg);
+	    tw_wset_foreground(file->text,file->high_fg);
+	    tw_wset_background(file->text,file->high_bg);
 	}
 	
 	/* Redraw the character */
 	rewrite(file,options,cut_buff,file->high_line,file->high_col,
 		file->high_line,file->high_col+1);
-	TW_SET_MODES(file->text,TW_MODE_NORMAL);
+	TW_WSET_MODES(file->text,TW_MODE_NORMAL);
 	if ( TW_TCOLOR_TERM(file->text->terminal) && !MONO_MODE(options) )
 	{
-	    tw_set_foreground(file->text,options->text_fg);
-	    tw_set_background(file->text,options->text_bg);
+	    tw_wset_foreground(file->text,options->text_fg);
+	    tw_wset_background(file->text,options->text_bg);
 	}
 	file->high_line = -1;
     }
@@ -191,13 +191,13 @@ highlight_char (file_t *file, char *p, size_t line, opt_t *options, buff_t *cut_
     
     win_line = file->high_line - file->topline;
     win_col = file->high_col - file->leftcol;
-    file->high_fg = TW_FOREGROUND(file->text,win_line,win_col);
-    file->high_bg = TW_BACKGROUND(file->text,win_line,win_col);
-    file->high_modes = TW_MODES(file->text,win_line,win_col);
+    file->high_fg = TW_WFOREGROUND(file->text,win_line,win_col);
+    file->high_bg = TW_WBACKGROUND(file->text,win_line,win_col);
+    file->high_modes = TW_WMODES(file->text,win_line,win_col);
     
     set_group_standout(file,options);
     rewrite(file,options,cut_buff,file->high_line,file->high_col,
 	    file->high_line,file->high_col+1);
-    TW_SET_MODES(file->text,TW_MODE_NORMAL);
+    TW_WSET_MODES(file->text,TW_MODE_NORMAL);
 }
 
