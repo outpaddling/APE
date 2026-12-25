@@ -323,7 +323,7 @@ toggle_file (file_t file[], int *af_ptr, opt_t *options, buff_t *cut_buff)
     
     /* Change directory */
     if ( chdir(file[af].cwd) == -1 )
-	sprintw(2,TWC_ST_LEN,"Cannot open directory \"%s\".",file[af].cwd);
+	sprintw(2,TW_PST_LEN,"Cannot open directory \"%s\".",file[af].cwd);
     
     /* Update status bar */
     display_mode(file+af);
@@ -520,7 +520,7 @@ merge_file (file_t *file, char *path_name, opt_t *options, buff_t *cut_buff)
     if (fp == NULL)
     {
 	tw_wmove_to(Swin, 0, 2);
-	sprintw(2, TWC_ST_LEN, "Can't open %s", path_name);
+	sprintw(2, TW_PST_LEN, "Can't open %s", path_name);
 	return;
     }
     curline = file->curline;

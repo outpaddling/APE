@@ -207,7 +207,7 @@ void    find_string(file_t *file, char *string, opt_t *options, buff_t *cut_buff
     status = panel_get_string(file, options, SEARCH_STR_LEN,
 			    "Search for? ", "", TW_WVERBATIM, string);
     
-    if (TW_EXIT_KEY(status) == TW_WINPUT_DONE)
+    if (TW_PEXIT_KEY(status) == TW_WINPUT_DONE)
     {
 	move_search(file, string, options, cut_buff, file->curline,
 		file->curchar - file->line[file->curline].buff,
@@ -230,7 +230,7 @@ replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, in
 {
     extern tw_term_t   *Terminal;
     tw_win_t  *win = NULL, *resp_win = NULL;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
     int     response, c, old_len, new_len, x, y, start_col,
 	    save, status = 0, cap, choice, len, bytes;
     static char replace_str[4][SEARCH_STR_LEN + 1] = {"","","",""},
@@ -248,23 +248,23 @@ replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, in
 
 	/* Set up input window */
 	win = centered_panel_win(7+REPLACE_FIELDS, 65, options);
-	tw_init_string(&panel, 2, 3, SEARCH_STR_LEN, 40, TW_WVERBATIM,
+	tw_pinit_string(&panel, 2, 3, SEARCH_STR_LEN, 40, TW_WVERBATIM,
 		    "Search for?     ","String to be replaced.", string);
 	for (c=0; c<4; ++c)
 	{
 	    snprintf(prompt[c],27,"Replacement #%d? ",c+1);
-	    tw_init_string(&panel, c+3, 3, SEARCH_STR_LEN, 40, TW_WVERBATIM,
+	    tw_pinit_string(&panel, c+3, 3, SEARCH_STR_LEN, 40, TW_WVERBATIM,
 		    prompt[c],"Replaces search string in selected instances.",
 		    replace_str[c]);
 	}
-	tw_init_enum(&panel, 7, 3, 4, yes_no,
+	tw_pinit_enum(&panel, 7, 3, 4, yes_no,
 		    "Capitalize?     ",
 		    " Capitalize replacements as needed?  Hit <space> to toggle. ",cap_str);
 	strlcpy(cap_str,"Yes",4);
 	
 	/* Input search and replace strings */
-	status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
-	if (TW_EXIT_KEY(status) == TW_WINPUT_DONE)
+	status = tw_pinput_panel(win, &panel, TW_WLINES(win) - 3);
+	if (TW_PEXIT_KEY(status) == TW_WINPUT_DONE)
 	{
 	    capitalize = (strcmp(cap_str,"Yes") == 0);
 	    new_search_start(file);
@@ -272,7 +272,7 @@ replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, in
 	tw_wdel_win(&win);
     }
 
-    if (resume_old_search || TW_EXIT_KEY(status) == TW_WINPUT_DONE)
+    if (resume_old_search || TW_PEXIT_KEY(status) == TW_WINPUT_DONE)
     {
 	/* Initialize for search and replace */
 	start_line = file->start_line;
@@ -420,7 +420,7 @@ move_search (file_t *file, char *string, opt_t *options, buff_t *cut_buff, int s
 		    start_col, visible_lines, cut_buff);
 	}
 	if (len == 0)
-	    sprintw(2, TWC_ST_LEN, "Did not find \"%s\"", string);
+	    sprintw(2, TW_PST_LEN, "Did not find \"%s\"", string);
     }
     return len;
 }
@@ -575,11 +575,11 @@ char    *get_x11_include(void)
 void    grep_headers(file_t *file, opt_t *options)
 
 {
-    static char grep_str[TWC_SPEC_LEN + 1];
+    static char grep_str[TW_PSPEC_LEN + 1];
     char    cmd[APE_CMD_MAX + 1], *x11_include;
     int     status;
 
-    status = panel_get_string(file, options, TWC_SPEC_LEN,
+    status = panel_get_string(file, options, TW_PSPEC_LEN,
 	"Enter egrep pattern: ", "", TW_WVERBATIM, grep_str);
     if ( (status != TW_WINPUT_CANCEL) && (grep_str[0] != '\0') )
     {
@@ -598,7 +598,7 @@ void    grep_headers(file_t *file, opt_t *options)
 void    search_libs(file_t *file, opt_t *options)
 
 {
-    static char symbol[TWC_SPEC_LEN + 1] = "";
+    static char symbol[TW_PSPEC_LEN + 1] = "";
     char    cmd[APE_CMD_MAX + 1];
     int     status;
 

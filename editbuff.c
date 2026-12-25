@@ -757,7 +757,7 @@ indent_area (file_t *file, opt_t *options, buff_t *cut_buff, int cols)
     if ( cut_buff->end_col == 0 )
     {
 	--end_line;
-	sprintw(2,TWC_ST_LEN,"Set end_line to %d",end_line);
+	sprintw(2,TW_PST_LEN,"Set end_line to %d",end_line);
     }
     if ( cut_buff->start_col == file->line[cut_buff->start_line].length )
 	++start_line;

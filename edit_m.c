@@ -171,7 +171,7 @@ end_area (file_t *file, opt_t *options, buff_t *cut_buff)
 
     if (file != cut_buff->file)
     {
-	sprintw (2, TWC_ST_LEN, "Error: Area was started in %s.", cut_buff->file->source);
+	sprintw (2, TW_PST_LEN, "Error: Area was started in %s.", cut_buff->file->source);
 	return;
     }
 
@@ -209,7 +209,7 @@ pull_area (file_t *file, buff_t *cut_buff)
 
     if ((cut_buff->fp = tmpfile ()) == NULL)
     {
-	sprintw (2, TWC_ST_LEN, "Could not open buffer.");
+	sprintw (2, TW_PST_LEN, "Could not open buffer.");
 	return;
     }
 
@@ -552,7 +552,7 @@ paste_area (file_t *file, opt_t *options, buff_t *cut_buff, int auto_indent)
 		(file->line[file->curline].length - ACTUAL_COL(file));
 	if ((len1 >= file->max_line_len) || (len2 >= file->max_line_len))
 	{
-	    sprintw(2,TWC_ST_LEN,"%d+%d %d+%d",cut_buff->start_line_len,
+	    sprintw(2,TW_PST_LEN,"%d+%d %d+%d",cut_buff->start_line_len,
 		    file->curcol,cut_buff->end_col,
 		    (file->line[file->curline].length - file->curcol));
 	    popup_mesg ("Cannot paste: Combined lines too long.",
@@ -587,7 +587,7 @@ paste_area (file_t *file, opt_t *options, buff_t *cut_buff, int auto_indent)
 		file->line[file->curline].length;
 	if (len1 >= file->max_line_len)
 	{
-	    //sprintw(2,TWC_ST_LEN,"%d",len1);
+	    //sprintw(2,TW_PST_LEN,"%d",len1);
 	    popup_mesg ("Cannot paste: Combined lines too long.",
 		    ok_button, options);
 	    TW_WRESTORE_WIN(file->window);
@@ -651,7 +651,7 @@ unmark_area (buff_t *cut_buff)
 {
     cut_buff->start_line = cut_buff->end_line = -1;
     cut_buff->old_line = cut_buff->old_col = -1;
-    sprintw (2, TWC_ST_LEN, "Area unmarked.");
+    sprintw (2, TW_PST_LEN, "Area unmarked.");
 }
 
 

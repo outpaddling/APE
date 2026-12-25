@@ -94,7 +94,7 @@ int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,tw_e
     }
 
     /* Save current options in case user cancels */
-    /* Is this still necessary with new tw_input_panel cancel button? */
+    /* Is this still necessary with new tw_pinput_panel cancel button? */
     if ( file[af].lang != NULL )
         old_lang = *file[af].lang;
     else
@@ -317,7 +317,7 @@ int     load_options (char *filename, opt_t *options)
         // Override stored ishell if SHELL set in env
         if ( getenv("SHELL") != NULL )
             strlcpy(options->ishell, getenv("SHELL"), APE_PATH_MAX);
-        xt_fgetline (fp, options->file_spec, TWC_SPEC_LEN);
+        xt_fgetline (fp, options->file_spec, TW_PSPEC_LEN);
         xt_fgetline (fp, options->include_path, APE_PATH_MAX);
         xt_fgetline (fp, options->lib_path, APE_PATH_MAX);
         
@@ -339,7 +339,7 @@ int     load_options (char *filename, opt_t *options)
                 getchar ();
             }
             else
-                sprintw (2, TWC_ST_LEN, "%s is corrupt.  Using defaults.",
+                sprintw (2, TW_PST_LEN, "%s is corrupt.  Using defaults.",
                          filename);
             return CANT_LOAD;
         }
@@ -424,7 +424,7 @@ void    save_options(char *filename, opt_t *options)
     /* Save language options */
     save_language_opts(options->lang_head);
     
-    sprintw(2, TWC_ST_LEN, "Saved options to %s", filename);
+    sprintw(2, TW_PST_LEN, "Saved options to %s", filename);
     time(&options->loaded);
 }
 
@@ -444,7 +444,7 @@ int     create_lang_options_if_missing(file_t *file, opt_t *options)
             if ( (file->lang = new_bop(&options->lang_head,file->source))
                 == NULL )
             {
-                sprintw(2,TWC_ST_LEN,"Out of memory.");
+                sprintw(2,TW_PST_LEN,"Out of memory.");
                 status = 1;
             }
         }
@@ -460,7 +460,7 @@ int     debug_options(file_t *file, opt_t *options)
 
 {
     extern tw_term_t   *Terminal;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
     tw_win_t  *win;
     int     status;
 
@@ -470,16 +470,16 @@ int     debug_options(file_t *file, opt_t *options)
     
     win = centered_panel_win(9, 75, options);
 
-    tw_init_string(&panel, 2, 2, APE_PATH_MAX, TW_WCOLS(win)-22, TW_WVERBATIM,
+    tw_pinit_string(&panel, 2, 2, APE_PATH_MAX, TW_WCOLS(win)-22, TW_WVERBATIM,
                 "Debugger command:  ",
                 " \\ex = executable name ", file->lang->debugger_cmd);
-    tw_init_string(&panel, 3, 2, BACKTRACE_LEN, TW_WCOLS(win)-22, TW_WVERBATIM,
+    tw_pinit_string(&panel, 3, 2, BACKTRACE_LEN, TW_WCOLS(win)-22, TW_WVERBATIM,
                 "Backtrace command: ",
                 " Debugger command that shows function call trace. ",
                 file->lang->debugger_backtrace_cmd);
-    status = tw_input_panel(win, &panel, TW_WLINES(win) - 2);
+    status = tw_pinput_panel(win, &panel, TW_WLINES(win) - 2);
     tw_wdel_win(&win);
-    return TW_EXIT_KEY(status) == TW_WINPUT_DONE;
+    return TW_PEXIT_KEY(status) == TW_WINPUT_DONE;
 }
 
 
@@ -519,7 +519,7 @@ int     screen_options(opt_t *options)
 
 {
     extern tw_term_t   *Terminal;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
     tw_win_t  *win;
     bord_t  borders;
     int     status;
@@ -565,75 +565,75 @@ int     screen_options(opt_t *options)
     
     get_borders(options,&borders);
     
-    tw_init_uint(&panel, 2, 4, 1, 40,
+    tw_pinit_uint(&panel, 2, 4, 1, 40,
              "Indent size: ", indent, &options->indent_size);
-    tw_init_enum(&panel, 2, 20, 7, scroll_options, "Scroll mode:  ",
+    tw_pinit_enum(&panel, 2, 20, 7, scroll_options, "Scroll mode:  ",
               " Hit <space> to toggle.  Use Page mode if smooth scrolling is slow. ",
               scroll_mode);
-    tw_init_enum(&panel, 2, 43, 4, yes_no, "Use alternate char set: ",
+    tw_pinit_enum(&panel, 2, 43, 4, yes_no, "Use alternate char set: ",
         " Hit <space> to toggle.  Select \"No\" to use border characters below.",
         use_acs);
-    tw_init_enum(&panel, 3, 4, 4, yes_no,
+    tw_pinit_enum(&panel, 3, 4, 4, yes_no,
                 "Show column: ",
                 " Hit <space> to toggle.  Disable if cursor motion is slow. ",
                 show_col);
-    tw_init_enum(&panel, 3, 22, 4, yes_no,
+    tw_pinit_enum(&panel, 3, 22, 4, yes_no,
                 "Reverse video menus? ",
                 " Hit <space> to toggle.  Disable if highlighting is slow. ",
                 reverse_menu );
-    tw_init_enum(&panel, 3, 48, 4, yes_no,
+    tw_pinit_enum(&panel, 3, 48, 4, yes_no,
                 "Enable scroll bars? ",
                 " Hit <space> to toggle. ",
                 enable_sb );
         
-    tw_init_string(&panel, 5, 4, 4, 4, TW_WVERBATIM, "Top left:     ",
+    tw_pinit_string(&panel, 5, 4, 4, 4, TW_WVERBATIM, "Top left:     ",
              border_help, borders.top_left);
-    tw_init_string(&panel, 5, 24, 4, 4, TW_WVERBATIM, "Top:          ",
+    tw_pinit_string(&panel, 5, 24, 4, 4, TW_WVERBATIM, "Top:          ",
              border_help, borders.top);
-    tw_init_string(&panel, 5, 44, 4, 4, TW_WVERBATIM, "Top right:    ",
+    tw_pinit_string(&panel, 5, 44, 4, 4, TW_WVERBATIM, "Top right:    ",
              border_help, borders.top_right);
-    tw_init_string(&panel, 6, 4, 4, 4, TW_WVERBATIM, "Right:        ",
+    tw_pinit_string(&panel, 6, 4, 4, 4, TW_WVERBATIM, "Right:        ",
              border_help, borders.right);
-    tw_init_string(&panel, 6, 24, 4, 4, TW_WVERBATIM, "Bottom right: ",
+    tw_pinit_string(&panel, 6, 24, 4, 4, TW_WVERBATIM, "Bottom right: ",
              border_help, borders.bottom_right);
-    tw_init_string(&panel, 6, 44, 4, 4, TW_WVERBATIM, "Bottom:       ",
+    tw_pinit_string(&panel, 6, 44, 4, 4, TW_WVERBATIM, "Bottom:       ",
              border_help, borders.bottom);
-    tw_init_string(&panel, 7, 4, 4, 4, TW_WVERBATIM, "Bottom left:  ",
+    tw_pinit_string(&panel, 7, 4, 4, 4, TW_WVERBATIM, "Bottom left:  ",
              border_help, borders.bottom_left);
-    tw_init_string(&panel, 7, 24, 4, 4, TW_WVERBATIM, "Left:         ",
+    tw_pinit_string(&panel, 7, 24, 4, 4, TW_WVERBATIM, "Left:         ",
              border_help, borders.left);
-    tw_init_string(&panel, 7, 44, 4, 4, TW_WVERBATIM, "Edit border:  ",
+    tw_pinit_string(&panel, 7, 44, 4, 4, TW_WVERBATIM, "Edit border:  ",
              border_help, borders.edit_border);
 
-    tw_init_uint(&panel,  9, 4, 0, 7, "Menu bar Fg:   ",
+    tw_pinit_uint(&panel,  9, 4, 0, 7, "Menu bar Fg:   ",
              "Foreground color for menu bar (top line of screen).", &options->bar_fg);
-    tw_init_uint(&panel,  9, 24, 0, 7, "Bg: ",
+    tw_pinit_uint(&panel,  9, 24, 0, 7, "Bg: ",
              "Background color for menu bar (top line of screen).", &options->bar_bg);
-    tw_init_uint(&panel,  9, 34, 0, 7, "Highlight Fg:  ",
+    tw_pinit_uint(&panel,  9, 34, 0, 7, "Highlight Fg:  ",
              "Foreground color for highlighted characters in menu bar.", &options->bar_hl_fg);
-    tw_init_uint(&panel,  9, 54, 0, 7, "Bg: ",
+    tw_pinit_uint(&panel,  9, 54, 0, 7, "Bg: ",
              "Background color for highlighted characters in menu bar.", &options->bar_hl_bg);
-    tw_init_uint(&panel,  10, 4, 0, 7, "Menu Fg:       ",
+    tw_pinit_uint(&panel,  10, 4, 0, 7, "Menu Fg:       ",
              "Foreground color for pop-down menus.", &options->menu_fg);
-    tw_init_uint(&panel,  10, 24, 0, 7, "Bg: ",
+    tw_pinit_uint(&panel,  10, 24, 0, 7, "Bg: ",
              "Background color for pop-down menus.", &options->menu_bg);
-    tw_init_uint(&panel,  10, 34, 0, 7, "Highlight Fg:  ",
+    tw_pinit_uint(&panel,  10, 34, 0, 7, "Highlight Fg:  ",
              "Foreground color for highlighted characters in menus.", &options->menu_hl_fg);
-    tw_init_uint(&panel,  10, 54, 0, 7, "Bg: ",
+    tw_pinit_uint(&panel,  10, 54, 0, 7, "Bg: ",
              "Background color for highlighted characters in menus.", &options->menu_hl_bg);
-    tw_init_uint(&panel, 11, 4, 0, 7, "Status bar Fg: ",
+    tw_pinit_uint(&panel, 11, 4, 0, 7, "Status bar Fg: ",
              "Foreground color for status bar (bottom line of screen).", &options->status_fg);
-    tw_init_uint(&panel, 11, 24, 0, 7, "Bg: ",
+    tw_pinit_uint(&panel, 11, 24, 0, 7, "Bg: ",
              "Background color for status bar (bottom line of screen).", &options->status_bg);
-    tw_init_uint(&panel, 11, 34, 0, 7, "Filename Fg:   ",
+    tw_pinit_uint(&panel, 11, 34, 0, 7, "Filename Fg:   ",
              "Foreground color for file title.", &options->title_fg);
-    tw_init_uint(&panel, 11, 54, 0, 7, "Bg: ",
+    tw_pinit_uint(&panel, 11, 54, 0, 7, "Bg: ",
              "Background color for file title.", &options->title_bg);
-    tw_init_uint(&panel, 12, 4, 0, 7, "File text Fg:  ",
+    tw_pinit_uint(&panel, 12, 4, 0, 7, "File text Fg:  ",
              "Foreground color for edit window.", &options->text_fg);
-    tw_init_uint(&panel, 12, 24, 0, 7, "Bg: ",
+    tw_pinit_uint(&panel, 12, 24, 0, 7, "Bg: ",
              "Background color for edit window.", &options->text_bg);
-    tw_init_enum(&panel, 12, 34, 24, color_options, "Color scheme: ",
+    tw_pinit_enum(&panel, 12, 34, 24, color_options, "Color scheme: ",
             "Preconfigured color sets.  Hit <space> to toggle.",
             color_scheme);
     
@@ -642,7 +642,7 @@ int     screen_options(opt_t *options)
     set_popup_color(win,options);
     tw_wdraw_border(win);
     
-    status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
+    status = tw_pinput_panel(win, &panel, TW_WLINES(win) - 3);
     set_borders(options,&borders);
     options->smooth_scroll = (strcmp(scroll_mode, "Smooth") == 0);
     //sprintw(2,50,"scroll_mode = %s",scroll_mode);
@@ -667,7 +667,7 @@ int     screen_options(opt_t *options)
     options->reverse_menu = (strcmp(reverse_menu,"Yes") == 0);
     options->scroll_bars = (strcmp(enable_sb,"Yes") == 0); 
     tw_wdel_win(&win);
-    return TW_EXIT_KEY(status) == TW_WINPUT_DONE;
+    return TW_PEXIT_KEY(status) == TW_WINPUT_DONE;
 }
 
 
@@ -675,7 +675,7 @@ int     misc_options(opt_t *options)
 
 {
     extern tw_term_t   *Terminal;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
     tw_win_t  *win;
     int     status;
     char    *yes_no[] = YES_NO_ENUM,
@@ -684,42 +684,42 @@ int     misc_options(opt_t *options)
             
     win = centered_panel_win(MITW_OPTIONS+5, 75, options);
 
-    tw_init_uint(&panel, 2, 2, 1, 1000, "Maximum open files:   ",
+    tw_pinit_uint(&panel, 2, 2, 1, 1000, "Maximum open files:   ",
                 " Limit on number of files users can edit at once. ",
                 &options->max_files);
-    tw_init_string(&panel, 2, 32, APE_PATH_MAX,TW_WCOLS(win)-56, TW_WVERBATIM,
+    tw_pinit_string(&panel, 2, 32, APE_PATH_MAX,TW_WCOLS(win)-56, TW_WVERBATIM,
                 "Command shell:    ",
                 " Shell used to run programs from build and custom menus. ",
                 options->shell);
-    tw_init_enum(&panel, 3, 2, 4, yes_no,
+    tw_pinit_enum(&panel, 3, 2, 4, yes_no,
                 "Use terminfo delays:  ",
                 " Hit <space> to toggle.  Prevents overrun on slow terminals. ", use_delays);
-    tw_init_enum(&panel, 3, 32, 4, yes_no,
+    tw_pinit_enum(&panel, 3, 32, 4, yes_no,
                 "Detect makefiles: ",
                 " Hit <space> to toggle. Looks for makefiles at startup time. ", seek_make );
-    tw_init_string(&panel, 4, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
+    tw_pinit_string(&panel, 4, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Interactive shell:    ",
                 " Shell used for File menu/Unix shell prompt. ",
                 options->ishell);
-    tw_init_string(&panel, 5, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
+    tw_pinit_string(&panel, 5, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Include search path:  ",
                 " Extra include directory for \"Search Header files\" and \"View Header\". ",
                 options->include_path);
-    tw_init_string(&panel, 6, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
+    tw_pinit_string(&panel, 6, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Library search path:  ",
                 " Additional lib directory for \"Search Libraries\". ",
                 options->lib_path);
-    tw_init_string(&panel, 7, 2, TWC_SPEC_LEN,TW_WCOLS(win)-26, TW_WVERBATIM,
+    tw_pinit_string(&panel, 7, 2, TW_PSPEC_LEN,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Default file spec:    ",
                 " File specification for File menu \"List Files\" item. ",
                 options->file_spec);
-    tw_init_enum(&panel, 8, 2, 5, html,
+    tw_pinit_enum(&panel, 8, 2, 5, html,
                 "Documentation type:   ",
                 " Hit <space> to toggle. ", docs);
-    tw_init_string(&panel, 9, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
+    tw_pinit_string(&panel, 9, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Browser:              ",
                 " Browser and options to use for HTML docs. ",options->browser);
-    tw_init_string(&panel, 10, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
+    tw_pinit_string(&panel, 10, 2, APE_PATH_MAX,TW_WCOLS(win)-26, TW_WVERBATIM,
                 "Install prefix:       ",
                 " Location of APE installation. ",
                 options->install_prefix);
@@ -728,12 +728,12 @@ int     misc_options(opt_t *options)
     strlcpy(seek_make,options->seek_make?"Yes":"No",4);
     strlcpy(docs,options->use_html?"HTML":"man",5);
         
-    status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
+    status = tw_pinput_panel(win, &panel, TW_WLINES(win) - 3);
     tw_wdel_win(&win);
     Terminal->use_delays = options->use_delays = (strcmp(use_delays,"Yes") == 0);
     options->seek_make = (strcmp(seek_make,"Yes") == 0); 
     options->use_html = (strcmp(docs,"HTML")==0);
-    return TW_EXIT_KEY(status) == TW_WINPUT_DONE;
+    return TW_PEXIT_KEY(status) == TW_WINPUT_DONE;
 }
 
 
@@ -794,7 +794,7 @@ char    *get_config_dir(char *dir,size_t maxlen)
     }
     else
     {
-        sprintw(2,TWC_ST_LEN,"Cannot get home directory!");
+        sprintw(2,TW_PST_LEN,"Cannot get home directory!");
         return NULL;
     }
 }

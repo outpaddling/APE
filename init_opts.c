@@ -157,7 +157,7 @@ init_options (opt_t *options)
     options->prompt_tabs = 1;
     options->max_files = 30;
     options->no_acs = 0;
-    strlcpy (options->file_spec, "*", TWC_SPEC_LEN);
+    strlcpy (options->file_spec, "*", TW_PSPEC_LEN);
     strlcpy (options->shell, "sh", APE_PATH_MAX);
     if ((user_shell = getenv ("SHELL")) != NULL)
         strlcpy (options->ishell, user_shell, APE_PATH_MAX);

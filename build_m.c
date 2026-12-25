@@ -402,7 +402,7 @@ run_prog (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *option
         }
         if ( chdir(project->make_directory) == -1 )
         {
-            sprintw(2, TWC_ST_LEN, "Cannot chdir to %s",
+            sprintw(2, TW_PST_LEN, "Cannot chdir to %s",
                     project->make_directory);
             tw_tgetc(Terminal);
         }
@@ -420,7 +420,7 @@ run_prog (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *option
         }
         if ( chdir(files[af].run_directory) == -1 )
         {
-            sprintw(2, TWC_ST_LEN, "Cannot chdir to %s",
+            sprintw(2, TW_PST_LEN, "Cannot chdir to %s",
                     files[af].run_directory);
             tw_tgetc(Terminal);
         }
@@ -455,7 +455,7 @@ run_prog (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *option
 
     fprintf(stderr, "Exit status = %d\n", status);
     end_full_screen(EFS_PAUSE);
-    sprintw(2, TWC_ST_LEN, "Return code: 0x%x", status);
+    sprintw(2, TW_PST_LEN, "Return code: 0x%x", status);
     
     /* Switch back to source directory */
     chdir(files[af].cwd);
@@ -563,7 +563,7 @@ build (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *options)
         {
             popup_mesg("\"%s\" is up to date.  Save file to force rebuild.",
                 ok_button, options, files[af].executable);
-            /*sprintw(2, TWC_ST_LEN,
+            /*sprintw(2, TW_PST_LEN,
                 "\"%s\" is up to date.  Save file to force rebuild.",
                 files[af].executable);*/
             return 0;
@@ -680,7 +680,7 @@ install (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *options
     /* For single file programs, check mod times to avoid unnecessary build */
     if (*project->makefile == '\0')
     {
-        sprintw(2, TWC_ST_LEN, "Sorry, no Makefile.");
+        sprintw(2, TW_PST_LEN, "Sorry, no Makefile.");
         return 0;
     }
     else
@@ -754,7 +754,7 @@ void    set_makefile(proj_t *project, char *makefile, file_t *file,
 
 {
     tw_win_t   *win;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
     int     nogood, status;
     char    *ok_button[2] = OK_BUTTON;
     
@@ -763,34 +763,34 @@ void    set_makefile(proj_t *project, char *makefile, file_t *file,
     if ( *project->makefile == '\0' )
         init_makefile(project, makefile, file, options);
         
-    tw_init_string(&panel, 2, 2, APE_CMD_MAX, 40, TW_WVERBATIM,
+    tw_pinit_string(&panel, 2, 2, APE_CMD_MAX, 40, TW_WVERBATIM,
         "Make command:    ",
             " Name of make command (make, gmake, etc.) ", project->make_cmd);
-    tw_init_string(&panel, 3, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
+    tw_pinit_string(&panel, 3, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
         "Makefile:        ",
             " Enter name of makefile in the current directory. ", project->makefile);
-    tw_init_string(&panel, 4, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
+    tw_pinit_string(&panel, 4, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
         "Executable:      ",
             " Name of executable produced by makefile. ", project->executable);
-    tw_init_string(&panel, 5, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
+    tw_pinit_string(&panel, 5, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
         "Directory:       ",
             " Directory where makefile is located. ", project->make_directory);
-    tw_init_string(&panel, 6, 2, OPTION_LEN, 40, TW_WVERBATIM,
+    tw_pinit_string(&panel, 6, 2, OPTION_LEN, 40, TW_WVERBATIM,
         "Make Arguments:  ",
             " Additional command line arguments to make command.",
             project->make_args);
-    tw_init_string(&panel, 7, 2, APE_CMD_MAX, 40, TW_WVERBATIM,
+    tw_pinit_string(&panel, 7, 2, APE_CMD_MAX, 40, TW_WVERBATIM,
         "Run prefix:      ",
             " Prefixed to executable when running program. ",
             project->run_prefix);
-    tw_init_string(&panel, 8, 2, OPTION_LEN, 40, TW_WVERBATIM,
+    tw_pinit_string(&panel, 8, 2, OPTION_LEN, 40, TW_WVERBATIM,
         "Run Arguments:   ",
             " Command line arguments to executable.",
             project->run_args);
     do
     {
-        status = tw_input_panel(win, &panel, TW_WLINES(win)-2);
-        nogood = ( (TW_EXIT_KEY(status) == TW_WINPUT_DONE)
+        status = tw_pinput_panel(win, &panel, TW_WLINES(win)-2);
+        nogood = ( (TW_PEXIT_KEY(status) == TW_WINPUT_DONE)
             && (*project->makefile != '\0')
             && (*project->executable == '\0') );
         if ( nogood )
@@ -1168,7 +1168,7 @@ void    parse_makefile(proj_t *project, char *makefile, opt_t *options)
     fp = fopen(makefile, "r");
     if ( fp == NULL )
     {
-        sprintw(2, TWC_ST_LEN, "Error: Cannot open %s.", makefile);
+        sprintw(2, TW_PST_LEN, "Error: Cannot open %s.", makefile);
         return;
     } 
     while ( fgets(line, MAKEFILE_LINE_MAX, fp) != NULL )

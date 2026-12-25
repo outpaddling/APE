@@ -45,7 +45,7 @@ invalid_key (int key, char key_seq[])
 {
     extern tw_win_t    *Swin;
     
-    sprintw(2, TWC_ST_LEN, "Invalid key sequence: %d: ", key);
+    sprintw(2, TW_PST_LEN, "Invalid key sequence: %d: ", key);
     print_seq(Swin, key_seq);
 }
 

@@ -123,7 +123,7 @@ file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, tw_eve
                     TW_WCUR_FOREGROUND(File_list),TW_WCUR_BACKGROUND(File_list),
                     TW_MODE_NORMAL,TW_WCUR_BACKGROUND(File_list),
                     TW_WCUR_FOREGROUND(File_list));
-            tw_get_pathname(File_list, path_name, options->file_spec);
+            tw_pget_pathname(File_list, path_name, options->file_spec);
             tw_wdel_win(&File_list);
             if (*path_name == '\0')
                 break;
@@ -188,7 +188,7 @@ int     load_new_file(int ch, file_t files[], opt_t *options, unsigned int flags
                 TW_WCUR_FOREGROUND(File_list),TW_WCUR_BACKGROUND(File_list),
                 TW_MODE_NORMAL,TW_WCUR_BACKGROUND(File_list),
                 TW_WCUR_FOREGROUND(File_list));
-    tw_get_pathname(File_list, path_name, options->file_spec);
+    tw_pget_pathname(File_list, path_name, options->file_spec);
     tw_wdel_win(&File_list);
 
     if (*path_name != '\0')
@@ -242,7 +242,7 @@ save_as (file_t files[], int af, opt_t *options)
     /* FIXME: open_in_aw() takes files[], not *file */
     if ( open_in_aw(files+af, base_name, dir_name, options) != FILE_NOT_OPEN )
     {
-        sprintw(2, TWC_ST_LEN,
+        sprintw(2, TW_PST_LEN,
           "File %s/%s is currently open.  Can't overwrite.", dir_name, filename);
         return CANT_SAVE;
     }
@@ -265,7 +265,7 @@ save_as (file_t files[], int af, opt_t *options)
     /* Switch to new name */
     if (chdir(dir_name) == -1)
     {
-        sprintw(2, TWC_ST_LEN, "Can't open directory \"%s\".", dir_name);
+        sprintw(2, TW_PST_LEN, "Can't open directory \"%s\".", dir_name);
         return CANT_SAVE;
     }
     strlcpy(files[af].cwd, dir_name, APE_PATH_MAX);
@@ -294,7 +294,7 @@ save_as (file_t files[], int af, opt_t *options)
     }
     else
     {
-        sprintw(2,TWC_ST_LEN,"Unable to save %s: Keeping old name.",
+        sprintw(2,TW_PST_LEN,"Unable to save %s: Keeping old name.",
             files[af].source);
         chdir(start_dir);
         strlcpy(files[af].cwd, start_dir, APE_PATH_MAX);
@@ -504,7 +504,7 @@ int     open_file(file_t files[], char *path_name, opt_t *options, unsigned int 
     /* Attempt to open file */
     if (chdir(dir_name) == -1)
     {
-        sprintw(2, TWC_ST_LEN, "Cannot open directory \"%s\".", dir_name);
+        sprintw(2, TW_PST_LEN, "Cannot open directory \"%s\".", dir_name);
         return CANT_OPEN;
     }
     
@@ -674,7 +674,7 @@ get_dirname (char full_name[], char dir_name[], char base_name[])
         getcwd(start_dir, APE_PATH_MAX);
         if (chdir(new_dir) == -1)
         {
-            sprintw(2, TWC_ST_LEN, "Cannot chdir to \"%s\".", temp_path);
+            sprintw(2, TW_PST_LEN, "Cannot chdir to \"%s\".", temp_path);
             *dir_name = '\0';   /* Blank out return values */
             *base_name = '\0';
             return NO_DIR;
@@ -777,7 +777,7 @@ int     load_file(file_t *file, FILE *fp, opt_t *options)
     else
         time(&file->save_time);
 
-    sprintw(2, TWC_ST_LEN, "Loaded %s: %d lines, %d characters",
+    sprintw(2, TW_PST_LEN, "Loaded %s: %d lines, %d characters",
             file->short_src, line, nbytes);
     if (line == 0)
     {
@@ -877,7 +877,7 @@ int     save_file(file_t *file, opt_t   *options)
 
 {
     tw_win_t   *win = NULL;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
     int     l = 0, nbytes = 0, lines, status, match;
     FILE   *fp;
     char    pipe[APE_PATH_MAX + 1],
@@ -936,14 +936,14 @@ int     save_file(file_t *file, opt_t   *options)
         {
             *key = *key2 = '\0';
             win = centered_panel_win(10, 65, options);
-            tw_init_enum(&panel, 2, 3, MCRYPT_ALGO_LEN, encryption_algorithms,
+            tw_pinit_enum(&panel, 2, 3, MCRYPT_ALGO_LEN, encryption_algorithms,
                         "Algorithm?  ",
                         " mcrypt -a algorithm?  Hit <space> to toggle. ",algo);
-            tw_init_string(&panel, 3, 3, MCRYPT_KEY_LEN, 40, TW_WSECURE,
+            tw_pinit_string(&panel, 3, 3, MCRYPT_KEY_LEN, 40, TW_WSECURE,
                         "Key?        "," Encryption Key ", key);
-            tw_init_string(&panel, 4, 3, MCRYPT_KEY_LEN, 40, TW_WSECURE,
+            tw_pinit_string(&panel, 4, 3, MCRYPT_KEY_LEN, 40, TW_WSECURE,
                         "Verify Key: "," Encryption Key ", key2);
-            status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
+            status = tw_pinput_panel(win, &panel, TW_WLINES(win) - 3);
             match = (strcmp(key, key2) == 0);
             if ( ! match )
                 popup_mesg("Keys do not match.  Please try again.",
@@ -952,7 +952,7 @@ int     save_file(file_t *file, opt_t   *options)
             TW_WRESTORE_WIN(file->window);
         }
         
-        if (TW_EXIT_KEY(status) != TW_WINPUT_DONE)
+        if (TW_PEXIT_KEY(status) != TW_WINPUT_DONE)
             return OK;
         snprintf(cmd, APE_CMD_MAX, "mcrypt --flush -q -F -a %s -k %s > %s 2> mcrypt.stderr",
             algo, key, full_path);
@@ -994,7 +994,7 @@ int     save_file(file_t *file, opt_t   *options)
     if ((file->lang != NULL) && (*file->lang->compiler_cmd == '\0'))
         make_exe(full_path);
 
-    sprintw(2, TWC_ST_LEN, "Saved %s: %d lines, %d characters.",
+    sprintw(2, TW_PST_LEN, "Saved %s: %d lines, %d characters.",
             file->short_src, lines, nbytes);
     file->modified = 0;
     if (file->crypt)

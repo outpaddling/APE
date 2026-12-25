@@ -500,7 +500,7 @@ synhigh_options (file_t *file, opt_t *options, buff_t *cut_buff)
 
 {
     extern tw_term_t *Terminal;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
     tw_win_t  *win;
     int     status, c, line, save, max_colors = TW_TMAX_COLORS (Terminal),
             fg[MAX_PATTERNS], bg[MAX_PATTERNS], modes[MAX_PATTERNS];
@@ -533,13 +533,13 @@ synhigh_options (file_t *file, opt_t *options, buff_t *cut_buff)
     {
         // f = c * 4;
         line = c + 2;
-        tw_init_int (&panel, line, 2, -1, max_colors, "Fg: ",
+        tw_pinit_int (&panel, line, 2, -1, max_colors, "Fg: ",
                   " Foreground color. -1 matches text foreground. ", &fg[c]);
-        tw_init_int (&panel, line, 9, -1, max_colors, "Bg: ",
+        tw_pinit_int (&panel, line, 9, -1, max_colors, "Bg: ",
                   " Background color. -1 matches text background. ", &bg[c]);
-        tw_init_int (&panel, line, 16, 0, 255, "Modes: ",
+        tw_pinit_int (&panel, line, 16, 0, 255, "Modes: ",
                   " Modes may be combined by adding mode values. ", &modes[c]);
-        tw_init_string (&panel, line, 27, MAX_RE, TW_WCOLS (win) - 38,
+        tw_pinit_string (&panel, line, 27, MAX_RE, TW_WCOLS (win) - 38,
                      TW_WVERBATIM, "Pattern: ",
                      " Regular expression identifying token. ", str[c]);
     }
@@ -549,10 +549,10 @@ synhigh_options (file_t *file, opt_t *options, buff_t *cut_buff)
     draw_modes_bar (win, 12, 16);
     
     /* Input changes */
-    status = tw_input_panel (win, &panel, TW_WLINES (win) - 3);
+    status = tw_pinput_panel (win, &panel, TW_WLINES (win) - 3);
     tw_wdel_win (&win);
     
-    if ((save = TW_EXIT_KEY (status)) == TW_WINPUT_DONE)
+    if ((save = TW_PEXIT_KEY (status)) == TW_WINPUT_DONE)
     {
         for (c = 0; (*str[c] != '\0') && (c < MAX_PATTERNS); ++c)
         {

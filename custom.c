@@ -224,7 +224,7 @@ int     run_custom_item(file_t files[],
 			strlcpy(temp, files[c].source, APE_PATH_MAX);
 			close_file(files, c, options, PROMPT_BEFORE_CLOSE);
 			*af_ptr = open_file(files, temp, options, OPEN_FLAG_NORMAL);
-			sprintw(2,TWC_ST_LEN,"Reloaded %s.",files[*af_ptr].source);
+			sprintw(2,TW_PST_LEN,"Reloaded %s.",files[*af_ptr].source);
 		    }
 		}
 	}
@@ -265,7 +265,7 @@ int     edit_item(cust_t menu_items[],
 {
     extern tw_term_t   *Terminal;
     tw_win_t  *win;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
     static char *execution_modes[] = {"Foreground", "Background", NULL}, *echo_options[] = {"Yes", "No", NULL}, echo[YES_NO_LEN + 1];
     int     no_hot_key=0, key_taken = 0, status;
     char   *key, *ok_button[2] = OK_BUTTON;
@@ -277,21 +277,21 @@ int     edit_item(cust_t menu_items[],
     else
 	strlcpy(echo, "No", YES_NO_LEN);
 
-    tw_init_string(&panel, 2, 2, TW_WMENU_TEXT_LEN, TW_WCOLS(win)-24, TW_WVERBATIM, "Menu text?         ",
+    tw_pinit_string(&panel, 2, 2, TW_WMENU_TEXT_LEN, TW_WCOLS(win)-24, TW_WVERBATIM, "Menu text?         ",
 		"Place a '.' before the character which selects the option.",
 		item->text);
-    tw_init_string(&panel, 3, 2, APE_PATH_MAX, TW_WCOLS(win)-24, TW_WVERBATIM, "Working directory? ",
+    tw_pinit_string(&panel, 3, 2, APE_PATH_MAX, TW_WCOLS(win)-24, TW_WVERBATIM, "Working directory? ",
 	 "A \"cd\" to this directory will occur before running the command.",
 		item->directory);
-    tw_init_string(&panel, 4, 2, APE_CMD_MAX, TW_WCOLS(win)-24, TW_WVERBATIM, "Command or script? ",
+    tw_pinit_string(&panel, 4, 2, APE_CMD_MAX, TW_WCOLS(win)-24, TW_WVERBATIM, "Command or script? ",
 		"\\fn = current file, \\st = \\fn without extension, \\in = key input.", item->command);
-    tw_init_enum(&panel, 5, 2, MIN(OPTION_LEN, TW_WCOLS(win)-24), execution_modes, "Execution mode?    ",
+    tw_pinit_enum(&panel, 5, 2, MIN(OPTION_LEN, TW_WCOLS(win)-24), execution_modes, "Execution mode?    ",
 	      "Hit <space> to toggle value.", item->run_mode);
-    tw_init_enum(&panel, 6, 2, MIN(OPTION_LEN, TW_WCOLS(win)-24), echo_options, "Echo command?      ",
+    tw_pinit_enum(&panel, 6, 2, MIN(OPTION_LEN, TW_WCOLS(win)-24), echo_options, "Echo command?      ",
 	      "Hit <space> to toggle value.", echo);
     do
     {
-	status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
+	status = tw_pinput_panel(win, &panel, TW_WLINES(win) - 3);
 	key = strchr(item->text, '.');
 	no_hot_key = ((key == NULL) && isgraph(item->text[0]));
 	if (no_hot_key)
@@ -303,7 +303,7 @@ int     edit_item(cust_t menu_items[],
 	    {                   /* Add option was aborted */
 		item->hot_key = tolower(key[1]);
 		if (new_item && (key_taken = taken(menu_items, item_count, key[1])))
-		    sprintw(2, TWC_ST_LEN, "Selection key '%c' is already used by another menu item.",
+		    sprintw(2, TW_PST_LEN, "Selection key '%c' is already used by another menu item.",
 			    key[1]);
 		if (strcmp(echo, "Yes") == 0)
 		    item->echo_command = P_ECHO;
@@ -311,9 +311,9 @@ int     edit_item(cust_t menu_items[],
 		    item->echo_command = P_NOECHO;
 	    }
 	}
-    } while ((TW_EXIT_KEY(status) == TW_WINPUT_DONE) && (no_hot_key || key_taken));
+    } while ((TW_PEXIT_KEY(status) == TW_WINPUT_DONE) && (no_hot_key || key_taken));
     tw_wdel_win(&win);
-    return TW_EXIT_KEY(status);
+    return TW_PEXIT_KEY(status);
 }
 
 
@@ -358,7 +358,7 @@ void    write_items(cust_t items[],
 	/* Write back all but the item selected for deletion */
 	if ((fd = open(pathname, O_WRONLY | O_TRUNC)) == -1)
 	{
-	    sprintw(2, TWC_ST_LEN, "write_items(): Cannot update %s", pathname);
+	    sprintw(2, TW_PST_LEN, "write_items(): Cannot update %s", pathname);
 	    return;
 	}
 	for (c = 0; c < item_count; ++c)
@@ -367,7 +367,7 @@ void    write_items(cust_t items[],
 		if (tolower(pos[1]) != skip)
 		    if (write(fd, items + c, sizeof(*items)) != sizeof(*items))
 		    {
-			sprintw(2, TWC_ST_LEN, "write_items(): Error writing %s",
+			sprintw(2, TW_PST_LEN, "write_items(): Error writing %s",
 				pathname);
 			break;
 		    }
@@ -394,7 +394,7 @@ int     read_custom(char *custom_text[],
     fstat(fd, &statinfo);
     if (statinfo.st_size % sizeof(cust_t) != 0)
     {
-	sprintw(2, TWC_ST_LEN, "Custom menu corrupt.  Removing %s.", pathname);
+	sprintw(2, TW_PST_LEN, "Custom menu corrupt.  Removing %s.", pathname);
 	unlink(pathname);
 	return (0);
     }
@@ -425,7 +425,7 @@ void    save_item(cust_t *item)
     fd = open(pathname, O_WRONLY | O_CREAT | O_APPEND, 0700);
     if (fd == -1)
     {
-	sprintw(2, TWC_ST_LEN, "Cannot append %s.", pathname);
+	sprintw(2, TW_PST_LEN, "Cannot append %s.", pathname);
 	getchar();
 	return;
     }
@@ -455,7 +455,7 @@ void    run_item(file_t files[],
 	    getcwd(cwd, APE_PATH_MAX);
 	    if (chdir(menu_items[c].directory) == -1)
 	    {
-		sprintw(2, TWC_ST_LEN, "Cannot chdir to %s", menu_items[c].directory);
+		sprintw(2, TW_PST_LEN, "Cannot chdir to %s", menu_items[c].directory);
 		return;
 	    }
 	    expand_command(files[aw].source, "", menu_items[c].command,
@@ -507,7 +507,7 @@ void    expand_command(char *source_file, char *executable,
 		command += 3;
 		*temp = *input = '\0';
 		stat_mesg(expanded);
-		tw_wget_string(Swin, input, APE_PATH_MAX, TWC_ST_LEN-TW_WCUR_COL(Swin)-2, TW_WVERBATIM, NULL);
+		tw_wget_string(Swin, input, APE_PATH_MAX, TW_PST_LEN-TW_WCUR_COL(Swin)-2, TW_WVERBATIM, NULL);
 		for (p = input; *p != '\0';)
 		    *temp++ = *p++;
 	    }

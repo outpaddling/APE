@@ -81,7 +81,7 @@ void
 stat_mesg (char *mesg)
 
 {
-    sprintw(2,TWC_ST_LEN,mesg);
+    sprintw(2,TW_PST_LEN,mesg);
 }
 
 
@@ -196,14 +196,14 @@ int     panel_get_string(file_t *file, opt_t *options,
 {
     int     status;
     tw_win_t   *win = NULL;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
 
     /* Set up input window */
     win = centered_panel_win(7, 65, options);
-    tw_init_string(&panel, 2, 3, len, 40, string_type,
+    tw_pinit_string(&panel, 2, 3, len, 40, string_type,
 		(char *)prompt, (char *)help, string);
 
-    status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
+    status = tw_pinput_panel(win, &panel, TW_WLINES(win) - 3);
     tw_wdel_win(&win);
     
     TW_WRESTORE_WIN(file->window);

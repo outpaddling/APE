@@ -145,7 +145,7 @@ int     macro_new_item(file_t files[],
     size_t  save_line, save_col, save_topline;
     char    *save_curchar;
     tw_win_t   *win;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
     
     strlcpy(menu_text,default_text,TW_WMENU_TEXT_LEN+1);
 
@@ -180,19 +180,19 @@ int     macro_new_item(file_t files[],
     
     /* do like custom menu, looping until valid action key or quit */
     /* Get macro name with action key */
-    tw_init_string(&panel,2,6,TW_WMENU_TEXT_LEN,TW_WMENU_TEXT_LEN,TW_WVERBATIM,"Menu text:   ",
+    tw_pinit_string(&panel,2,6,TW_WMENU_TEXT_LEN,TW_WMENU_TEXT_LEN,TW_WVERBATIM,"Menu text:   ",
         "Place a '.' before the character that invokes the macro",
         menu_text);
-    tw_init_enum(&panel,3,6,4,yes_no,"Auto indent? ",
+    tw_pinit_enum(&panel,3,6,4,yes_no,"Auto indent? ",
         " Indent to match line above? ",auto_indent);
-    tw_init_enum(&panel,4,6,4,yes_no,"Auto load?   ",
+    tw_pinit_enum(&panel,4,6,4,yes_no,"Auto load?   ",
         " Automatically invoke this macro for new files? ",auto_load);
     win = centered_panel_win(10, 65, options);
     
     do
     {
-        status = tw_input_panel(win,&panel,TW_WLINES(win)-3);
-        if ( (TW_EXIT_KEY(status) == TW_WINPUT_CANCEL) ||
+        status = tw_pinput_panel(win,&panel,TW_WLINES(win)-3);
+        if ( (TW_PEXIT_KEY(status) == TW_WINPUT_CANCEL) ||
             xt_strblank(menu_text) )
         {
             cancel_area(files+*af_ptr,cut_buff,options);
@@ -219,7 +219,7 @@ int     macro_new_item(file_t files[],
                 macro_get_filename(files+*af_ptr,path_name,APE_PATH_MAX);
                 if ( macro_key_taken(files+*af_ptr,macro_key(menu_text)) )
                 {
-                    sprintw(2,TWC_ST_LEN,"Action key '%c' is already in use.",
+                    sprintw(2,TW_PST_LEN,"Action key '%c' is already in use.",
                             macro_key(menu_text));
                     done = 0;
                 }
@@ -229,14 +229,14 @@ int     macro_new_item(file_t files[],
     
     tw_wdel_win(&win);
         
-    if ( (TW_EXIT_KEY(status) != TW_WINPUT_CANCEL) && ! xt_strblank(menu_text) )
+    if ( (TW_PEXIT_KEY(status) != TW_WINPUT_CANCEL) && ! xt_strblank(menu_text) )
     {
         /* Get macro body */
         if ( stat(macro_dir,&st) == -1 )
             xt_rmkdir(macro_dir,0755);
         if ( (macrofp = fopen(path_name,"a")) == NULL )
         {
-            sprintw(2,TWC_ST_LEN,"Can't write %s.",path_name);
+            sprintw(2,TW_PST_LEN,"Can't write %s.",path_name);
             return 1;
         }
         flags = 0;
@@ -302,12 +302,12 @@ macro_remove (file_t *file, opt_t *options, tw_event_t *event, char selected_tex
     
     if ( (infile=fopen(path_name,"r")) == NULL )
     {
-        sprintw(2,TWC_ST_LEN,"Cannot read %s.",path_name);
+        sprintw(2,TW_PST_LEN,"Cannot read %s.",path_name);
         return 1;
     }
     if ( (outfile=fdopen(mkstemp(tempfile),"w")) == NULL )
     {
-        sprintw(2,TWC_ST_LEN,"Cannot write %s.",tempfile);
+        sprintw(2,TW_PST_LEN,"Cannot write %s.",tempfile);
         return 1;
     }
     while ( fgets(line,TW_WMENU_TEXT_LEN,infile) != NULL )
@@ -374,7 +374,7 @@ macro_remove_body (char *path_name, int remove_ch, opt_t *options)
     fclose(infp);
     if ( (outfp = fopen(path_name,"w")) == NULL )
     {
-        sprintw(2,TWC_ST_LEN,"Unable to write %s.",path_name);
+        sprintw(2,TW_PST_LEN,"Unable to write %s.",path_name);
         return 1;
     }
     while ( (ch=getc(tempfp)) != EOF )
@@ -585,7 +585,7 @@ int     macro_invoke(file_t *file,int ch,opt_t *options, macro_expand_t expand)
     }
     else
     {
-        sprintw(2,TWC_ST_LEN,"Could not open macro: ~/%s",path_name);
+        sprintw(2,TW_PST_LEN,"Could not open macro: ~/%s",path_name);
         return 1;
     }
 }
@@ -786,7 +786,7 @@ int     macro_new_submenu(file_t files[],
     FILE    *fp;
     int     done, status;
     tw_win_t   *win;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
     extern tw_term_t   *Terminal;
     
     strlcpy(menu_text,default_text,TW_WMENU_TEXT_LEN+1);
@@ -796,15 +796,15 @@ int     macro_new_submenu(file_t files[],
             return 0;
     /* do like custom menu, looping until valid action key or quit */
     /* Get macro name with action key */
-    tw_init_string(&panel,2,6,TW_WMENU_TEXT_LEN,TW_WMENU_TEXT_LEN,TW_WVERBATIM,"Menu text:   ",
+    tw_pinit_string(&panel,2,6,TW_WMENU_TEXT_LEN,TW_WMENU_TEXT_LEN,TW_WVERBATIM,"Menu text:   ",
         "Place a '.' before the character that invokes the macro",
         menu_text);
     win = centered_panel_win(8, 65, options);
     
     do
     {
-        status = tw_input_panel(win,&panel,TW_WLINES(win)-3);
-        if ( (TW_EXIT_KEY(status) == TW_WINPUT_CANCEL) ||
+        status = tw_pinput_panel(win,&panel,TW_WLINES(win)-3);
+        if ( (TW_PEXIT_KEY(status) == TW_WINPUT_CANCEL) ||
             xt_strblank(menu_text) )
         {
             cancel_area(files+*af_ptr,cut_buff,options);
@@ -831,7 +831,7 @@ int     macro_new_submenu(file_t files[],
                 macro_get_filename(files+*af_ptr,path_name,APE_PATH_MAX);
                 if ( macro_key_taken(files+*af_ptr,macro_key(menu_text)) )
                 {
-                    sprintw(2,TWC_ST_LEN,"Action key '%c' is already in use.",
+                    sprintw(2,TW_PST_LEN,"Action key '%c' is already in use.",
                             macro_key(menu_text));
                     done = 0;
                 }
@@ -841,7 +841,7 @@ int     macro_new_submenu(file_t files[],
     
     tw_wdel_win(&win);
         
-    if ( (TW_EXIT_KEY(status) != TW_WINPUT_CANCEL) && ! xt_strblank(menu_text) )
+    if ( (TW_PEXIT_KEY(status) != TW_WINPUT_CANCEL) && ! xt_strblank(menu_text) )
     {
         /* Get macro body */
         if ( stat(macro_dir,&st) == -1 )

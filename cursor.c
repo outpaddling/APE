@@ -384,13 +384,13 @@ gotoline (file_t *file, opt_t *options, buff_t *cut_buff)
     int     status;
     long    linenum = 0;
     tw_win_t   *win;
-    tw_panel_t panel = TWC_PANEL_INIT;
+    tw_panel_t panel = TW_PPANEL_INIT;
 
     win = centered_panel_win(7, 65, options);
-    tw_init_long(&panel, 2, 3, 0, file->total_lines,
+    tw_pinit_long(&panel, 2, 3, 0, file->total_lines,
 		"Go to line? ","", &linenum);
 
-    status = tw_input_panel(win, &panel, TW_WLINES(win) - 3);
+    status = tw_pinput_panel(win, &panel, TW_WLINES(win) - 3);
     tw_wdel_win(&win);
     TW_WRESTORE_WIN(file->window);
 

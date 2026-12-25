@@ -218,7 +218,7 @@ typedef struct
     char    browser[APE_PATH_MAX+1];        /* HTML browser */
     char    shell[APE_PATH_MAX+1];          /* Shell to pass commands to */
     char    ishell[APE_PATH_MAX+1];         /* For interactive sub-shell */
-    char    file_spec[TWC_SPEC_LEN+1];  /* File listing mask for list */
+    char    file_spec[TW_PSPEC_LEN+1];  /* File listing mask for list */
     char    include_path[APE_PATH_MAX+1];   /* Additional headers to search */
     char    lib_path[APE_PATH_MAX+1];       /* Additional libraries to search */
 }   opt_t;
