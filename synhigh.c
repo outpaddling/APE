@@ -53,7 +53,7 @@ synhigh_tag_which_lines (file_t *file, size_t first_guess, size_t last_guess, si
     //extern tw_term_t   *Terminal;
     //sprintw(2, 50, "total_lines = %d fg = %d lg = %d",
     //    file->total_lines, first_guess, last_guess);
-    //tw_tgetc(Terminal);
+    //twt_getc(Terminal);
     
     /* Make sure starting guesses are within available lines */
     first_guess = MAX((long)first_guess, 0);
@@ -68,7 +68,7 @@ synhigh_tag_which_lines (file_t *file, size_t first_guess, size_t last_guess, si
         ++last_guess;
     
     //sprintw(2, 50, "fg = %d  lg = %d", first_guess, last_guess);
-    //tw_tgetc(Terminal);
+    //twt_getc(Terminal);
     *first_line = first_guess;
     *last_line = last_guess;
 }
@@ -175,7 +175,7 @@ synhigh_check_pattern_color (file_t *file, size_t line, char *ptr, char **end_pa
             *in_pattern = TRUE;
             //sprintw(2, 50, "pattern_num = %d line = %d %p %d", pattern_num, line,
             //    file->line[line].buff, file->line[line].length);
-            //tw_tgetc(Terminal);
+            //twt_getc(Terminal);
             synhigh_set_pattern_color (file, options,
                 file->lang->patterns[pattern_num]);
         }
@@ -248,27 +248,27 @@ synhigh_set_pattern_color (file_t *file, opt_t *options, pattern_t *pattern)
     extern tw_term_t *Terminal;
     static int  alternate[8] = {4,5,3,2,6,1,4,3};
 
-    if (TW_TCOLOR_TERM (Terminal) && !MONO_MODE(options))
+    if (TWT_COLOR_TERM (Terminal) && !MONO_MODE(options))
     {
-        if ( !TW_TNO_COLOR_VIDEO(Terminal,TW_NCV_BOLD) )
-            TW_WSET_MODES (file->text, TW_MODE_BOLD);
+        if ( !TWT_NO_COLOR_VIDEO(Terminal,TWC_NCV_BOLD) )
+            TWW_SET_MODES (file->text, TWC_MODE_BOLD);
 
         /* Use text foreground? */
         if (pattern->foreground == TEXT_FG)
-            tw_wset_foreground (file->text, options->text_fg);
+            tww_set_foreground (file->text, options->text_fg);
         else if ( pattern->foreground == options->text_bg )
-            tw_wset_foreground (file->text, alternate[pattern->foreground%8]);
+            tww_set_foreground (file->text, alternate[pattern->foreground%8]);
         else
-            tw_wset_foreground (file->text, pattern->foreground);
+            tww_set_foreground (file->text, pattern->foreground);
 
         /* Use text background? */
         if (pattern->background == TEXT_BG)
-            tw_wset_background (file->text, options->text_bg);
+            tww_set_background (file->text, options->text_bg);
         else
-            tw_wset_background (file->text, pattern->background);
+            tww_set_background (file->text, pattern->background);
     }
     else
-        TW_WSET_MODES (file->text, pattern->modes);
+        TWW_SET_MODES (file->text, pattern->modes);
     return;
 }
 
@@ -306,7 +306,7 @@ synhigh_update (file_t *file, size_t line, opt_t *options, buff_t *cut_buff)
         /* FIXME: Is this updating lines that don't need it? */
         for (line=start_line;
                 (line <= end_line) && //file->line[line].needs_update &&
-                (line < file->topline + TW_WLINES (file->text)); ++line)
+                (line < file->topline + TWW_LINES (file->text)); ++line)
         {
             //sprintw(2, 50, "Updating line %d.", line);
             update_line (file, options, cut_buff, line, file->leftcol);
@@ -477,21 +477,21 @@ void
 draw_modes_bar (tw_win_t *win, int line, int col)
 
 {
-    int     mode, save_modes = TW_WCUR_MODES (win), save_fg = TW_WCUR_FOREGROUND (win),
-            save_bg = TW_WCUR_BACKGROUND (win);
+    int     mode, save_modes = TWW_CUR_MODES (win), save_fg = TWW_CUR_FOREGROUND (win),
+            save_bg = TWW_CUR_BACKGROUND (win);
 
-    tw_wmove_to (win, line, col);
-    tw_wputs (win, " Screen modes: ");
-    tw_wset_foreground (win, TW_WHITE);
-    tw_wset_background (win, TW_BLACK);
-    for (mode = TW_MODE_NORMAL; mode <= TW_MODE_HIGHLIGHT; mode <<= 1)
+    tww_move_to (win, line, col);
+    tww_puts (win, " Screen modes: ");
+    tww_set_foreground (win, TWC_WHITE);
+    tww_set_background (win, TWC_BLACK);
+    for (mode = TWC_MODE_NORMAL; mode <= TWC_MODE_HIGHLIGHT; mode <<= 1)
     {
-        TW_WSET_MODES (win, TW_MODE_NORMAL | mode);
-        tw_wprintf (win, " %d ", mode);
+        TWW_SET_MODES (win, TWC_MODE_NORMAL | mode);
+        tww_printf (win, " %d ", mode);
     }
-    TW_WSET_MODES (win, save_modes);
-    tw_wset_foreground (win, save_fg);
-    tw_wset_background (win, save_bg);
+    TWW_SET_MODES (win, save_modes);
+    tww_set_foreground (win, save_fg);
+    tww_set_background (win, save_bg);
 }
 
 
@@ -500,9 +500,9 @@ synhigh_options (file_t *file, opt_t *options, buff_t *cut_buff)
 
 {
     extern tw_term_t *Terminal;
-    tw_panel_t panel = TW_PPANEL_INIT;
+    tw_panel_t panel = TWP_PANEL_INIT;
     tw_win_t  *win;
-    int     status, c, line, save, max_colors = TW_TMAX_COLORS (Terminal),
+    int     status, c, line, save, max_colors = TWT_MAX_COLORS (Terminal),
             fg[MAX_PATTERNS], bg[MAX_PATTERNS], modes[MAX_PATTERNS];
     char    str[MAX_PATTERNS][MAX_RE + 1];
 
@@ -533,14 +533,14 @@ synhigh_options (file_t *file, opt_t *options, buff_t *cut_buff)
     {
         // f = c * 4;
         line = c + 2;
-        tw_pinit_int (&panel, line, 2, -1, max_colors, "Fg: ",
+        twp_init_int (&panel, line, 2, -1, max_colors, "Fg: ",
                   " Foreground color. -1 matches text foreground. ", &fg[c]);
-        tw_pinit_int (&panel, line, 9, -1, max_colors, "Bg: ",
+        twp_init_int (&panel, line, 9, -1, max_colors, "Bg: ",
                   " Background color. -1 matches text background. ", &bg[c]);
-        tw_pinit_int (&panel, line, 16, 0, 255, "Modes: ",
+        twp_init_int (&panel, line, 16, 0, 255, "Modes: ",
                   " Modes may be combined by adding mode values. ", &modes[c]);
-        tw_pinit_string (&panel, line, 27, MAX_RE, TW_WCOLS (win) - 38,
-                     TW_WVERBATIM, "Pattern: ",
+        twp_init_string (&panel, line, 27, MAX_RE, TWW_COLS (win) - 38,
+                     TWT_VERBATIM, "Pattern: ",
                      " Regular expression identifying token. ", str[c]);
     }
     
@@ -549,10 +549,10 @@ synhigh_options (file_t *file, opt_t *options, buff_t *cut_buff)
     draw_modes_bar (win, 12, 16);
     
     /* Input changes */
-    status = tw_pinput_panel (win, &panel, TW_WLINES (win) - 3);
-    tw_wdel_win (&win);
+    status = twp_input_panel (win, &panel, TWW_LINES (win) - 3);
+    tww_del_win (&win);
     
-    if ((save = TW_PEXIT_KEY (status)) == TW_WINPUT_DONE)
+    if ((save = TWP_EXIT_KEY (status)) == TWW_INPUT_DONE)
     {
         for (c = 0; (*str[c] != '\0') && (c < MAX_PATTERNS); ++c)
         {
@@ -598,10 +598,10 @@ update_lines (file_t *file, opt_t *options, buff_t *cut_buff, size_t first, size
 {
     size_t  line;
     
-    last = MIN(last,file->topline+TW_WLINES(file->text));
+    last = MIN(last,file->topline+TWW_LINES(file->text));
     for (line=first; (line<last) || 
             (file->line[line].needs_update &&
-            (line<file->topline+TW_WLINES(file->text))); ++line)
+            (line<file->topline+TWW_LINES(file->text))); ++line)
         update_line(file,options,cut_buff,line,file->leftcol);
     update_cursor(file,options,cut_buff);
 }

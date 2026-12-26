@@ -48,7 +48,7 @@ extern tw_term_t   *Terminal;
  *************************************************/
 
 int 
-file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, tw_event_t *event)
+file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, twt_event_t *event)
 
 {
     extern tw_term_t   *Terminal;
@@ -59,21 +59,21 @@ file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, tw_eve
     static char *file_text[] = {".New",".Open file",//"Open .Encrypted file",
                                 ".Close", ".Save (Ctrl+s)",
                                 "Save .As", //"Save Encr.Ypted",
-                                TW_WHLINE,
+                                TWW_HLINE,
                                 ".Toggle file (Ctrl+t)",
-                                TW_WHLINE, ".View header file",
-                                TW_WHLINE,
+                                TWW_HLINE, ".View header file",
+                                TWW_HLINE,
                                 ".Quit", ""};
                 /**reopen_list[MAX_FILENAMES+1] = {".Myfile",""};*/
 
-    file_pop = tw_wmenu(Terminal, 1, 0, file_text, &options->border,
+    file_pop = tww_menu(Terminal, 1, 0, file_text, &options->border,
                      options->no_acs, MONO_MODE(options),
                      options->menu_fg, options->menu_bg,
                      options->menu_hl_fg, options->menu_hl_bg);
-    tw_wset_attr(file_pop,TW_MODE_REVERSE,options->menu_fg,options->menu_bg,
-                    TW_MODE_BOLD,options->menu_hl_fg,options->menu_hl_bg);
+    tww_set_attr(file_pop,TWC_MODE_REVERSE,options->menu_fg,options->menu_bg,
+                    TWC_MODE_BOLD,options->menu_hl_fg,options->menu_hl_bg);
     af = *af_ptr;
-    ch = tw_wget_item(file_pop, file_text, event, &start_row,
+    ch = tww_get_item(file_pop, file_text, event, &start_row,
                     options->reverse_menu, NULL);
     switch (ch)
     {
@@ -86,16 +86,16 @@ file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, tw_eve
             break;
 #if 0
         case 'r':   /* Reopen previous file */
-            reopen_pop = tw_wmenu(Terminal, 2, 15, reopen_list, &options->border,
+            reopen_pop = tww_menu(Terminal, 2, 15, reopen_list, &options->border,
                              options->use_acs, options->use_color,
                              options->menu_fg, options->menu_bg,
                              options->menu_hl_fg, options->menu_hl_bg);
         
-            ch2 = tw_wget_item(reopen_pop, reopen_list, seq, &start_row,
+            ch2 = tww_get_item(reopen_pop, reopen_list, seq, &start_row,
                             options->use_color, options->reverse_menu,
                             options->menu_fg, options->menu_bg
                             options->menu_hl_fg, options->menu_hl_bg);
-            tw_wdel_win(&reopen_pop);
+            tww_del_win(&reopen_pop);
             break;
 #endif
         case 'e':
@@ -117,14 +117,14 @@ file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, tw_eve
             break;
         /* FIXME: Causes corruption
         case 'm':
-            File_list = panel_win(TW_TLINES(Terminal)-4, TW_TCOLS(Terminal)-1,
-                                2,TW_WCENTER_WIN,options);
-            tw_wset_attr(File_list,TW_MODE_REVERSE,
-                    TW_WCUR_FOREGROUND(File_list),TW_WCUR_BACKGROUND(File_list),
-                    TW_MODE_NORMAL,TW_WCUR_BACKGROUND(File_list),
-                    TW_WCUR_FOREGROUND(File_list));
-            tw_pget_pathname(File_list, path_name, options->file_spec);
-            tw_wdel_win(&File_list);
+            File_list = panel_win(TWT_LINES(Terminal)-4, TWT_COLS(Terminal)-1,
+                                2,TWW_CENTER_WIN,options);
+            tww_set_attr(File_list,TWC_MODE_REVERSE,
+                    TWW_CUR_FOREGROUND(File_list),TWW_CUR_BACKGROUND(File_list),
+                    TWC_MODE_NORMAL,TWW_CUR_BACKGROUND(File_list),
+                    TWW_CUR_FOREGROUND(File_list));
+            twp_get_pathname(File_list, path_name, options->file_spec);
+            tww_del_win(&File_list);
             if (*path_name == '\0')
                 break;
             merge_file(files + af, path_name, options, cut_buff);
@@ -157,8 +157,8 @@ file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, tw_eve
         default:
             break;
     }
-    TW_WRESTORE_WIN(files[*af_ptr].window);
-    tw_wdel_win(&file_pop);
+    TWW_RESTORE_WIN(files[*af_ptr].window);
+    tww_del_win(&file_pop);
     return (ch);
 }
 
@@ -182,14 +182,14 @@ int     load_new_file(int ch, file_t files[], opt_t *options, unsigned int flags
         return CANT_LOAD;
     }
 
-    File_list = panel_win(TW_TLINES(Terminal)-4,
-                            TW_TCOLS(Terminal)-1,2,TW_WCENTER_WIN,options);
-    tw_wset_attr(File_list,TW_MODE_REVERSE,
-                TW_WCUR_FOREGROUND(File_list),TW_WCUR_BACKGROUND(File_list),
-                TW_MODE_NORMAL,TW_WCUR_BACKGROUND(File_list),
-                TW_WCUR_FOREGROUND(File_list));
-    tw_pget_pathname(File_list, path_name, options->file_spec);
-    tw_wdel_win(&File_list);
+    File_list = panel_win(TWT_LINES(Terminal)-4,
+                            TWT_COLS(Terminal)-1,2,TWW_CENTER_WIN,options);
+    tww_set_attr(File_list,TWC_MODE_REVERSE,
+                TWW_CUR_FOREGROUND(File_list),TWW_CUR_BACKGROUND(File_list),
+                TWC_MODE_NORMAL,TWW_CUR_BACKGROUND(File_list),
+                TWW_CUR_FOREGROUND(File_list));
+    twp_get_pathname(File_list, path_name, options->file_spec);
+    tww_del_win(&File_list);
 
     if (*path_name != '\0')
     {
@@ -221,7 +221,7 @@ save_as (file_t files[], int af, opt_t *options)
 
     /* Get new filename */
     panel_get_string(files + af, options, APE_PATH_MAX, "Save as? ", "",
-        TW_WVERBATIM, temp);
+        TWT_VERBATIM, temp);
     if (*temp == '\0')
     {
         stat_mesg("File not saved.");
@@ -234,7 +234,7 @@ save_as (file_t files[], int af, opt_t *options)
     {
         popup_mesg("Directory does not exist.  File not saved.",
                     ok_button, options);
-        TW_WRESTORE_WIN(files[af].window);
+        TWW_RESTORE_WIN(files[af].window);
         return CANT_SAVE;
     }
 
@@ -242,7 +242,7 @@ save_as (file_t files[], int af, opt_t *options)
     /* FIXME: open_in_aw() takes files[], not *file */
     if ( open_in_aw(files+af, base_name, dir_name, options) != FILE_NOT_OPEN )
     {
-        sprintw(2, TW_PST_LEN,
+        sprintw(2, TWP_ST_LEN,
           "File %s/%s is currently open.  Can't overwrite.", dir_name, filename);
         return CANT_SAVE;
     }
@@ -265,7 +265,7 @@ save_as (file_t files[], int af, opt_t *options)
     /* Switch to new name */
     if (chdir(dir_name) == -1)
     {
-        sprintw(2, TW_PST_LEN, "Can't open directory \"%s\".", dir_name);
+        sprintw(2, TWP_ST_LEN, "Can't open directory \"%s\".", dir_name);
         return CANT_SAVE;
     }
     strlcpy(files[af].cwd, dir_name, APE_PATH_MAX);
@@ -288,13 +288,13 @@ save_as (file_t files[], int af, opt_t *options)
                          start_dir,save_source);
                 unlink(full_path);
             }
-            TW_WRESTORE_WIN(files[af].window);
+            TWW_RESTORE_WIN(files[af].window);
         }
         return OK;
     }
     else
     {
-        sprintw(2,TW_PST_LEN,"Unable to save %s: Keeping old name.",
+        sprintw(2,TWP_ST_LEN,"Unable to save %s: Keeping old name.",
             files[af].source);
         chdir(start_dir);
         strlcpy(files[af].cwd, start_dir, APE_PATH_MAX);
@@ -315,7 +315,7 @@ void    view_header(file_t *file, opt_t *options)
             *x11_include = X11_INCLUDE;
 
     panel_get_string(file, options, APE_PATH_MAX, "Header? ", "",
-        TW_WVERBATIM, path_name);
+        TWT_VERBATIM, path_name);
     
     sprintw(2, 50, "path_name = %s", path_name);
     if ( *path_name == '\0' )
@@ -504,7 +504,7 @@ int     open_file(file_t files[], char *path_name, opt_t *options, unsigned int 
     /* Attempt to open file */
     if (chdir(dir_name) == -1)
     {
-        sprintw(2, TW_PST_LEN, "Cannot open directory \"%s\".", dir_name);
+        sprintw(2, TWP_ST_LEN, "Cannot open directory \"%s\".", dir_name);
         return CANT_OPEN;
     }
     
@@ -514,7 +514,7 @@ int     open_file(file_t files[], char *path_name, opt_t *options, unsigned int 
         // tunset_tty(Terminal,C_LFLAG,ECHO);
         *key = '\0';
         panel_get_string(files+af, options, MCRYPT_KEY_LEN,
-                            "Key? ", "", TW_WSECURE, key);
+                            "Key? ", "", TWT_SECURE, key);
         snprintf(cmd, APE_CMD_MAX, "mcrypt --flush -q -F -d -k %s < %s",
             key, files[af].source);
         fp = popen(cmd, "r");
@@ -620,20 +620,20 @@ create_edit_win (file_t *file, opt_t *options)
     extern tw_term_t   *Terminal;
     
     /* Create edit window */
-    file->window = tw_wnew_win(Terminal, TW_TLINES(Terminal) - 2, TW_TCOLS(Terminal),
-                           1, 0, TW_IMAGE_NO_AUTO_SCROLL);
+    file->window = tww_new_win(Terminal, TWT_LINES(Terminal) - 2, TWT_COLS(Terminal),
+                           1, 0, TWI_NO_AUTO_SCROLL);
     if ( options->scroll_bars )
     {
-        file->text = tw_wsub_win(file->window, TW_WLINES(file->window) - 2,
-                         TW_WCOLS(file->window)-1, 1, 0, TW_IMAGE_NO_AUTO_SCROLL);
-        file->vscroll_bar = tw_wsub_win(file->window, TW_WLINES(file->window) - 2,
-                             1, 1, TW_WCOLS(file->window)-1, TW_IMAGE_NO_AUTO_SCROLL);
-        file->hscroll_bar = tw_wsub_win(file->window, 1, TW_WCOLS(file->window)-1,
-                             TW_WLINES(file->window)-1, 0, TW_IMAGE_NO_AUTO_SCROLL);
+        file->text = tww_sub_win(file->window, TWW_LINES(file->window) - 2,
+                         TWW_COLS(file->window)-1, 1, 0, TWI_NO_AUTO_SCROLL);
+        file->vscroll_bar = tww_sub_win(file->window, TWW_LINES(file->window) - 2,
+                             1, 1, TWW_COLS(file->window)-1, TWI_NO_AUTO_SCROLL);
+        file->hscroll_bar = tww_sub_win(file->window, 1, TWW_COLS(file->window)-1,
+                             TWW_LINES(file->window)-1, 0, TWI_NO_AUTO_SCROLL);
     }
     else
-        file->text = tw_wsub_win(file->window, TW_WLINES(file->window) - 1,
-                         TW_WCOLS(file->window), 1, 0, TW_IMAGE_NO_AUTO_SCROLL);
+        file->text = tww_sub_win(file->window, TWW_LINES(file->window) - 1,
+                         TWW_COLS(file->window), 1, 0, TWI_NO_AUTO_SCROLL);
 }
 
 
@@ -643,15 +643,15 @@ set_colors (file_t *file, opt_t *options)
 {
     extern tw_term_t   *Terminal;
     
-    if (TW_TCOLOR_TERM(Terminal) && !MONO_MODE(options))
+    if (TWT_COLOR_TERM(Terminal) && !MONO_MODE(options))
     {
-        tw_wset_foreground(file->window, options->title_fg);
-        tw_wset_background(file->window, options->title_bg);
-        tw_wset_foreground(file->text, options->text_fg);
-        tw_wset_background(file->text, options->text_bg);
+        tww_set_foreground(file->window, options->title_fg);
+        tww_set_background(file->window, options->title_bg);
+        tww_set_foreground(file->text, options->text_fg);
+        tww_set_background(file->text, options->text_bg);
     }
-    TW_WSET_MODES(file->window,TW_MODE_NORMAL);
-    TW_WSET_MODES(file->text,TW_MODE_NORMAL);
+    TWW_SET_MODES(file->window,TWC_MODE_NORMAL);
+    TWW_SET_MODES(file->text,TWC_MODE_NORMAL);
 }
 
 
@@ -674,7 +674,7 @@ get_dirname (char full_name[], char dir_name[], char base_name[])
         getcwd(start_dir, APE_PATH_MAX);
         if (chdir(new_dir) == -1)
         {
-            sprintw(2, TW_PST_LEN, "Cannot chdir to \"%s\".", temp_path);
+            sprintw(2, TWP_ST_LEN, "Cannot chdir to \"%s\".", temp_path);
             *dir_name = '\0';   /* Blank out return values */
             *base_name = '\0';
             return NO_DIR;
@@ -706,8 +706,8 @@ void    close_file(file_t files[],int af,opt_t *options,int prompt)
             return;
 
     /* Free window and file buffer */
-    tw_wdel_win(&files[af].text);
-    tw_wdel_win(&files[af].window);
+    tww_del_win(&files[af].text);
+    tww_del_win(&files[af].window);
     files[af].window = NULL;
 
     /* Free file buffers */
@@ -739,7 +739,7 @@ int     load_file(file_t *file, FILE *fp, opt_t *options)
             {
                 stat_mesg( "Could not allocate line: File is read only.");
                 file->read_only = 1;
-                tw_tgetc(Terminal);
+                twt_getc(Terminal);
                 break;
             }
             else
@@ -754,7 +754,7 @@ int     load_file(file_t *file, FILE *fp, opt_t *options)
                         {
                             stat_mesg( "Could not allocate more lines: File is read only.");
                             file->read_only = 1;
-                            tw_tgetc(Terminal);
+                            twt_getc(Terminal);
                             break;
                         }
                     }
@@ -777,7 +777,7 @@ int     load_file(file_t *file, FILE *fp, opt_t *options)
     else
         time(&file->save_time);
 
-    sprintw(2, TW_PST_LEN, "Loaded %s: %d lines, %d characters",
+    sprintw(2, TWP_ST_LEN, "Loaded %s: %d lines, %d characters",
             file->short_src, line, nbytes);
     if (line == 0)
     {
@@ -877,7 +877,7 @@ int     save_file(file_t *file, opt_t   *options)
 
 {
     tw_win_t   *win = NULL;
-    tw_panel_t panel = TW_PPANEL_INIT;
+    tw_panel_t panel = TWP_PANEL_INIT;
     int     l = 0, nbytes = 0, lines, status, match;
     FILE   *fp;
     char    pipe[APE_PATH_MAX + 1],
@@ -899,7 +899,7 @@ int     save_file(file_t *file, opt_t   *options)
     if (file->read_only)
     {
         popup_mesg( "File is read only.", ok_button, options);
-        TW_WRESTORE_WIN(file->window);
+        TWW_RESTORE_WIN(file->window);
         return CANT_SAVE;
     }
     
@@ -914,7 +914,7 @@ int     save_file(file_t *file, opt_t   *options)
         if (st.st_mtime > file->save_time)
         {
             ch = tolower(popup_mesg(msg,buttons,options));
-            TW_WRESTORE_WIN(file->window);
+            TWW_RESTORE_WIN(file->window);
             if ( ch != 'y' )
                 return OK;
         }
@@ -936,23 +936,23 @@ int     save_file(file_t *file, opt_t   *options)
         {
             *key = *key2 = '\0';
             win = centered_panel_win(10, 65, options);
-            tw_pinit_enum(&panel, 2, 3, MCRYPT_ALGO_LEN, encryption_algorithms,
+            twp_init_enum(&panel, 2, 3, MCRYPT_ALGO_LEN, encryption_algorithms,
                         "Algorithm?  ",
                         " mcrypt -a algorithm?  Hit <space> to toggle. ",algo);
-            tw_pinit_string(&panel, 3, 3, MCRYPT_KEY_LEN, 40, TW_WSECURE,
+            twp_init_string(&panel, 3, 3, MCRYPT_KEY_LEN, 40, TWT_SECURE,
                         "Key?        "," Encryption Key ", key);
-            tw_pinit_string(&panel, 4, 3, MCRYPT_KEY_LEN, 40, TW_WSECURE,
+            twp_init_string(&panel, 4, 3, MCRYPT_KEY_LEN, 40, TWT_SECURE,
                         "Verify Key: "," Encryption Key ", key2);
-            status = tw_pinput_panel(win, &panel, TW_WLINES(win) - 3);
+            status = twp_input_panel(win, &panel, TWW_LINES(win) - 3);
             match = (strcmp(key, key2) == 0);
             if ( ! match )
                 popup_mesg("Keys do not match.  Please try again.",
                     ok_button,options);
-            tw_wdel_win(&win);
-            TW_WRESTORE_WIN(file->window);
+            tww_del_win(&win);
+            TWW_RESTORE_WIN(file->window);
         }
         
-        if (TW_PEXIT_KEY(status) != TW_WINPUT_DONE)
+        if (TWP_EXIT_KEY(status) != TWW_INPUT_DONE)
             return OK;
         snprintf(cmd, APE_CMD_MAX, "mcrypt --flush -q -F -a %s -k %s > %s 2> mcrypt.stderr",
             algo, key, full_path);
@@ -964,7 +964,7 @@ int     save_file(file_t *file, opt_t   *options)
     if (fp == NULL)
     {
         popup_mesg("Cannot save file",ok_button,options);
-        TW_WRESTORE_WIN(file->window);
+        TWW_RESTORE_WIN(file->window);
         return CANT_SAVE;
     }
 
@@ -994,7 +994,7 @@ int     save_file(file_t *file, opt_t   *options)
     if ((file->lang != NULL) && (*file->lang->compiler_cmd == '\0'))
         make_exe(full_path);
 
-    sprintw(2, TW_PST_LEN, "Saved %s: %d lines, %d characters.",
+    sprintw(2, TWP_ST_LEN, "Saved %s: %d lines, %d characters.",
             file->short_src, lines, nbytes);
     file->modified = 0;
     if (file->crypt)

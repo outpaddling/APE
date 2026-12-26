@@ -76,24 +76,24 @@ win_resize (void)
     Resized = 1;
     
     /* Reopen terminal in resized window */
-    tw_del_image(&Terminal->image,0);
+    twi_del_image(&Terminal->image,0);
     resize_terminal(Terminal);
 
     /* Check screen size */
     if ( File_list != NULL )
     {
-	min_lines = TW_WLINES(File_list)+4;
-	min_cols = TW_WCOLS(File_list)+1;
+	min_lines = TWW_LINES(File_list)+4;
+	min_cols = TWW_COLS(File_list)+1;
     }
     too_small = (Terminal->lines < min_lines) || (Terminal->columns < min_cols);
     if ( too_small )
     {
 	/* Display pause message */
-	tw_tclear_screen(Terminal);
-	tw_tmove_to(Terminal,TW_TLINES(Terminal)/2-1,MAX(0,
-		(int)(TW_TCOLS(Terminal)-sizeof(msg))/2));
-	tw_tprintf(Terminal,msg,min_cols, min_lines);
-	TW_TFLUSH_OUT(Terminal);
+	twt_clear_screen(Terminal);
+	twt_move_to(Terminal,TWT_LINES(Terminal)/2-1,MAX(0,
+		(int)(TWT_COLS(Terminal)-sizeof(msg))/2));
+	twt_printf(Terminal,msg,min_cols, min_lines);
+	TWT_FLUSH_OUT(Terminal);
 	
 	/* Wait for resize signal */
 	// FIXME: sigpause() is deprecated.  Test replacement with sigwait().
@@ -110,39 +110,39 @@ win_resize (void)
     }
 
     /* Resize all file windows, menu bar, status window, and terminal */
-    tw_wdel_win(&Swin);
-    tw_wdel_win(&Bar_win);
+    tww_del_win(&Swin);
+    tww_del_win(&Bar_win);
     
     /* Re-create global windows */
     global_wins(Options);
     
     /*
      *  Unlist basic windows like menus, file text, etc. so that they
-     *  don't get redrawn again by tw_wredraw_all(), which is used to redraw
+     *  don't get redrawn again by twt_redraw_all_wins(), which is used to redraw
      *  non-standard windows like popups, file browsers, etc.
      */
-    tw_wunlist_win(Swin);
-    tw_wunlist_win(Bar_win);
+    tww_unlist_win(Swin);
+    tww_unlist_win(Bar_win);
     
     /* Re-create all file windows */
     for (c=0; c<Options->max_files; ++c)
     {
 	if ( File[c].window != NULL )
 	{
-	    tw_wdel_win(&File[c].text);
+	    tww_del_win(&File[c].text);
 	    if ( Options->scroll_bars )
 	    {
-		tw_wdel_win(&File[c].hscroll_bar);
-		tw_wdel_win(&File[c].vscroll_bar);
+		tww_del_win(&File[c].hscroll_bar);
+		tww_del_win(&File[c].vscroll_bar);
 	    }
-	    tw_wdel_win(&File[c].window);
+	    tww_del_win(&File[c].window);
 	    create_edit_win(File+c,Options);
-	    tw_wunlist_win(File[c].window);
-	    tw_wunlist_win(File[c].text);
+	    tww_unlist_win(File[c].window);
+	    tww_unlist_win(File[c].text);
 	    if ( Options->scroll_bars )
 	    {
-		tw_wunlist_win(File[c].hscroll_bar);
-		tw_wunlist_win(File[c].vscroll_bar);
+		tww_unlist_win(File[c].hscroll_bar);
+		tww_unlist_win(File[c].vscroll_bar);
 	    }
 	    if ( c != *Aw ) /* Do aw later so it's the last drawn */
 	    {
@@ -163,12 +163,12 @@ win_resize (void)
      *  and annoying terminal I/O since some functions above redraw
      *  individual windows.
      */
-    tw_wredraw_all(Terminal);
+    twt_redraw_all_wins(Terminal);
     if ( File_list != NULL )
-	TW_WSYNC_CURSOR(File_list);
-    TW_TFLUSH_OUT(Terminal);
+	TWW_SYNC_CURSOR(File_list);
+    TWT_FLUSH_OUT(Terminal);
     
-    /* FIXME: Re-list windows in case tw_wredraw_all() is used elsewhere */
+    /* FIXME: Re-list windows in case twt_redraw_all_wins() is used elsewhere */
 }
 
 

@@ -48,44 +48,44 @@ load_keymap (tw_term_t *terminal)
     char    *term_type;
     
     /* Pop-down menu esc sequences */
-    tw_taddseq(terminal, "\033f", FILE_TWC_MENU);
-    tw_taddseq(terminal, "\033e", EDIT_TWC_MENU);
-    tw_taddseq(terminal, "\033s", SEARCH_TWC_MENU);
-    tw_taddseq(terminal, "\033b", BUILD_TWC_MENU);
-    tw_taddseq(terminal, "\033o", OPTIONS_TWC_MENU);
-    tw_taddseq(terminal, "\033c", CUSTOM_TWC_MENU);
-    tw_taddseq(terminal, "\033h", HELP_TWC_MENU);
-    tw_taddseq(terminal, "\033k", RESUME_SEARCH);
+    twt_addseq(terminal, "\033f", FILE_TWC_MENU);
+    twt_addseq(terminal, "\033e", EDIT_TWC_MENU);
+    twt_addseq(terminal, "\033s", SEARCH_TWC_MENU);
+    twt_addseq(terminal, "\033b", BUILD_TWC_MENU);
+    twt_addseq(terminal, "\033o", OPTIONS_TWC_MENU);
+    twt_addseq(terminal, "\033c", CUSTOM_TWC_MENU);
+    twt_addseq(terminal, "\033h", HELP_TWC_MENU);
+    twt_addseq(terminal, "\033k", RESUME_SEARCH);
     
     /* Pop down menus with ALT keys */
-    tw_taddseq(terminal, "\346", FILE_TWC_MENU);
-    tw_taddseq(terminal, "\345", EDIT_TWC_MENU);
-    tw_taddseq(terminal, "\363", SEARCH_TWC_MENU);
-    tw_taddseq(terminal, "\342", BUILD_TWC_MENU);
-    tw_taddseq(terminal, "\357", OPTIONS_TWC_MENU);
-    tw_taddseq(terminal, "\343", CUSTOM_TWC_MENU);
-    tw_taddseq(terminal, "\350", HELP_TWC_MENU);
+    twt_addseq(terminal, "\346", FILE_TWC_MENU);
+    twt_addseq(terminal, "\345", EDIT_TWC_MENU);
+    twt_addseq(terminal, "\363", SEARCH_TWC_MENU);
+    twt_addseq(terminal, "\342", BUILD_TWC_MENU);
+    twt_addseq(terminal, "\357", OPTIONS_TWC_MENU);
+    twt_addseq(terminal, "\343", CUSTOM_TWC_MENU);
+    twt_addseq(terminal, "\350", HELP_TWC_MENU);
 
     /* Various Esc followed by other keys */
-    tw_taddseq(terminal, "\033a", PAGE_TOP);
-    /*tw_taddseq(terminal, "\033g", GOTO_LINE);*/
-    tw_taddseq(terminal, "\033i", COMPILE_PROG);
-    tw_taddseq(terminal, "\033l", LAST_LINE);
-    tw_taddseq(terminal, "\033m", MARK_AREA);
-    tw_taddseq(terminal, "\033n", NEXT_ERROR);
-    tw_taddseq(terminal, "\033r", RUN_PROG);
-    tw_taddseq(terminal, "\033w", UPLOAD_PROG);
-    tw_taddseq(terminal, "\033p", PASTE_AREA);
-    tw_taddseq(terminal, "\033t", FIRST_LINE);
-    tw_taddseq(terminal, "\033u", UNDO);
-    tw_taddseq(terminal, "\033y", SYNTAX_CHECK);
-    tw_taddseq(terminal, "\033x", BUILD_PROG);
-    tw_taddseq(terminal, "\033\033", SAVE_FILE);
-    tw_taddseq(terminal, "\033/", QUICK_FIND);
-    tw_taddseq(terminal, "\033\r", INVOKE_MACRO);
-    tw_taddseq(terminal, "\033?", TW_KEY_HELP);
-    tw_taddseq(terminal, "\033j", JOIN_LINES);
-    tw_taddseq(terminal, "\0331", MARK_COL1);
+    twt_addseq(terminal, "\033a", PAGE_TOP);
+    /*twt_addseq(terminal, "\033g", GOTO_LINE);*/
+    twt_addseq(terminal, "\033i", COMPILE_PROG);
+    twt_addseq(terminal, "\033l", LAST_LINE);
+    twt_addseq(terminal, "\033m", MARK_AREA);
+    twt_addseq(terminal, "\033n", NEXT_ERROR);
+    twt_addseq(terminal, "\033r", RUN_PROG);
+    twt_addseq(terminal, "\033w", UPLOAD_PROG);
+    twt_addseq(terminal, "\033p", PASTE_AREA);
+    twt_addseq(terminal, "\033t", FIRST_LINE);
+    twt_addseq(terminal, "\033u", UNDO);
+    twt_addseq(terminal, "\033y", SYNTAX_CHECK);
+    twt_addseq(terminal, "\033x", BUILD_PROG);
+    twt_addseq(terminal, "\033\033", SAVE_FILE);
+    twt_addseq(terminal, "\033/", QUICK_FIND);
+    twt_addseq(terminal, "\033\r", INVOKE_MACRO);
+    twt_addseq(terminal, "\033?", TWT_KEY_HELP);
+    twt_addseq(terminal, "\033j", JOIN_LINES);
+    twt_addseq(terminal, "\0331", MARK_COL1);
     
     term_type = getenv("TERM");
     if (term_type == NULL)
@@ -160,7 +160,7 @@ check_makefile (proj_t *project, char *makefile, file_t *file, opt_t *options)
     }
     else
         retcode = -1;   /* File does not exist */
-    TW_WRESTORE_WIN(file->window);
+    TWW_RESTORE_WIN(file->window);
     return retcode;
 }
 
@@ -271,14 +271,14 @@ setup_terminal (void)
 {
     extern tw_term_t   *Terminal;
     
-    if ((Terminal = tw_init_term(stdin, stdout, stderr,
-                              NULL, MOUSE_ON)) == NULL)
+    if ((Terminal = twt_init_term(stdin, stdout, stderr,
+                              NULL, TWT_MOUSE_ON)) == NULL)
     {
         fprintf(stderr, "APE: Cannot use \"%s\" terminal.\n",
                 Terminal->term_type);
         exit(1);
     }
-    if ((TW_TLINES(Terminal) < 24) || (TW_TCOLS(Terminal) < 80))
+    if ((TWT_LINES(Terminal) < 24) || (TWT_COLS(Terminal) < 80))
     {
         fprintf(stderr, "APE: Sorry, terminal must have at least 24 lines and 80 columns.\n");
         exit(1);
@@ -286,12 +286,12 @@ setup_terminal (void)
 
     /* Set terminal screen attributes */
     if ( Terminal->ena_acs != NULL )
-        tw_traw_print(Terminal,Terminal->ena_acs);
-    tw_tset_modes(Terminal, TW_MODE_NORMAL);
-    tw_tset_foreground(Terminal, TW_WHITE);
-    tw_tset_background(Terminal, TW_BLACK);
-    tw_tclear_screen(Terminal);
-    TW_TCURSOR_NORMAL(Terminal);
+        twt_raw_print(Terminal,Terminal->ena_acs);
+    twt_set_modes(Terminal, TWC_MODE_NORMAL);
+    twt_set_foreground(Terminal, TWC_WHITE);
+    twt_set_background(Terminal, TWC_BLACK);
+    twt_clear_screen(Terminal);
+    TWT_CURSOR_NORMAL(Terminal);
 
 #if 0
     /* Initialize xterm mouse if possible */
@@ -300,7 +300,7 @@ setup_terminal (void)
         define_cursor(XC_left_ptr);
     }
 #endif
-    TW_TFLUSH_OUT(Terminal);
+    TWT_FLUSH_OUT(Terminal);
 }
 
 

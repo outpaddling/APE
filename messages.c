@@ -45,7 +45,7 @@ invalid_key (int key, char key_seq[])
 {
     extern tw_win_t    *Swin;
     
-    sprintw(2, TW_PST_LEN, "Invalid key sequence: %d: ", key);
+    sprintw(2, TWP_ST_LEN, "Invalid key sequence: %d: ", key);
     print_seq(Swin, key_seq);
 }
 
@@ -63,15 +63,15 @@ print_seq (tw_win_t *win, char *key_seq)
     for (p = key_seq; *p != '\0'; ++p)
     {
 	if (isgraph(*p))
-	    tw_wputc(win, *p);
+	    tww_putc(win, *p);
 	else
 	if (*p == 033)
-	    tw_wprintf(win, "<Esc>-");
+	    tww_printf(win, "<Esc>-");
 	else
 	if ((*p >= 0) && (*p <= 26))
-	    tw_wprintf(win, "Ctrl+%c", *p + -1 + 'a');
+	    tww_printf(win, "Ctrl+%c", *p + -1 + 'a');
 	else
-	    tw_wprintf(win, "\\%03o", (unsigned) *p % 0xff);
+	    tww_printf(win, "\\%03o", (unsigned) *p % 0xff);
     }
 }
 
@@ -89,7 +89,7 @@ void    trap_noise()
 
     stat_mesg( "Line noise detected: Press <Ctrl>-q 3 times.");
     for (c = 0; c < 3;)
-	if (tw_tgetc(Terminal) == RESUME)
+	if (twt_getc(Terminal) == RESUME)
 	    ++c;
 }
 */
@@ -105,9 +105,9 @@ display_mode (file_t *file)
     extern tw_win_t    *Swin;
     
     if (file->insert)
-	sprintw(TW_WCOLS(Swin) - 22, 9, "<insert>");
+	sprintw(TWW_COLS(Swin) - 22, 9, "<insert>");
     else
-	sprintw(TW_WCOLS(Swin) - 22, 9, "<replace>");
+	sprintw(TWW_COLS(Swin) - 22, 9, "<replace>");
 }
 
 
@@ -130,15 +130,15 @@ show_cursor_pos (opt_t *options, file_t *file)
     oldline = file->curline;
     
     /* Display numbers */
-    tw_wmove_to(Swin,0,TW_WCOLS(Swin)-12);
-    tw_wputs(Swin,num_str);
+    tww_move_to(Swin,0,TWW_COLS(Swin)-12);
+    tww_puts(Swin,num_str);
     
     /* Blank out garbage left by previous larger numbers */
     if ( old_len < len )
 	old_len = len;
     while ( old_len > len )
     {
-	tw_wputc(Swin,' ');
+	tww_putc(Swin,' ');
 	--old_len;
     }
 }
@@ -159,7 +159,7 @@ int     popup_mesg(char *format,char *buttons[],opt_t *options,...)
     msg2[0] = strtok(temp,"\n");
     for (c=1; (msg2[c] = strtok(NULL,"\n")) != NULL; ++c)
 	;
-    status = tw_wresponse_win(Terminal, TW_WCENTER_WIN, TW_WCENTER_WIN,
+    status = twt_response_win(Terminal, TWW_CENTER_WIN, TWW_CENTER_WIN,
 			msg2, buttons,
 			NOCOLOR(options)|NOACS(options),&options->border);
     va_end(ap);

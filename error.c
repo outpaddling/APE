@@ -260,7 +260,7 @@ read_error_msg (err_t *errfile, char mesg[], char source_file[], char **text, fi
                         have_text = 1;
                     /*sprintw(2, 50, "text = '%s'  have_text = %d",
                         *text, have_text);
-                    tw_tgetc(Terminal);*/
+                    twt_getc(Terminal);*/
                 }
                 
                 /* Some compiler errors contain useless fluff to discard */
@@ -311,7 +311,7 @@ void    goto_error(file_t *file,int compiler_line,
     {
         file->curline = MIN(line,file->total_lines-1);
         file->topline =
-            MAX(line - (int)(TW_WLINES(file->text) - ERROR_WIN_ROWS) / 2, 0);
+            MAX(line - (int)(TWW_LINES(file->text) - ERROR_WIN_ROWS) / 2, 0);
         file->curcol = 0;
         file->curchar = file->line[file->curline].buff;
     }
@@ -333,28 +333,28 @@ int     display_error(file_t *file, size_t line, char *msg, opt_t *options)
     
     if ( win == NULL )
     {
-        win = panel_win(ERROR_WIN_ROWS, TW_TCOLS(Terminal)-2,
-                        TW_TLINES(Terminal)-8, 1, options);
-        text_win = tw_wsub_win(win, 4, TW_WCOLS(win)-2, 1, 1, TW_IMAGE_NO_AUTO_SCROLL);
+        win = panel_win(ERROR_WIN_ROWS, TWT_COLS(Terminal)-2,
+                        TWT_LINES(Terminal)-8, 1, options);
+        text_win = tww_sub_win(win, 4, TWW_COLS(win)-2, 1, 1, TWI_NO_AUTO_SCROLL);
         set_popup_color(text_win, options);
     }
 
     //sprintw(2, 50, "line = %d", line);
     if ( (line > 0) && (line < file->total_lines) )
     {
-        tw_wset_foreground(file->text, TW_BLACK);
-        tw_wset_background(file->text, TW_WHITE);
-        tw_wmove_to(file->text, line - file->topline - 1, 0);
-        for (c=0; c < MIN(TW_WCOLS(file->text), file->line[line-1].length); ++c)
-            tw_wputc(file->text, file->line[line-1].buff[c]);
-        while ( c++ < TW_WCOLS(file->text) )
-            tw_wputc(file->text, ' ');
+        tww_set_foreground(file->text, TWC_BLACK);
+        tww_set_background(file->text, TWC_WHITE);
+        tww_move_to(file->text, line - file->topline - 1, 0);
+        for (c=0; c < MIN(TWW_COLS(file->text), file->line[line-1].length); ++c)
+            tww_putc(file->text, file->line[line-1].buff[c]);
+        while ( c++ < TWW_COLS(file->text) )
+            tww_putc(file->text, ' ');
     }
     
-    tw_wclear_win(text_win);
-    tw_wputs(text_win,msg);
-    TW_WRESTORE_WIN(win);
-    return tw_wbutton_response(text_win,3,buttons);
+    tww_clear_win(text_win);
+    tww_puts(text_win,msg);
+    TWW_RESTORE_WIN(win);
+    return tww_button_response(text_win,3,buttons);
 }
 
 

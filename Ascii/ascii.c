@@ -39,18 +39,18 @@ main (void)
 {
     tw_term_t  *term;
     
-    term = tw_init_term(stdin,stdout,stderr,NULL,0);
-    tw_traw_mode(term);
+    term = twt_init_term(stdin,stdout,stderr,NULL,0);
+    twt_raw_mode(term);
 
     pause(term,NORMAL);
     show_chars(term,NORMAL);
-    if ( TW_THAS_ACS(term) )
+    if ( TWT_HAS_ACS(term) )
     {
 	pause(term,ALT);
 	show_chars(term,ALT);
     }
-    tw_tset_startup_tty(term);
-    tw_tset_modes(term,TW_MODE_NORMAL);
+    twt_set_startup_tty(term);
+    twt_set_modes(term,TWC_MODE_NORMAL);
     return 0;
 }
 
@@ -71,8 +71,8 @@ show_chars (tw_term_t *term, charmode_t mode)
     names[132]=names[133]=names[144]=" ";
 
     for (i=0; i<4; ++i)
-	tw_tprintf(term,"Oct Dec Hex Char   ");
-    tw_tputs(term,"\n\r");
+	twt_printf(term,"Oct Dec Hex Char   ");
+    twt_puts(term,"\n\r");
     
     for (c=0; c<64; ++c)
     {
@@ -80,25 +80,25 @@ show_chars (tw_term_t *term, charmode_t mode)
 	{
 	    ch = c + i;
 	    if ( (ch < 32) || (ch == 127) || (ch == 132) || (ch == 133) || (ch == 144) )
-		tw_tprintf(term,"%03o %3u %02X  %-3s    ",ch,ch,ch,names[ch]);
+		twt_printf(term,"%03o %3u %02X  %-3s    ",ch,ch,ch,names[ch]);
 	    else
 	    switch(mode)
 	    {
 		case    NORMAL:
-		    tw_tprintf(term,"%03o %3u %02X  '%c'    ",ch,ch,ch,ch);
+		    twt_printf(term,"%03o %3u %02X  '%c'    ",ch,ch,ch,ch);
 		    break;
 		case    ALT:
-		    tw_tprintf(term,"%03o %3u %02X  '",ch,ch,ch);
-		    tw_tset_modes(term,TW_MODE_ACS);
-		    tw_tputc(term,ch);
-		    tw_tset_modes(term,TW_MODE_NORMAL);
-		    tw_tprintf(term,"'    ");
+		    twt_printf(term,"%03o %3u %02X  '",ch,ch,ch);
+		    twt_set_modes(term,TWC_MODE_ACS);
+		    twt_putc(term,ch);
+		    twt_set_modes(term,TWC_MODE_NORMAL);
+		    twt_printf(term,"'    ");
 		    break;
 		default:
 		    break;
 	    }
 	}
-	tw_tputs(term,"\n\r");
+	twt_puts(term,"\n\r");
 	if ( (c+1) % 23 == 0 )
 	    pause(term,mode);
     }
@@ -114,12 +114,12 @@ pause (tw_term_t *term, int mode)
     char    seq[20],
 	    *msg[2]={"Standard character set", "Alternate character set"};
     
-    tw_tprintf(term,"%s: *** Press any key to continue ***\r",msg[mode]);
-    TW_TFLUSH_OUT(term);
-    ch = tw_tgetseq(term,seq,19);
+    twt_printf(term,"%s: *** Press any key to continue ***\r",msg[mode]);
+    TWT_FLUSH_OUT(term);
+    ch = twt_getseq(term,seq,19);
     if ( (ch == 'q') || (ch == 'Q') )
     {
-	tw_tset_modes(term,TW_MODE_NORMAL);
+	twt_set_modes(term,TWC_MODE_NORMAL);
 	exit(0);
     }
 }

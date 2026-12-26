@@ -50,30 +50,30 @@ begin_full_screen (void)
     Shelled_out = TRUE;
     
     /* Don't accept mouse motion as an end to the pause */
-    tw_tpush_event_mask(Terminal);
-    TW_TSELECT_INPUT(Terminal,TW_KEY_PRESS|TW_BUTTON1_PRESS);
+    twt_push_event_mask(Terminal);
+    TWT_SELECT_INPUT(Terminal,TWT_KEY_PRESS|TWT_BUTTON1_PRESS);
     
     /* Shut off key_mouse reporting for child process */
 #if 0
     if ( Terminal->windowid != -1 )
-        TW_TERMINFO_MOUSE_OFF(Terminal);
+        TWT_TERMINFO_MOUSE_OFF(Terminal);
 #endif
 
     /* Hide console mouse cursor during shell-out */
-    TW_TMOUSE_POINTER_INVISIBLE(Terminal);
+    TWT_MOUSE_POINTER_INVISIBLE(Terminal);
     
     /* Save edit tty mode */
-    tw_tpush_tty(Terminal);
+    twt_push_tty(Terminal);
     
     /* Restore startup tty mode */
-    tw_tset_startup_tty(Terminal);
+    twt_set_startup_tty(Terminal);
     
     /* Put terminal in normal video mode */
-    tw_tset_modes(Terminal,TW_MODE_NORMAL);
-    tw_tset_foreground(Terminal,TW_WHITE);
-    tw_tset_background(Terminal,TW_BLACK);
-    tw_tclear_screen(Terminal);
-    TW_TFLUSH_OUT(Terminal);
+    twt_set_modes(Terminal,TWC_MODE_NORMAL);
+    twt_set_foreground(Terminal,TWC_WHITE);
+    twt_set_background(Terminal,TWC_BLACK);
+    twt_clear_screen(Terminal);
+    TWT_FLUSH_OUT(Terminal);
 }
 
 
@@ -87,7 +87,7 @@ end_full_screen (int pause)
 {
     extern tw_term_t   *Terminal;
     extern tw_win_t    *Swin, *Bar_win;
-    tw_event_t event;
+    twt_event_t event;
     
     /* Restore xterm mouse */
     if ( Terminal->windowid != -1 )
@@ -105,27 +105,27 @@ end_full_screen (int pause)
         /* Purge leftover input chars not read by child process */
         fpurge(stdin);
 
-        tw_tpop_tty(Terminal);
+        twt_pop_tty(Terminal);
         /* Ignore button-down repeats */
         //do
-        while ( tw_tgetevent(Terminal,&event) != TW_KEY_ENTER )
+        while ( twt_getevent(Terminal,&event) != TWT_KEY_ENTER )
             ;
         //while ( event.repeat > 0 );
     }
     else
-        tw_tpop_tty(Terminal);
+        twt_pop_tty(Terminal);
     
     if ( Terminal->windowid == -1 )
-        TW_TMOUSE_POINTER_VISIBLE(Terminal);
+        TWT_MOUSE_POINTER_VISIBLE(Terminal);
 
     /* Restore console mouse */
-    tw_tpop_event_mask(Terminal);
+    twt_pop_event_mask(Terminal);
 
     /* Restore screen */
-    tw_tset_foreground(Terminal,TW_WHITE);
-    tw_tset_background(Terminal,TW_BLACK);
-    tw_tset_modes(Terminal,TW_MODE_NORMAL);
-    tw_tclear_screen(Terminal);
+    twt_set_foreground(Terminal,TWC_WHITE);
+    twt_set_background(Terminal,TWC_BLACK);
+    twt_set_modes(Terminal,TWC_MODE_NORMAL);
+    twt_clear_screen(Terminal);
     
     /*
      *  If terminal was resized while shelled out, the signal handler would
@@ -138,12 +138,12 @@ end_full_screen (int pause)
     Shelled_out = FALSE;    /* Win resize aborts if Shelled_out is TRUE */
     win_resize();
     
-    TW_WRESTORE_WIN(Swin);
-    tw_tmove_to(Terminal,TW_TLINES(Terminal)-1,TW_TCOLS(Terminal)-2);
+    TWW_RESTORE_WIN(Swin);
+    twt_move_to(Terminal,TWT_LINES(Terminal)-1,TWT_COLS(Terminal)-2);
     // Why?? If we really need this, set the FG/BG color first.
-    // tw_tinsert_ch(Terminal,' ');
-    TW_WRESTORE_WIN(Bar_win);
-    TW_TFLUSH_OUT(Terminal);
+    // twt_insert_ch(Terminal,' ');
+    TWW_RESTORE_WIN(Bar_win);
+    TWT_FLUSH_OUT(Terminal);
     
     /* Empty garbage mouse input that occurred during shell-out */
     if ( MOUSE_FD(Terminal->mouse) != -1 )

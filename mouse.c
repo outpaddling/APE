@@ -33,7 +33,7 @@
 int     col_to_menu(int col, tw_term_t *term)
 
 {
-    if ( col >= TW_TCOLS(term)-11 )
+    if ( col >= TWT_COLS(term)-11 )
 	return HELP_TWC_MENU;
     else if ( col >= 38 )
 	return CUSTOM_TWC_MENU;
@@ -51,7 +51,7 @@ int     col_to_menu(int col, tw_term_t *term)
 
 
 int 
-button1_press (tw_event_t *event, opt_t *options)
+button1_press (twt_event_t *event, opt_t *options)
 
 {
     extern tw_term_t   *Terminal;
@@ -62,40 +62,40 @@ button1_press (tw_event_t *event, opt_t *options)
     {
 	case    0:
 	    /*if ( event->repeat != 0 )
-		return TW_KEY_MOUSE;*/
+		return TWT_KEY_MOUSE;*/
 	    return col_to_menu(col,Terminal);
 	case    1:
 	    if ( event->repeat == 0 )
 		return TOGGLE_FILE;
 	    else
-		return TW_KEY_MOUSE;
+		return TWT_KEY_MOUSE;
 	default:
 	    if ( options->scroll_bars )
 	    {
-		if ( (line < TW_TLINES(Terminal)-2) && (col < TW_TCOLS(Terminal)-1) )
+		if ( (line < TWT_LINES(Terminal)-2) && (col < TWT_COLS(Terminal)-1) )
 		    return POSITION_CURSOR;
-		else if ( (col == TW_TCOLS(Terminal)-1) &&  /* Vertical bar */
-			  (line < TW_TLINES(Terminal)-2) )
+		else if ( (col == TWT_COLS(Terminal)-1) &&  /* Vertical bar */
+			  (line < TWT_LINES(Terminal)-2) )
 		    return VBAR_CLICK;
-		else if ( (line == TW_TLINES(Terminal)-2) && /* Horizontal bar */
-			  (col < TW_TCOLS(Terminal)-1) )
+		else if ( (line == TWT_LINES(Terminal)-2) && /* Horizontal bar */
+			  (col < TWT_COLS(Terminal)-1) )
 		    return HBAR_CLICK;
 	    }
-	    else if ( line < TW_TLINES(Terminal)-1 )
+	    else if ( line < TWT_LINES(Terminal)-1 )
 		return POSITION_CURSOR;
     }
-    return TW_KEY_MOUSE;
+    return TWT_KEY_MOUSE;
 }
 
 
-size_t  get_release_line(file_t *file,tw_event_t *event)
+size_t  get_release_line(file_t *file,twt_event_t *event)
 
 {
     size_t  line = event->mouse_line;
     
     /* If beyond scroll bar limits, push back in */
-    line = line < 3 ? 3 : ((event->mouse_line - 3) % (TW_WLINES(file->text)-2));
+    line = line < 3 ? 3 : ((event->mouse_line - 3) % (TWW_LINES(file->text)-2));
     
-    return line * file->total_lines / TW_WLINES(file->text);
+    return line * file->total_lines / TWW_LINES(file->text);
 }
 

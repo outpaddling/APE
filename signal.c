@@ -46,11 +46,11 @@ kamakaze (void)
 {
     extern tw_term_t   *Terminal;
     
-    tw_tset_modes(Terminal, TW_MODE_NORMAL);
-    tw_tset_foreground(Terminal, TW_WHITE);
-    tw_tset_background(Terminal, TW_BLACK);
-    TW_TFLUSH_OUT(Terminal);
-    tw_tpop_tty(Terminal);
+    twt_set_modes(Terminal, TWC_MODE_NORMAL);
+    twt_set_foreground(Terminal, TWC_WHITE);
+    twt_set_background(Terminal, TWC_BLACK);
+    TWT_FLUSH_OUT(Terminal);
+    twt_pop_tty(Terminal);
     nice_exit(1, Errfile, "APE killed by external SIGTERM signal.");
 }
 
@@ -70,8 +70,8 @@ notify (void)
     if (pid == Pid)
     {
 	stat_mesg("Background job ended. Type Ctrl+a.");
-	TW_WFLUSH_OUT(Swin);
-	while (tw_wgetc(Swin) != '\001')
+	TWW_FLUSH_OUT(Swin);
+	while (tww_getc(Swin) != '\001')
 	    ;
 	stat_mesg("Thanks for using notify()...");
 	Pid = 0;

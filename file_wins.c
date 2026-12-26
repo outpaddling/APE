@@ -51,12 +51,12 @@ update_win (file_t *file, opt_t *options, buff_t *cut_buff)
 
     /* Redraw - check for marked area and highlight if necessary */
     for (l = 0, line=file->topline;
-	(l < TW_WLINES(text)) && (line < file->total_lines); ++l, ++line)
+	(l < TWW_LINES(text)) && (line < file->total_lines); ++l, ++line)
     {
 	update_line(file,options,cut_buff,line,file->leftcol);
     }
-    tw_wclear_to_eow(text);
-    tw_wmove_to(file->text,file->curline-file->topline,
+    tww_clear_to_eow(text);
+    tww_move_to(file->text,file->curline-file->topline,
 	    ACTUAL_COL(file)-file->leftcol);
     /* Mutual recursion: update_cursor->check_column->update_win */
     /*update_cursor(file,options,cut_buff);*/
@@ -72,7 +72,7 @@ void
 update_line (file_t *file, opt_t *options, buff_t *cut_buff, size_t line, int start_col)
 
 {
-    int     c,win_col,cols = TW_WCOLS(file->text) - 1, /* -1 for auto margin */
+    int     c,win_col,cols = TWW_COLS(file->text) - 1, /* -1 for auto margin */
 	    area=0;
     int     in_pattern = FALSE;
     char    *p, *endp;
@@ -94,9 +94,9 @@ update_line (file_t *file, opt_t *options, buff_t *cut_buff, size_t line, int st
     /* Draw portion of line on screen */
     win_col = start_col - file->leftcol;
     if ( (win_col >= 0) && (win_col < cols) && (line >= file->topline) &&
-	 (line < file->topline + TW_WLINES(text)) )
+	 (line < file->topline + TWW_LINES(text)) )
     {
-	tw_wmove_to(text, line-file->topline, win_col);
+	tww_move_to(text, line-file->topline, win_col);
 	if ( (line < file->total_lines) &&
 	     (start_col <= file->line[line].length) )
 	{
@@ -145,9 +145,9 @@ update_line (file_t *file, opt_t *options, buff_t *cut_buff, size_t line, int st
 	}
     }
     file->line[line].needs_update = FALSE;
-    //tw_wset_foreground(text, 7);
-    //tw_wset_background(text, 0);
-    tw_wclear_eol(text);
+    //tww_set_foreground(text, 7);
+    //tww_set_background(text, 0);
+    tww_clear_eol(text);
 }
 
 
@@ -172,15 +172,15 @@ set_color (file_t *file, int no_color, int fg, int bg)
 {
     extern tw_term_t   *Terminal;
     
-    if ( TW_TCOLOR_TERM(Terminal) && !no_color )
+    if ( TWT_COLOR_TERM(Terminal) && !no_color )
     {
-	tw_wset_foreground(file->window,fg);
-	tw_wset_background(file->window,bg);
+	tww_set_foreground(file->window,fg);
+	tww_set_background(file->window,bg);
     }
     else
     {
-	tw_wset_foreground(file->window,TW_WHITE);
-	tw_wset_background(file->window,TW_BLACK);
+	tww_set_foreground(file->window,TWC_WHITE);
+	tww_set_background(file->window,TWC_BLACK);
     }
 }
 
@@ -206,90 +206,90 @@ edit_border (file_t *file, opt_t *options)
     }
     else
     {
-	edit_border = TW_ACS_HLINE(Terminal);
-	top_right = TW_ACS_URCORNER(Terminal);
-	left_tee = TW_ACS_LTEE(Terminal);
-	right_tee = TW_ACS_RTEE(Terminal);
+	edit_border = TWT_ACS_HLINE(Terminal);
+	top_right = TWT_ACS_URCORNER(Terminal);
+	left_tee = TWT_ACS_LTEE(Terminal);
+	right_tee = TWT_ACS_RTEE(Terminal);
     }
     
     if ( strcmp(file->cwd,"/") == 0 )
 	snprintf(full_path, FULL_PATH_MAX+10+1, " /%s ",file->source);
     else
 	snprintf(full_path, FULL_PATH_MAX+10+1, " %s/%s ",file->cwd,file->source);
-    if ( strlen(full_path) > (size_t)(TW_WCOLS(file->window)-4) )
+    if ( strlen(full_path) > (size_t)(TWW_COLS(file->window)-4) )
 	snprintf(full_path, FULL_PATH_MAX+10+1, " %s ",file->source);
     name_len = strlen(full_path);
     
     /* Draw border left of name */
-    tw_wmove_to(file->window, 0, 0);
+    tww_move_to(file->window, 0, 0);
     set_color(file,MONO_MODE(options),options->text_fg,options->text_bg);
     if ( !options->no_acs )
-	TW_WSET_MODES(file->window,TW_MODE_ACS);
-    for (c = 0; c < TW_WCENTER_STRING_COL(file->window,full_path); ++c)
-	tw_wputc(file->window, edit_border);
-    tw_wputc(file->window,right_tee);
+	TWW_SET_MODES(file->window,TWC_MODE_ACS);
+    for (c = 0; c < TWW_CENTER_STRING_COL(file->window,full_path); ++c)
+	tww_putc(file->window, edit_border);
+    tww_putc(file->window,right_tee);
     
     /* Draw name */
     if ( !options->no_acs )
-	TW_WSET_MODES(file->window,TW_MODE_NORMAL);
-    if ( TW_TCOLOR_TERM(Terminal) && !MONO_MODE(options) )
+	TWW_SET_MODES(file->window,TWC_MODE_NORMAL);
+    if ( TWT_COLOR_TERM(Terminal) && !MONO_MODE(options) )
     {
-	tw_wset_foreground(file->window,options->title_fg);
-	tw_wset_background(file->window,options->title_bg);
+	tww_set_foreground(file->window,options->title_fg);
+	tww_set_background(file->window,options->title_bg);
     }
     else
     {
-	if ( TW_THAS_REVERSE_MODE(Terminal) )
-	    TW_WSET_MODES(file->window,TW_MODE_REVERSE|TW_MODE_BOLD);
+	if ( TWT_HAS_REVERSE_MODE(Terminal) )
+	    TWW_SET_MODES(file->window,TWC_MODE_REVERSE|TWC_MODE_BOLD);
 	else
-	    TW_WSET_MODES(file->window,TW_MODE_STANDOUT|TW_MODE_BOLD);
+	    TWW_SET_MODES(file->window,TWC_MODE_STANDOUT|TWC_MODE_BOLD);
     }
-    tw_wputs(file->window,full_path);
+    tww_puts(file->window,full_path);
     
     /* Draw border right of name */
     set_color(file,MONO_MODE(options),options->text_fg,options->text_bg);
     if ( !options->no_acs )
-	TW_WSET_MODES(file->window,TW_MODE_ACS);
+	TWW_SET_MODES(file->window,TWC_MODE_ACS);
     else
-	TW_WSET_MODES(file->window,TW_MODE_NORMAL);
-    tw_wputc(file->window,left_tee);
-    for (c+=name_len+2; c < TW_WCOLS(file->window)-1; ++c)
-	tw_wputc(file->window, edit_border);
+	TWW_SET_MODES(file->window,TWC_MODE_NORMAL);
+    tww_putc(file->window,left_tee);
+    for (c+=name_len+2; c < TWW_COLS(file->window)-1; ++c)
+	tww_putc(file->window, edit_border);
     
     /* Put corner in if scroll bars active */
     if ( options->scroll_bars_at_startup )
-	tw_wputc(file->window,top_right);
+	tww_putc(file->window,top_right);
     else
-	tw_wputc(file->window,edit_border);
+	tww_putc(file->window,edit_border);
     if ( !options->no_acs )
-	TW_WSET_MODES(file->window,TW_MODE_NORMAL);
+	TWW_SET_MODES(file->window,TWC_MODE_NORMAL);
 
     /* Restore normal colors */
-    if ( !TW_TCOLOR_TERM(Terminal) || MONO_MODE(options) )
-	TW_WSET_MODES(file->window,TW_MODE_NORMAL);
+    if ( !TWT_COLOR_TERM(Terminal) || MONO_MODE(options) )
+	TWW_SET_MODES(file->window,TWC_MODE_NORMAL);
 
     if ( options->scroll_bars_at_startup )
     {
-	tw_wdraw_scroll_bar(file->vscroll_bar);
-	tw_wdraw_scroll_bar(file->hscroll_bar);
-	tw_wmove_scroll_bar(file->vscroll_bar,file->topline,file->total_lines);
+	tww_draw_scroll_bar(file->vscroll_bar);
+	tww_draw_scroll_bar(file->hscroll_bar);
+	tww_move_scroll_bar(file->vscroll_bar,file->topline,file->total_lines);
 	
 	/* Draw lower right corner to connect scroll bars */
-	tw_wmove_to(file->window,TW_WLINES(file->window)-1,TW_WCOLS(file->window)-1);
-	tw_wset_foreground(file->window,TW_WHITE);
-	tw_wset_background(file->window,TW_BLACK);
+	tww_move_to(file->window,TWW_LINES(file->window)-1,TWW_COLS(file->window)-1);
+	tww_set_foreground(file->window,TWC_WHITE);
+	tww_set_background(file->window,TWC_BLACK);
 	if ( options->no_acs )
-	    tw_wputc(file->window,options->border.lower_right);
+	    tww_putc(file->window,options->border.lower_right);
 	else
 	{
-	    TW_WSET_MODES(file->window,TW_MODE_ACS);
-	    tw_wputc(file->window,TW_ACS_LRCORNER(Terminal));
-	    TW_WSET_MODES(file->window,TW_MODE_NORMAL);
+	    TWW_SET_MODES(file->window,TWC_MODE_ACS);
+	    tww_putc(file->window,TWT_ACS_LRCORNER(Terminal));
+	    TWW_SET_MODES(file->window,TWC_MODE_NORMAL);
 	}
 	set_colors(file,options);
     }
 
-    TW_WRESTORE_WIN(file->window); /* FreeBSD alt charset bug? */
+    TWW_RESTORE_WIN(file->window); /* FreeBSD alt charset bug? */
 }
 
 
@@ -319,11 +319,11 @@ toggle_file (file_t file[], int *af_ptr, opt_t *options, buff_t *cut_buff)
     /* Only needed to erase highlighting */
     update_win(file+af,options,cut_buff);
     edit_border(file+af,options);
-    TW_WRESTORE_WIN(file[af].window);
+    TWW_RESTORE_WIN(file[af].window);
     
     /* Change directory */
     if ( chdir(file[af].cwd) == -1 )
-	sprintw(2,TW_PST_LEN,"Cannot open directory \"%s\".",file[af].cwd);
+	sprintw(2,TWP_ST_LEN,"Cannot open directory \"%s\".",file[af].cwd);
     
     /* Update status bar */
     display_mode(file+af);
@@ -519,8 +519,8 @@ merge_file (file_t *file, char *path_name, opt_t *options, buff_t *cut_buff)
     fp = fopen(path_name, "r");
     if (fp == NULL)
     {
-	tw_wmove_to(Swin, 0, 2);
-	sprintw(2, TW_PST_LEN, "Can't open %s", path_name);
+	tww_move_to(Swin, 0, 2);
+	sprintw(2, TWP_ST_LEN, "Can't open %s", path_name);
 	return;
     }
     curline = file->curline;
@@ -582,14 +582,14 @@ int     ape_putc(tw_win_t *text,int ch)
     switch(ch)
     {
 	case    TAB_FILLER_CHAR:
-	    tw_wputc(text,'_');
+	    tww_putc(text,'_');
 	    break;
 	case    '\t':
-	    tw_wputc(text,'+');
+	    tww_putc(text,'+');
 	    break;
 	default:
 	    if ( isprint(ch) )
-		tw_wputc(text,ch);
+		tww_putc(text,ch);
     }
     return 0;
 }

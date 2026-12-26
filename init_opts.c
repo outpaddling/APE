@@ -45,11 +45,11 @@ void
 add_c_cpp_patterns (pattern_t *patterns[])
 
 {
-    synhigh_add_pattern (patterns, "(/*).*(*/)|//.*$", TW_YELLOW, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TW_CYAN, TEXT_BG, TW_MODE_BOLD);
+    synhigh_add_pattern (patterns, "(/*).*(*/)|//.*$", TWC_YELLOW, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TWC_CYAN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "#ifdef|#ifndef|#if|#include|#else|#elif|#endif|#define|defined|#undef|#error|inline|typedef|switch|case|default|break|if|else|while|for|do|continue|goto|return|main",
-                TW_GREEN, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "0[Xx][0-9A-Fa-f]+|[0-9]+", TW_RED, TEXT_BG, TW_MODE_BOLD);
+                TWC_GREEN, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "0[Xx][0-9A-Fa-f]+|[0-9]+", TWC_RED, TEXT_BG, TWC_MODE_BOLD);
 }
 
 
@@ -59,7 +59,7 @@ add_c_patterns (pattern_t *patterns[])
 {
     add_c_cpp_patterns (patterns);
     synhigh_add_pattern (patterns, "task|char|short|int|long|unsigned|float|double|void|struct|enum|static|register|auto|extern|const|volatile",
-                 TW_RED, TEXT_BG, TW_MODE_DIM);
+                 TWC_RED, TEXT_BG, TWC_MODE_DIM);
 }
 
 
@@ -69,7 +69,7 @@ add_cpp_patterns (pattern_t *patterns[])
 {
     add_c_cpp_patterns (patterns);
     synhigh_add_pattern (patterns, "char|short|int|long|unsigned|float|double|void|struct|enum|static|register|auto|extern|const|class|public|private|operator|friend|volatile",
-                 TW_RED, TEXT_BG, TW_MODE_DIM);
+                 TWC_RED, TEXT_BG, TWC_MODE_DIM);
 }
 
 
@@ -77,11 +77,11 @@ void
 add_csh_patterns (pattern_t *patterns[])
 
 {
-    synhigh_add_pattern (patterns, "\\$#?{?[a-zA-Z_][a-zA-Z0-9_]*}?|\\$<|\\$[0-9]+", TW_RED, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "#.*$", TW_YELLOW, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TW_CYAN, TEXT_BG, TW_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\\$#?{?[a-zA-Z_][a-zA-Z0-9_]*}?|\\$<|\\$[0-9]+", TWC_RED, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "#.*$", TWC_YELLOW, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TWC_CYAN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "set|unset|setenv|unsetenv|alias|umask|echo|cd|source|rehash|switch|case|default|breaksw|endsw|if|then|else|endif|while|foreach|end|goto|exit",
-                 TW_GREEN, TEXT_BG, TW_MODE_BOLD);
+                 TWC_GREEN, TEXT_BG, TWC_MODE_BOLD);
 }
 
 
@@ -89,11 +89,11 @@ void
 add_sh_patterns (pattern_t *patterns[])
 
 {
-    synhigh_add_pattern (patterns, "\\$?[a-zA-Z_][a-zA-Z0-9_]*", TW_RED, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "#.*$", TW_YELLOW, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TW_CYAN, TEXT_BG, TW_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\\$?[a-zA-Z_][a-zA-Z0-9_]*", TWC_RED, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "#.*$", TWC_YELLOW, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TWC_CYAN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "set|export|echo|read|cd|case|esac|if|then|elif|else|fi|while|for|do|done|in|end|goto|exit",
-    TW_GREEN, TEXT_BG, TW_MODE_BOLD);
+    TWC_GREEN, TEXT_BG, TWC_MODE_BOLD);
 }
 
 
@@ -101,14 +101,14 @@ void
 add_fortran_patterns (pattern_t *patterns[])
 
 {
-    synhigh_add_pattern (patterns, "^[!Cc*].*$", TW_YELLOW, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TW_CYAN, TEXT_BG, TW_MODE_BOLD);
+    synhigh_add_pattern (patterns, "^[!Cc*].*$", TWC_YELLOW, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TWC_CYAN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "do|enddo|end|if|else|elseif|endif|continue|goto|go to|stop|call|pause|return|data|parameter|entry|format|program|function|subroutine|block +data",
-                 TW_GREEN, TEXT_BG, TW_MODE_BOLD);
+                 TWC_GREEN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "integer|real|double +precision|character|logical|complex|common|equivalence|external|intrinsic|save",
-                 TW_RED, TEXT_BG, TW_MODE_DIM);
+                 TWC_RED, TEXT_BG, TWC_MODE_DIM);
     synhigh_add_pattern (patterns, "write|print|read|open|close|abs|acos|aint|anint|asin|atan|atan2|cmplx|cosh|cos|dble|dim|exp|int|log|log10|max|min|mod|nint|real|sign|sinh|sin|sqrt|tanh|tan|char|ichar|index|len|lge|lgt",
-                 TW_MAGENTA, TEXT_BG, TW_MODE_BOLD);
+                 TWC_MAGENTA, TEXT_BG, TWC_MODE_BOLD);
 }
 
 
@@ -157,7 +157,7 @@ init_options (opt_t *options)
     options->prompt_tabs = 1;
     options->max_files = 30;
     options->no_acs = 0;
-    strlcpy (options->file_spec, "*", TW_PSPEC_LEN);
+    strlcpy (options->file_spec, "*", TWP_SPEC_LEN);
     strlcpy (options->shell, "sh", APE_PATH_MAX);
     if ((user_shell = getenv ("SHELL")) != NULL)
         strlcpy (options->ishell, user_shell, APE_PATH_MAX);
@@ -187,10 +187,10 @@ init_options (opt_t *options)
         NO_AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
     synhigh_add_pattern (patterns, "if|else|elseif|end|for|while|return|function",
-                TW_GREEN, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "'.*['$]", TW_CYAN, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "%.*$", TW_YELLOW, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "[0-9]*\\.[0-9]+|[0-9]+", TW_RED, TEXT_BG, TW_MODE_BOLD);
+                TWC_GREEN, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "'.*['$]", TWC_CYAN, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "%.*$", TWC_YELLOW, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "[0-9]*\\.[0-9]+|[0-9]+", TWC_RED, TEXT_BG, TWC_MODE_BOLD);
     
     /* Terminfo */
     options->lang_head = add_language (options->lang_head,"Terminfo",
@@ -199,9 +199,9 @@ init_options (opt_t *options)
        "\\st", "", "Fixed", 
        AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
-    synhigh_add_pattern (patterns, "\\\\E", TW_GREEN, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "#[0-9]+", TW_CYAN, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "#.*$", TW_YELLOW, TEXT_BG, TW_MODE_DIM);
+    synhigh_add_pattern (patterns, "\\\\E", TWC_GREEN, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "#[0-9]+", TWC_CYAN, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "#.*$", TWC_YELLOW, TEXT_BG, TWC_MODE_DIM);
 
     /* Postscript */
     options->lang_head = add_language (options->lang_head,"Postscript",
@@ -209,8 +209,8 @@ init_options (opt_t *options)
         "gv", "", "\\fn", "", "Fixed", 
         NO_AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
-    synhigh_add_pattern (patterns, "/[a-zA-Z.\\-]+", TW_GREEN, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "%.*$", TW_YELLOW, TEXT_BG, TW_MODE_DIM);
+    synhigh_add_pattern (patterns, "/[a-zA-Z.\\-]+", TWC_GREEN, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "%.*$", TWC_YELLOW, TEXT_BG, TWC_MODE_DIM);
     
     /* html */
     options->lang_head = add_language (options->lang_head,"HTML",
@@ -218,8 +218,8 @@ init_options (opt_t *options)
         "webbrowser", "", "\\fn", "", "Fixed", 
         NO_AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
-    synhigh_add_pattern (patterns, "</?[a-zA-Z].*>", TW_GREEN, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "<!.*>", TW_YELLOW, TEXT_BG, TW_MODE_DIM);
+    synhigh_add_pattern (patterns, "</?[a-zA-Z].*>", TWC_GREEN, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "<!.*>", TWC_YELLOW, TEXT_BG, TWC_MODE_DIM);
     
     /* html with embedded m4 macros */
     options->lang_head = add_language (options->lang_head,"M4HTML",
@@ -227,9 +227,9 @@ init_options (opt_t *options)
         "webbrowser", "", "\\st.html", "", "Standard Output", 
         NO_AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
-    synhigh_add_pattern (patterns, "</?[a-zA-Z].*>", TW_GREEN, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "<!.*>", TW_YELLOW, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "[a-zA-Z_][a-zA-Z0-9_]*\\(.*\\)", TW_MAGENTA, TEXT_BG, TW_MODE_BRIGHT);
+    synhigh_add_pattern (patterns, "</?[a-zA-Z].*>", TWC_GREEN, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "<!.*>", TWC_YELLOW, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "[a-zA-Z_][a-zA-Z0-9_]*\\(.*\\)", TWC_MAGENTA, TEXT_BG, TWC_MODE_BRIGHT);
 
     /* Java */
     options->lang_head = add_language (options->lang_head,"Java",
@@ -237,12 +237,12 @@ init_options (opt_t *options)
         "time runjava", "\\fn: \\ln: \\te", "\\st.class", 
         "", "Fixed", NO_AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
-    synhigh_add_pattern (patterns, "(/*).*(*/)|//.*$", TW_YELLOW, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TW_CYAN, TEXT_BG, TW_MODE_BOLD);
+    synhigh_add_pattern (patterns, "(/*).*(*/)|//.*$", TWC_YELLOW, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TWC_CYAN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "import|native|package|break|continue|if|else|switch|while|for|do|true|false|null|this|super|new|instanceof|return|default",
-                 TW_GREEN, TEXT_BG, TW_MODE_BOLD);
+                 TWC_GREEN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "boolean|char|byte|short|int|long|float|double|void|static|class|synchronized|transient|volatile|final|throws|extends|implements|interface|public|protected|private|abstract",
-                 TW_RED, TEXT_BG, TW_MODE_DIM);
+                 TWC_RED, TEXT_BG, TWC_MODE_DIM);
 
     /* bc */
     options->lang_head = add_language (options->lang_head,"Bc",
@@ -250,9 +250,9 @@ init_options (opt_t *options)
         "bc -l", "", "\\fn", "", "Fixed", 
         NO_AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
-    synhigh_add_pattern (patterns, "(/*).*(*/)|//.*$", TW_YELLOW, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "\".*[\"$]", TW_CYAN, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "length|read|scale|sqrt|print|if|while|for|break|continue|halt|return|limits|quit|warrantee|define|s\\(.+\\)|c\\(.+\\)|a\\(.+\\)|l\\(.+\\)|e\\(.+\\)|j\\(.+\\)", TW_GREEN, TEXT_BG, TW_MODE_DIM);
+    synhigh_add_pattern (patterns, "(/*).*(*/)|//.*$", TWC_YELLOW, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\".*[\"$]", TWC_CYAN, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "length|read|scale|sqrt|print|if|while|for|break|continue|halt|return|limits|quit|warrantee|define|s\\(.+\\)|c\\(.+\\)|a\\(.+\\)|l\\(.+\\)|e\\(.+\\)|j\\(.+\\)", TWC_GREEN, TEXT_BG, TWC_MODE_DIM);
 
     /* Pascal */
     options->lang_head = add_language (options->lang_head,"Pascal",
@@ -261,11 +261,11 @@ init_options (opt_t *options)
         "Command Line Flag", 
         NO_AUTO_WRAP,"","","",BACKTRACE_CMD);
     patterns = options->lang_head->patterns;
-    synhigh_add_pattern (patterns, "'.*['$]|\".*[\"$]", TW_CYAN, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "{.*}", TW_YELLOW, TEXT_BG, TW_MODE_BRIGHT);
-    synhigh_add_pattern (patterns, "program|label|const|type|var|procedure|function|forward|begin|end|if|then|else|case|of|while|for|to|downto|with|do|repeat|until", TW_GREEN, TEXT_BG, TW_MODE_BRIGHT);
-    synhigh_add_pattern (patterns, "integer|real|boolean|string|set|array|record|file|packed", TW_RED, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "writeln|write|readln|read|rewrite|reset|put|get|page|new|dispose|pack|unpack|eoln|eof|abs|sqrt|sqr|sin|cos|arctan|ln|exp|trunc|round|ord|chr|succ|pred|odd", TW_MAGENTA, TEXT_BG, TW_MODE_DIM);
+    synhigh_add_pattern (patterns, "'.*['$]|\".*[\"$]", TWC_CYAN, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "{.*}", TWC_YELLOW, TEXT_BG, TWC_MODE_BRIGHT);
+    synhigh_add_pattern (patterns, "program|label|const|type|var|procedure|function|forward|begin|end|if|then|else|case|of|while|for|to|downto|with|do|repeat|until", TWC_GREEN, TEXT_BG, TWC_MODE_BRIGHT);
+    synhigh_add_pattern (patterns, "integer|real|boolean|string|set|array|record|file|packed", TWC_RED, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "writeln|write|readln|read|rewrite|reset|put|get|page|new|dispose|pack|unpack|eoln|eof|abs|sqrt|sqr|sin|cos|arctan|ln|exp|trunc|round|ord|chr|succ|pred|odd", TWC_MAGENTA, TEXT_BG, TWC_MODE_DIM);
 
     /* Assembly */
     options->lang_head = add_language (options->lang_head,"ASM386",
@@ -273,9 +273,9 @@ init_options (opt_t *options)
         "time", "\\fn: \\ln: \\te", "\\st", "-o ", 
         "Command Line Flag", NO_AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
-    synhigh_add_pattern (patterns, "\".*[\"$]", TW_CYAN, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "%[a-zA-Z][a-zA-Z0-9]*", TW_RED, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "0[Xx][0-9a-zA-Z]+|[0-9a-zA-Z]+[Hh]|[0-9]+", TW_MAGENTA, TEXT_BG, TW_MODE_DIM);
+    synhigh_add_pattern (patterns, "\".*[\"$]", TWC_CYAN, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "%[a-zA-Z][a-zA-Z0-9]*", TWC_RED, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "0[Xx][0-9a-zA-Z]+|[0-9a-zA-Z]+[Hh]|[0-9]+", TWC_MAGENTA, TEXT_BG, TWC_MODE_DIM);
 
     /* Fortran 77 */
     options->lang_head = add_language (options->lang_head,"Fortran77",
@@ -321,11 +321,11 @@ init_options (opt_t *options)
         "", "\\fn", "", "Fixed", 
         NO_AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
-    synhigh_add_pattern (patterns, "\\$?[a-zA-Z_][a-zA-Z0-9_]*|<stdin>", TW_RED, TEXT_BG, TW_MODE_DIM);
-    synhigh_add_pattern (patterns, "#.*$", TW_YELLOW, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TW_CYAN, TEXT_BG, TW_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\\$?[a-zA-Z_][a-zA-Z0-9_]*|<stdin>", TWC_RED, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "#.*$", TWC_YELLOW, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TWC_CYAN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "switch|case|default|break|if|else|elsif|while|for|do|continue|goto|return",
-                 TW_GREEN, TEXT_BG, TW_MODE_BOLD);
+                 TWC_GREEN, TEXT_BG, TWC_MODE_BOLD);
 
     /* Awk script */
     options->lang_head = add_language (options->lang_head,"Awk",
@@ -333,12 +333,12 @@ init_options (opt_t *options)
         "", "\\fn", "", "Fixed", 
         NO_AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
-    synhigh_add_pattern (patterns, "(/*).*(*/)|#.*$", TW_YELLOW, TEXT_BG, TW_MODE_BOLD);
-    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TW_CYAN, TEXT_BG, TW_MODE_BOLD);
+    synhigh_add_pattern (patterns, "(/*).*(*/)|#.*$", TWC_YELLOW, TEXT_BG, TWC_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TWC_CYAN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "NR|NF|FS|OFS|RS|ORS|FILENAME|BEGIN|END|for|do|while|if|else|case|switch|default",
-                 TW_GREEN, TEXT_BG, TW_MODE_BOLD);
+                 TWC_GREEN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "length|int|index|split|sprintf|substr|printf|print",
-                 TW_MAGENTA, TEXT_BG, TW_MODE_DIM);
+                 TWC_MAGENTA, TEXT_BG, TWC_MODE_DIM);
 
     /* Sed script */
     options->lang_head = add_language (options->lang_head,"Sed",
@@ -400,11 +400,11 @@ init_options (opt_t *options)
         AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
     synhigh_add_pattern (patterns, "\\\\[A-Za-z]+",
-                 TW_GREEN, TEXT_BG, TW_MODE_BOLD);    /* Primitives and macros */
-    synhigh_add_pattern (patterns, "%.*$", TW_YELLOW, TEXT_BG, TW_MODE_BOLD);         /* Comments */
-    synhigh_add_pattern (patterns, "\\\\[\\=<>]", TW_RED, TEXT_BG, TW_MODE_DIM);
+                 TWC_GREEN, TEXT_BG, TWC_MODE_BOLD);    /* Primitives and macros */
+    synhigh_add_pattern (patterns, "%.*$", TWC_YELLOW, TEXT_BG, TWC_MODE_BOLD);         /* Comments */
+    synhigh_add_pattern (patterns, "\\\\[\\=<>]", TWC_RED, TEXT_BG, TWC_MODE_DIM);
     /* Override comments where % is escaped */
-    synhigh_add_pattern (patterns, "\\\\%", TEXT_FG, TEXT_BG, TW_MODE_NORMAL);
+    synhigh_add_pattern (patterns, "\\\\%", TEXT_FG, TEXT_BG, TWC_MODE_NORMAL);
 
     /* Nroff */
     options->lang_head = add_language (options->lang_head,"Nroff",
@@ -414,12 +414,12 @@ init_options (opt_t *options)
         "", "Standard Output", 
         AUTO_WRAP,"","","","");
     patterns = options->lang_head->patterns;
-    synhigh_add_pattern (patterns, "\\\\\".*$", TW_YELLOW, TEXT_BG, TW_MODE_BOLD);    /* Comments */
-    synhigh_add_pattern (patterns, "\".*[\"$]", TW_CYAN, TEXT_BG, TW_MODE_BOLD);
+    synhigh_add_pattern (patterns, "\\\\\".*$", TWC_YELLOW, TEXT_BG, TWC_MODE_BOLD);    /* Comments */
+    synhigh_add_pattern (patterns, "\".*[\"$]", TWC_CYAN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "^\\.[a-z][a-z]?",   /* Primtives */
-                 TW_GREEN, TEXT_BG, TW_MODE_BOLD);
+                 TWC_GREEN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "^\\.[A-Z][A-Z]?",   /* Macros */
-                 TW_RED, TEXT_BG, TW_MODE_DIM);
+                 TWC_RED, TEXT_BG, TWC_MODE_DIM);
 
     /* NQC */
     options->lang_head = add_language (options->lang_head,"NQC",
@@ -505,20 +505,20 @@ void    white_scheme (opt_t * options)
 
 {
     options->color_scheme = WHITE_SCHEME;
-    options->menu_fg = TW_BLACK;
-    options->menu_bg = TW_WHITE;
-    options->menu_hl_fg = TW_BLUE;
-    options->menu_hl_bg = TW_WHITE;
-    options->bar_fg = TW_BLACK;
-    options->bar_bg = TW_WHITE;
-    options->bar_hl_fg = TW_BLUE;
-    options->bar_hl_bg = TW_WHITE;
-    options->status_fg = TW_BLUE;
-    options->status_bg = TW_WHITE;
-    options->title_fg = TW_MAGENTA;
-    options->title_bg = TW_WHITE;
-    options->text_fg = TW_BLACK;
-    options->text_bg = TW_WHITE;
+    options->menu_fg = TWC_BLACK;
+    options->menu_bg = TWC_WHITE;
+    options->menu_hl_fg = TWC_BLUE;
+    options->menu_hl_bg = TWC_WHITE;
+    options->bar_fg = TWC_BLACK;
+    options->bar_bg = TWC_WHITE;
+    options->bar_hl_fg = TWC_BLUE;
+    options->bar_hl_bg = TWC_WHITE;
+    options->status_fg = TWC_BLUE;
+    options->status_bg = TWC_WHITE;
+    options->title_fg = TWC_MAGENTA;
+    options->title_bg = TWC_WHITE;
+    options->text_fg = TWC_BLACK;
+    options->text_bg = TWC_WHITE;
 }
 
 
@@ -526,20 +526,20 @@ void    blue_scheme (opt_t * options)
 
 {
     options->color_scheme = BLUE_SCHEME;
-    options->menu_fg = TW_BLACK;
-    options->menu_bg = TW_CYAN;
-    options->menu_hl_fg = TW_WHITE;
-    options->menu_hl_bg = TW_BLUE;
-    options->bar_fg = TW_BLACK;
-    options->bar_bg = TW_CYAN;
-    options->bar_hl_fg = TW_WHITE;
-    options->bar_hl_bg = TW_BLUE;
-    options->status_fg = TW_BLACK;
-    options->status_bg = TW_CYAN;
-    options->title_fg = TW_WHITE;
-    options->title_bg = TW_MAGENTA;
-    options->text_fg = TW_WHITE;
-    options->text_bg = TW_BLUE;
+    options->menu_fg = TWC_BLACK;
+    options->menu_bg = TWC_CYAN;
+    options->menu_hl_fg = TWC_WHITE;
+    options->menu_hl_bg = TWC_BLUE;
+    options->bar_fg = TWC_BLACK;
+    options->bar_bg = TWC_CYAN;
+    options->bar_hl_fg = TWC_WHITE;
+    options->bar_hl_bg = TWC_BLUE;
+    options->status_fg = TWC_BLACK;
+    options->status_bg = TWC_CYAN;
+    options->title_fg = TWC_WHITE;
+    options->title_bg = TWC_MAGENTA;
+    options->text_fg = TWC_WHITE;
+    options->text_bg = TWC_BLUE;
 }
 
 
@@ -547,20 +547,20 @@ void    black_scheme (opt_t * options)
 
 {
     options->color_scheme = BLACK_SCHEME;
-    options->menu_fg = TW_BLACK;
-    options->menu_bg = TW_WHITE;
-    options->menu_hl_fg = TW_WHITE;
-    options->menu_hl_bg = TW_BLUE;
-    options->bar_fg = TW_BLACK;
-    options->bar_bg = TW_WHITE;
-    options->bar_hl_fg = TW_WHITE;
-    options->bar_hl_bg = TW_BLUE;
-    options->status_fg = TW_BLACK;
-    options->status_bg = TW_WHITE;
-    options->title_fg = TW_YELLOW;
-    options->title_bg = TW_BLUE;
-    options->text_fg = TW_WHITE;
-    options->text_bg = TW_BLACK;
+    options->menu_fg = TWC_BLACK;
+    options->menu_bg = TWC_WHITE;
+    options->menu_hl_fg = TWC_WHITE;
+    options->menu_hl_bg = TWC_BLUE;
+    options->bar_fg = TWC_BLACK;
+    options->bar_bg = TWC_WHITE;
+    options->bar_hl_fg = TWC_WHITE;
+    options->bar_hl_bg = TWC_BLUE;
+    options->status_fg = TWC_BLACK;
+    options->status_bg = TWC_WHITE;
+    options->title_fg = TWC_YELLOW;
+    options->title_bg = TWC_BLUE;
+    options->text_fg = TWC_WHITE;
+    options->text_bg = TWC_BLACK;
 }
 
 
@@ -568,20 +568,20 @@ void    cyan_scheme (opt_t * options)
 
 {
     options->color_scheme = CYAN_SCHEME;
-    options->menu_fg = TW_BLACK;
-    options->menu_bg = TW_CYAN;
-    options->menu_hl_fg = TW_WHITE;
-    options->menu_hl_bg = TW_BLUE;
-    options->bar_fg = TW_BLACK;
-    options->bar_bg = TW_CYAN;
-    options->bar_hl_fg = TW_WHITE;
-    options->bar_hl_bg = TW_BLUE;
-    options->status_fg = TW_BLACK;
-    options->status_bg = TW_CYAN;
-    options->title_fg = TW_YELLOW;
-    options->title_bg = TW_BLUE;
-    options->text_fg = TW_WHITE;
-    options->text_bg = TW_BLACK;
+    options->menu_fg = TWC_BLACK;
+    options->menu_bg = TWC_CYAN;
+    options->menu_hl_fg = TWC_WHITE;
+    options->menu_hl_bg = TWC_BLUE;
+    options->bar_fg = TWC_BLACK;
+    options->bar_bg = TWC_CYAN;
+    options->bar_hl_fg = TWC_WHITE;
+    options->bar_hl_bg = TWC_BLUE;
+    options->status_fg = TWC_BLACK;
+    options->status_bg = TWC_CYAN;
+    options->title_fg = TWC_YELLOW;
+    options->title_bg = TWC_BLUE;
+    options->text_fg = TWC_WHITE;
+    options->text_bg = TWC_BLACK;
 }
 
 

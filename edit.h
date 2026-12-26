@@ -113,9 +113,9 @@
 
 #include "macros.h"
 
-/* Convert options flag to tw_wnew_win flag */
-#define NOCOLOR(o)      TW_BOOL_TO_NO_COLOR(MONO_MODE(o))
-#define NOACS(o)        TW_BOOL_TO_NO_ACS((o)->no_acs)
+/* Convert options flag to tww_new_win flag */
+#define NOCOLOR(o)      TWI_BOOL_TO_NO_COLOR(MONO_MODE(o))
+#define NOACS(o)        TWI_BOOL_TO_NO_ACS((o)->no_acs)
 
 /* Color schemes */
 enum { MONO_SCHEME, WHITE_SCHEME, BLUE_SCHEME, BLACK_SCHEME, CYAN_SCHEME, USER_DEFINED };
@@ -170,7 +170,7 @@ typedef struct
     lang_t  *lang_head;
     
     /* Window borders */
-    tw_border_t    border;     /* Border characters for pop-up windows */
+    twc_border_t    border;     /* Border characters for pop-up windows */
     
     /* Booleans: Keep use_delays first and expand_tabs last */
     int     use_delays;     /* Use terminfo delays */
@@ -218,7 +218,7 @@ typedef struct
     char    browser[APE_PATH_MAX+1];        /* HTML browser */
     char    shell[APE_PATH_MAX+1];          /* Shell to pass commands to */
     char    ishell[APE_PATH_MAX+1];         /* For interactive sub-shell */
-    char    file_spec[TW_PSPEC_LEN+1];  /* File listing mask for list */
+    char    file_spec[TWP_SPEC_LEN+1];  /* File listing mask for list */
     char    include_path[APE_PATH_MAX+1];   /* Additional headers to search */
     char    lib_path[APE_PATH_MAX+1];       /* Additional libraries to search */
 }   opt_t;
@@ -378,10 +378,10 @@ typedef struct
 #define PREVIOUS_WORD   '\020'  /* Ctrl+p */
 #define RESUME          '\021'  /* Ctrl+q */
 #define TOGGLE_INS      '\022'  /* Ctrl+r */
-#define TW_KEY_SAVE_FILE   '\023'  /* Ctrl+s */
+#define TWT_KEY_SAVE_FILE   '\023'  /* Ctrl+s */
 #define TOGGLE_FILE     '\024'  /* Ctrl+t */
 #define PREVIOUS_PAGE   '\025'  /* Ctrl+u */
-#define TW_KEY_PASTE_AREA  '\026'  /* Ctrl+v */
+#define TWT_KEY_PASTE_AREA  '\026'  /* Ctrl+v */
 #define NEXT_WORD       '\027'  /* Ctrl+w */
 #define CUT_AREA        '\030'  /* Ctrl+x */
 #define NEXT_PAGE       '\031'  /* Ctrl+y */

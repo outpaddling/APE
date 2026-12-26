@@ -39,7 +39,7 @@ char    *argv[];
 {
     tw_term_t  *term;
     
-    term = tw_init_term(stdin,stdout,stderr,NULL,0);
+    term = twt_init_term(stdin,stdout,stderr,NULL,0);
     switch(argc)
     {
 	case    2:
@@ -47,12 +47,12 @@ char    *argv[];
 	    spawnlp(P_WAIT,P_NOECHO,NULL,NULL,NULL,"more",argv[1],NULL);
 	    
 	    /* Pause after quitting more */
-	    tw_tset_modes(term,HIGHLIGHT_MODE);
+	    twt_set_modes(term,HIGHLIGHT_MODE);
 	    tpush_tty(term);
-	    tw_traw_mode(term);
+	    twt_raw_mode(term);
 	    printf("End of %s: Press any key to continue...",argv[1]);
 	    fflush(stdout);
-	    tw_tset_modes(term,TW_MODE_NORMAL);
+	    twt_set_modes(term,TWC_MODE_NORMAL);
 	    fflush(stdout);
 	    getchar();
 	    putchar('\n');  /* Start next program on a new line */

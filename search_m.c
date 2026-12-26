@@ -39,7 +39,7 @@
 
 
 int 
-search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, tw_event_t *event)
+search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, twt_event_t *event)
 
 {
     extern tw_term_t   *Terminal;
@@ -50,10 +50,10 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, tw_ev
 	"R.Epeat last find (Ctrl+n or F3)",
 	".Search and replace",
 	".Resume search and replace (Esc-k)",
-	TW_WHLINE,
+	TWW_HLINE,
 	"Search .Header files",
 	"Search .Libraries",
-	TW_WHLINE,
+	TWW_HLINE,
 	NULL,
 	NULL,
     ""};
@@ -63,7 +63,7 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, tw_ev
 	search_text[DIREC] = search_direction;
 	search_text[CSENS] = case_sensitive;
     }
-    search_pop = tw_wmenu(Terminal, 1, 12, search_text, &options->border,
+    search_pop = tww_menu(Terminal, 1, 12, search_text, &options->border,
 		       options->no_acs, MONO_MODE(options),
 		       options->menu_fg, options->menu_bg,
 		       options->menu_hl_fg, options->menu_hl_bg);
@@ -72,7 +72,7 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, tw_ev
 
     do
     {
-	ch = tw_wget_item(search_pop, search_text, event, &start_row,
+	ch = tww_get_item(search_pop, search_text, event, &start_row,
 		       options->reverse_menu,NULL);
 	switch (ch)
 	{
@@ -81,7 +81,7 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, tw_ev
 	    {
 		move_search(file, string, options, cut_buff, file->curline,
 			    file->curchar - file->line[file->curline].buff,
-			    TW_WLINES(file->text));
+			    TWW_LINES(file->text));
 		break;
 	    }
 	case 'f':
@@ -94,37 +94,37 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, tw_ev
 	    replace_string(file, string, options, cut_buff, TRUE);
 	    break;
 	case 'd':
-	    if ( event->type != TW_BUTTON1_RELEASE )
+	    if ( event->type != TWT_BUTTON1_RELEASE )
 	    {
 		if ((options->search_forward = !options->search_forward))
 		    strlcpy(search_direction + 12, "Forward ", 8);
 		else
 		    strlcpy(search_direction + 12, "Backward", 9);
-		tw_whighlight_menu_item(search_pop, search_text[DIREC], DIREC + 1,
-				   TW_WNO_COLOR(search_pop), options->reverse_menu,
-				 TW_WNORMAL_FG(search_pop), TW_WNORMAL_BG(search_pop),
-			   TW_WHIGHLIGHT_FG(search_pop), TW_WHIGHLIGHT_BG(search_pop),
-				     TW_WNORMAL_MODE(search_pop),
-				     TW_WHIGHLIGHT_MODE(search_pop),
+		tww_highlight_menu_item(search_pop, search_text[DIREC], DIREC + 1,
+				   TWW_NO_COLOR(search_pop), options->reverse_menu,
+				 TWW_NORMAL_FG(search_pop), TWW_NORMAL_BG(search_pop),
+			   TWW_HIGHLIGHT_FG(search_pop), TWW_HIGHLIGHT_BG(search_pop),
+				     TWW_NORMAL_MODE(search_pop),
+				     TWW_HIGHLIGHT_MODE(search_pop),
 				     ' ', ' ');
 		display_search_direction(search_pop, options);
 	    }
 	    break;
 	case 'c':
-	    if ( event->type != TW_BUTTON1_RELEASE )
+	    if ( event->type != TWT_BUTTON1_RELEASE )
 	    {
 		if ((options->case_sensitive = !options->case_sensitive))
 		    strlcpy(case_sensitive + 17, "Yes", 3);
 		else
 		    strlcpy(case_sensitive + 17, "No ", 3);
-		tw_whighlight_menu_item(search_pop, search_text[DIREC],
-			    DIREC + 1, TW_WNO_COLOR(search_pop),
-			    options->reverse_menu, TW_WNORMAL_FG(search_pop),
-			    TW_WNORMAL_BG(search_pop),
-			    TW_WHIGHLIGHT_FG(search_pop),
-			    TW_WHIGHLIGHT_BG(search_pop),
-			    TW_WNORMAL_MODE(search_pop),
-			    TW_WHIGHLIGHT_MODE(search_pop),
+		tww_highlight_menu_item(search_pop, search_text[DIREC],
+			    DIREC + 1, TWW_NO_COLOR(search_pop),
+			    options->reverse_menu, TWW_NORMAL_FG(search_pop),
+			    TWW_NORMAL_BG(search_pop),
+			    TWW_HIGHLIGHT_FG(search_pop),
+			    TWW_HIGHLIGHT_BG(search_pop),
+			    TWW_NORMAL_MODE(search_pop),
+			    TWW_HIGHLIGHT_MODE(search_pop),
 			    ' ', ' ');
 		display_case_sens(search_pop, options);
 	    }
@@ -140,10 +140,10 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, tw_ev
 	}
     } while (strchr("cd", ch) != NULL);
     /* Special case for search menu */
-    if ((ch != TW_KEY_RIGHT) && (ch != TW_KEY_LEFT))
+    if ((ch != TWT_KEY_RIGHT) && (ch != TWT_KEY_LEFT))
 	stat_mesg(BAR_HELP);
-    tw_wdel_win(&search_pop);
-    TW_WRESTORE_WIN(file->window);
+    tww_del_win(&search_pop);
+    TWW_RESTORE_WIN(file->window);
     return (ch);
 }
 
@@ -152,14 +152,14 @@ void
 display_case_sens (tw_win_t *search_pop, opt_t *options)
 
 {
-    tw_imove_to(&search_pop->image, CSENS + 1, 2);
+    twi_move_to(&search_pop->image, CSENS + 1, 2);
     if (options->case_sensitive)
-	tw_whigh_print(search_pop, options->menu_fg, options->menu_bg,
+	tww_high_print(search_pop, options->menu_fg, options->menu_bg,
 	  options->menu_hl_fg, options->menu_hl_bg, ".Case sensitive: Yes");
     else
-	tw_whigh_print(search_pop, options->menu_fg, options->menu_bg,
+	tww_high_print(search_pop, options->menu_fg, options->menu_bg,
 	  options->menu_hl_fg, options->menu_hl_bg, ".Case sensitive: No ");
-    tw_wredraw_line(search_pop, CSENS + 1, 17, 21);
+    tww_redraw_line(search_pop, CSENS + 1, 17, 21);
 }
 
 
@@ -171,16 +171,16 @@ void
 display_search_direction (tw_win_t *search_pop, opt_t *options)
 
 {
-    tw_imove_to(&search_pop->image, DIREC + 1, 2);
+    twi_move_to(&search_pop->image, DIREC + 1, 2);
     if (options->search_forward)
-	tw_whigh_print(search_pop, options->menu_fg, options->menu_bg,
+	tww_high_print(search_pop, options->menu_fg, options->menu_bg,
 		    options->menu_hl_fg, options->menu_hl_bg,
 		    ".Direction: Forward ");
     else
-	tw_whigh_print(search_pop, options->menu_fg, options->menu_bg,
+	tww_high_print(search_pop, options->menu_fg, options->menu_bg,
 		    options->menu_hl_fg, options->menu_hl_bg,
 		    ".Direction: Backward");
-    tw_wredraw_line(search_pop, DIREC + 1, 12, 21);
+    tww_redraw_line(search_pop, DIREC + 1, 12, 21);
 }
 
 
@@ -205,13 +205,13 @@ void    find_string(file_t *file, char *string, opt_t *options, buff_t *cut_buff
 
     /* Get string to search for */
     status = panel_get_string(file, options, SEARCH_STR_LEN,
-			    "Search for? ", "", TW_WVERBATIM, string);
+			    "Search for? ", "", TWT_VERBATIM, string);
     
-    if (TW_PEXIT_KEY(status) == TW_WINPUT_DONE)
+    if (TWP_EXIT_KEY(status) == TWW_INPUT_DONE)
     {
 	move_search(file, string, options, cut_buff, file->curline,
 		file->curchar - file->line[file->curline].buff,
-		TW_WLINES(file->text));
+		TWW_LINES(file->text));
     }
 }
 
@@ -230,7 +230,7 @@ replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, in
 {
     extern tw_term_t   *Terminal;
     tw_win_t  *win = NULL, *resp_win = NULL;
-    tw_panel_t panel = TW_PPANEL_INIT;
+    tw_panel_t panel = TWP_PANEL_INIT;
     int     response, c, old_len, new_len, x, y, start_col,
 	    save, status = 0, cap, choice, len, bytes;
     static char replace_str[4][SEARCH_STR_LEN + 1] = {"","","",""},
@@ -248,35 +248,35 @@ replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, in
 
 	/* Set up input window */
 	win = centered_panel_win(7+REPLACE_FIELDS, 65, options);
-	tw_pinit_string(&panel, 2, 3, SEARCH_STR_LEN, 40, TW_WVERBATIM,
+	twp_init_string(&panel, 2, 3, SEARCH_STR_LEN, 40, TWT_VERBATIM,
 		    "Search for?     ","String to be replaced.", string);
 	for (c=0; c<4; ++c)
 	{
 	    snprintf(prompt[c],27,"Replacement #%d? ",c+1);
-	    tw_pinit_string(&panel, c+3, 3, SEARCH_STR_LEN, 40, TW_WVERBATIM,
+	    twp_init_string(&panel, c+3, 3, SEARCH_STR_LEN, 40, TWT_VERBATIM,
 		    prompt[c],"Replaces search string in selected instances.",
 		    replace_str[c]);
 	}
-	tw_pinit_enum(&panel, 7, 3, 4, yes_no,
+	twp_init_enum(&panel, 7, 3, 4, yes_no,
 		    "Capitalize?     ",
 		    " Capitalize replacements as needed?  Hit <space> to toggle. ",cap_str);
 	strlcpy(cap_str,"Yes",4);
 	
 	/* Input search and replace strings */
-	status = tw_pinput_panel(win, &panel, TW_WLINES(win) - 3);
-	if (TW_PEXIT_KEY(status) == TW_WINPUT_DONE)
+	status = twp_input_panel(win, &panel, TWW_LINES(win) - 3);
+	if (TWP_EXIT_KEY(status) == TWW_INPUT_DONE)
 	{
 	    capitalize = (strcmp(cap_str,"Yes") == 0);
 	    new_search_start(file);
 	}
-	tw_wdel_win(&win);
+	tww_del_win(&win);
     }
 
-    if (resume_old_search || TW_PEXIT_KEY(status) == TW_WINPUT_DONE)
+    if (resume_old_search || TWP_EXIT_KEY(status) == TWW_INPUT_DONE)
     {
 	/* Initialize for search and replace */
 	start_line = file->start_line;
-	TW_WRESTORE_WIN(file->window);
+	TWW_RESTORE_WIN(file->window);
 	response = ' ';         /* (y/n/q) */
 	start_col = ACTUAL_COL(file);
 
@@ -286,9 +286,9 @@ replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, in
 	while ((response != 'q') &&
 	    (old_len = move_search(file, string, options,
 	    cut_buff, start_line, start_col,
-	    TW_WLINES(file->text)-RESP_WIN_LINES)))
+	    TWW_LINES(file->text)-RESP_WIN_LINES)))
 	{
-	    TW_WFIND_CURSOR(file->text, y, x);
+	    TWW_FIND_CURSOR(file->text, y, x);
 	    if (response != 'a')
 	    {
 		/* Read string from text buffer */
@@ -297,7 +297,7 @@ replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, in
 		temp[c] = '\0';
 
 		/* Reprint string in standout video */
-		// TW_WFIND_CURSOR(file->text, line, col);
+		// TWW_FIND_CURSOR(file->text, line, col);
 		set_highlight(file, options);
 		rewrite(file, options, cut_buff,
 		    file->curline, ACTUAL_COL(file),
@@ -309,19 +309,19 @@ replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, in
 		if ( resp_win == NULL )
 		{
 		    resp_win = panel_win(RESP_WIN_LINES, 66,
-			TW_TLINES(Terminal)-RESP_WIN_LINES-2, TW_WCENTER_WIN,
+			TWT_LINES(Terminal)-RESP_WIN_LINES-2, TWW_CENTER_WIN,
 			options);
 		    for (c=0; c<4; ++c)
-			tw_wprint_at(resp_win,2,2+c*15,"%d) %-.10s",c+1,
+			tww_print_at(resp_win,2,2+c*15,"%d) %-.10s",c+1,
 				replace_str[c]);
-		    tw_wprint_center(resp_win,4,"Replace with?");
+		    tww_print_center(resp_win,4,"Replace with?");
 		}
-		TW_WRESTORE_WIN(resp_win);
-		response = tw_wbutton_response(resp_win,6,buttons);
+		TWW_RESTORE_WIN(resp_win);
+		response = tww_button_response(resp_win,6,buttons);
 		if ( isupper(response) )
 		    response = tolower(response);
 	    }
-	    tw_wmove_to(file->text, y, x);
+	    tww_move_to(file->text, y, x);
 	    if ( (strchr("1234",response) != NULL) || (response == 'a') )
 	    {
 		choice = isdigit(response) ? response - '1' : 0;
@@ -379,18 +379,18 @@ replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, in
 		    file->curline, ACTUAL_COL(file),
 		    file->curline, ACTUAL_COL(file) + strlen(temp));
 		*/
-	    tw_wmove_to(file->text, y, x);
+	    tww_move_to(file->text, y, x);
 	    
 	    if (file->search_wrapped)
 		break;
 	}
 	file->insert = save;
 	update_cursor(file,options,cut_buff);
-	TW_WRESTORE_WIN(file->window);
+	TWW_RESTORE_WIN(file->window);
 	stat_mesg("Done.");
     }
     if (resp_win != NULL)
-	tw_wdel_win(&resp_win);
+	tww_del_win(&resp_win);
 }
 
 
@@ -420,7 +420,7 @@ move_search (file_t *file, char *string, opt_t *options, buff_t *cut_buff, int s
 		    start_col, visible_lines, cut_buff);
 	}
 	if (len == 0)
-	    sprintw(2, TW_PST_LEN, "Did not find \"%s\"", string);
+	    sprintw(2, TWP_ST_LEN, "Did not find \"%s\"", string);
     }
     return len;
 }
@@ -445,7 +445,7 @@ void    check_search_wrap(file_t *file, opt_t *options, size_t line, size_t col)
     if ( (line == file->start_line) && (col == file->start_col) )
     {
 	popup_mesg("Search wrapped.", ok_button, options);
-	TW_WRESTORE_WIN(file->window);
+	TWW_RESTORE_WIN(file->window);
 	//stat_mesg("Search wrapped.");
 	file->search_wrapped = 1;
     }
@@ -494,7 +494,7 @@ search_forward (file_t *file, char *string, opt_t *options, int start_line, int 
 	else
 	{
 	    if (check_column(file, options, cut_buff) == 0)
-		tw_wmove_to(file->text, file->curline - file->topline, file->curcol - file->leftcol);
+		tww_move_to(file->text, file->curline - file->topline, file->curcol - file->leftcol);
 	}
     }
     return (len);
@@ -544,7 +544,7 @@ search_backward (file_t *file, char *string, opt_t *options, int start_line, int
     else
     {
 	if (check_column(file, options, cut_buff) == 0)
-	    tw_wmove_to(file->text, file->curline - file->topline, file->curcol - file->leftcol);
+	    tww_move_to(file->text, file->curline - file->topline, file->curcol - file->leftcol);
     }
     return (len);
 }
@@ -575,13 +575,13 @@ char    *get_x11_include(void)
 void    grep_headers(file_t *file, opt_t *options)
 
 {
-    static char grep_str[TW_PSPEC_LEN + 1];
+    static char grep_str[TWP_SPEC_LEN + 1];
     char    cmd[APE_CMD_MAX + 1], *x11_include;
     int     status;
 
-    status = panel_get_string(file, options, TW_PSPEC_LEN,
-	"Enter egrep pattern: ", "", TW_WVERBATIM, grep_str);
-    if ( (status != TW_WINPUT_CANCEL) && (grep_str[0] != '\0') )
+    status = panel_get_string(file, options, TWP_SPEC_LEN,
+	"Enter egrep pattern: ", "", TWT_VERBATIM, grep_str);
+    if ( (status != TWW_INPUT_CANCEL) && (grep_str[0] != '\0') )
     {
 	/* Don't search /usr/include twice */
 	x11_include = get_x11_include();
@@ -598,13 +598,13 @@ void    grep_headers(file_t *file, opt_t *options)
 void    search_libs(file_t *file, opt_t *options)
 
 {
-    static char symbol[TW_PSPEC_LEN + 1] = "";
+    static char symbol[TWP_SPEC_LEN + 1] = "";
     char    cmd[APE_CMD_MAX + 1];
     int     status;
 
     status = panel_get_string(file, options, SEARCH_STR_LEN,
-			    "Enter egrep pattern: ", "", TW_WVERBATIM, symbol);
-    if ( (status != TW_WINPUT_CANCEL) && (symbol[0] != '\0') )
+			    "Enter egrep pattern: ", "", TWT_VERBATIM, symbol);
+    if ( (status != TWW_INPUT_CANCEL) && (symbol[0] != '\0') )
     {
 	if (xt_strblank(options->lib_path))
 	    snprintf(cmd, APE_CMD_MAX, "search_libs %s",
@@ -621,16 +621,16 @@ void
 set_popup_color (tw_win_t *win, opt_t *options)
 
 {
-    if (TW_TCOLOR_TERM(win->terminal) && !MONO_MODE(options))
+    if (TWT_COLOR_TERM(win->terminal) && !MONO_MODE(options))
     {
-	tw_wset_foreground(win, options->menu_fg);
-	tw_wset_background(win, TW_WHITE);
+	tww_set_foreground(win, options->menu_fg);
+	tww_set_background(win, TWC_WHITE);
     }
-    else if (TW_THAS_REVERSE_MODE(win->terminal))
-	TW_WSET_MODES(win, TW_MODE_REVERSE);
+    else if (TWT_HAS_REVERSE_MODE(win->terminal))
+	TWW_SET_MODES(win, TWC_MODE_REVERSE);
     else
-	TW_WSET_MODES(win, TW_MODE_HIGHLIGHT);
-    tw_clear_image(&win->image);  /* Fill with new color or mode */
+	TWW_SET_MODES(win, TWC_MODE_HIGHLIGHT);
+    twi_clear_image(&win->image);  /* Fill with new color or mode */
 }
 
 

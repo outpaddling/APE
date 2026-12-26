@@ -71,9 +71,9 @@ int     main (int argc, char *argv[])
     buff_len_t   len;
     boolean restore_bar_help = FALSE;
 
-    tw_event_t event;              /* Keyboard and mouse event */
+    twt_event_t event;              /* Keyboard and mouse event */
     char   *key_seq = event.seq,
-            temp_seq[TW_SEQ_LEN + 3] = "",    /* For displaying invalid keys */
+            temp_seq[TWT_SEQ_LEN + 3] = "",    /* For displaying invalid keys */
             search_string[SEARCH_STR_LEN + 1] = "",
             help_str[APE_CMD_MAX + 1] = "",
            *curchar;
@@ -101,7 +101,7 @@ int     main (int argc, char *argv[])
     init_cut_buff (&cut_buff);
 
     /* Set terminal driver for raw mode */
-    tw_traw_mode (Terminal);
+    twt_raw_mode (Terminal);
 
     /* 
      *  Set built-in default options so install_default_user_config
@@ -168,7 +168,7 @@ int     main (int argc, char *argv[])
             /* Update scroll bars if needed */
             if (files[af].curline != files[af].old_curline)
             {
-                tw_wmove_scroll_bar (files[af].vscroll_bar,
+                tww_move_scroll_bar (files[af].vscroll_bar,
                                   files[af].curline, files[af].total_lines);
                 files[af].old_curline = files[af].curline;
             }
@@ -179,14 +179,14 @@ int     main (int argc, char *argv[])
                 size_t  c, endline;
                 
                 c = files[af].curline;
-                endline = c+TW_WLINES(files[af].text);
+                endline = c+TWW_LINES(files[af].text);
                 while ( c < endline )
                 {
                     if ( files[af].line[c].length > maxlen )
                         maxlen = files[af].line[c].length;
                     ++c;
                 }
-                tw_wmove_scroll_bar(files[af].hscroll_bar,
+                tww_move_scroll_bar(files[af].hscroll_bar,
                         files[af].leftcol, maxlen+1);
                 files[af].old_leftcol = files[af].leftcol;
             }
@@ -196,11 +196,11 @@ int     main (int argc, char *argv[])
         show_cursor_pos (&options, files + af);
         
         /* Make sure cursor in right place */
-        TW_WSYNC_CURSOR (files[af].text);
+        TWW_SYNC_CURSOR (files[af].text);
 
         /* Read keystroke */
         /* If signal received, read might fail and return -1 */
-        while ((key = tw_tgetevent (Terminal, &event)) == -1)
+        while ((key = twt_getevent (Terminal, &event)) == -1)
             ;
 
         /* Record time of keystroke.  If next keystroke happens too
@@ -221,30 +221,30 @@ int     main (int argc, char *argv[])
         do  /* Repeat inner loop only to switch menus */
         {
             /* Translate mouse events into codes for switch below */
-            if ( key == TW_KEY_MOUSE )
+            if ( key == TWT_KEY_MOUSE )
             {
                 switch (event.type)
                 {
                     /* Check first to override button being held */
-                case TW_MOTION:
+                case TWT_MOTION:
                     break;
-                case TW_BUTTON1_PRESS:
-                case TW_BUTTON1_MOTION:
+                case TWT_BUTTON1_PRESS:
+                case TWT_BUTTON1_MOTION:
                     key = button1_press (&event, &options); 
                     /* Ignore if same as last menu selection */
                     /*
                     if ( key == last_menu )
-                        key = TW_KEY_MOUSE;
+                        key = TWT_KEY_MOUSE;
                     else
                         last_menu = key;
                     */
                     break;
-                case TW_BUTTON2_PRESS:
+                case TWT_BUTTON2_PRESS:
                     break;
-                case TW_BUTTON3_PRESS:     /* Button 3 marks area */
-                case TW_BUTTON3_MOTION:
+                case TWT_BUTTON3_PRESS:     /* Button 3 marks area */
+                case TWT_BUTTON3_MOTION:
                     if ((event.mouse_line > 1) &&
-                        (event.mouse_line < TW_TLINES (Terminal) - 1))
+                        (event.mouse_line < TWT_LINES (Terminal) - 1))
                     {
 
                         move_to (files + af, &options, &cut_buff,
@@ -256,7 +256,7 @@ int     main (int argc, char *argv[])
                             adjust_highlight (files + af, &cut_buff, &options);
                     }
                     break;
-                case TW_BUTTON1_RELEASE:
+                case TWT_BUTTON1_RELEASE:
                     /*if ( event.mouse_line != grab_line )
                     {
                         line = get_release_line(files+af,&event);
@@ -264,8 +264,8 @@ int     main (int argc, char *argv[])
                         update_win(files + af,&options,&cut_buff);
                     }*/
                     break;
-                case TW_BUTTON2_RELEASE:
-                case TW_BUTTON3_RELEASE:
+                case TWT_BUTTON2_RELEASE:
+                case TWT_BUTTON3_RELEASE:
                     break;
                 default:
                     break;
@@ -275,7 +275,7 @@ int     main (int argc, char *argv[])
             /* Process final key codes */
             switch (key)
             {
-            case TW_KEY_MOUSE:
+            case TWT_KEY_MOUSE:
                 break;
             case POSITION_CURSOR:       /* Button 1 press in text */
                 move_to (files + af, &options, &cut_buff,
@@ -304,13 +304,13 @@ int     main (int argc, char *argv[])
                         options.smooth_scroll = save;
                     }
                 }
-                else if ((event.mouse_line == TW_TLINES (Terminal) - 3) &&
+                else if ((event.mouse_line == TWT_LINES (Terminal) - 3) &&
                          ((int) files[af].topline <
                             (int) (files[af].total_lines -
-                            TW_WLINES (files[af].text))))
+                            TWW_LINES (files[af].text))))
                 {
                     move_down (files + af, &options, &cut_buff);
-                    if (files[af].curline != files[af].topline + TW_WLINES (files[af].text))
+                    if (files[af].curline != files[af].topline + TWW_LINES (files[af].text))
                     {
                         int     save = options.smooth_scroll;
 
@@ -319,7 +319,7 @@ int     main (int argc, char *argv[])
                         options.smooth_scroll = save;
                     }
                 }
-                else if (event.mouse_line - 2 < TW_WCUR_LINE (files[af].vscroll_bar))
+                else if (event.mouse_line - 2 < TWW_CUR_LINE (files[af].vscroll_bar))
                 {
                     if ( (event.repeat == 0) || (last_page != NEXT_PAGE) )
                     {
@@ -327,7 +327,7 @@ int     main (int argc, char *argv[])
                         last_page = PREVIOUS_PAGE;
                     }
                 }
-                else if (event.mouse_line - 2 > TW_WCUR_LINE (files[af].vscroll_bar))
+                else if (event.mouse_line - 2 > TWW_CUR_LINE (files[af].vscroll_bar))
                 {
                     if ( (event.repeat == 0) || (last_page != PREVIOUS_PAGE) )
                     {
@@ -338,27 +338,27 @@ int     main (int argc, char *argv[])
                 break;
 
             case HBAR_CLICK:
-                if ( (event.mouse_col < TW_WCUR_COL(files[af].hscroll_bar)) &&
+                if ( (event.mouse_col < TWW_CUR_COL(files[af].hscroll_bar)) &&
                      (files[af].leftcol > 0) )
                 {
                     curline = files[af].curline;
                     files[af].curcol =
-                        MAX((int)(TW_WCUR_COL(files[af].text)-TW_WCOLS(files[af].text)),0);
+                        MAX((int)(TWW_CUR_COL(files[af].text)-TWW_COLS(files[af].text)),0);
                     files[af].curchar = files[af].line[curline].buff + files[af].curcol;
                     check_column(files+af,&options,&cut_buff);
                 }
-                else if ( (event.mouse_col > TW_WCUR_COL(files[af].hscroll_bar)) &&
-                          (files[af].leftcol < files[af].max_line_len - TW_WCOLS(files[af].text)) )
+                else if ( (event.mouse_col > TWW_CUR_COL(files[af].hscroll_bar)) &&
+                          (files[af].leftcol < files[af].max_line_len - TWW_COLS(files[af].text)) )
                 {
                     curline = files[af].curline;
                     files[af].curcol =
-                        MIN(TW_WCUR_COL(files[af].text)+TW_WCOLS(files[af].text),
+                        MIN(TWW_CUR_COL(files[af].text)+TWW_COLS(files[af].text),
                             (int)files[af].line[curline].length);
                     files[af].curchar = files[af].line[curline].buff + files[af].curcol;
                     check_column(files+af,&options,&cut_buff);
                 }
                 break;
-            case TW_KEY_ENTER:
+            case TWT_KEY_ENTER:
             case '\012':
             case '\015':
                 if (files[af].insert)   /* Split current line */
@@ -366,7 +366,7 @@ int     main (int argc, char *argv[])
                 else            /* Move to start of next line */
                     move_ret (files + af, &options, &cut_buff);
                 break;
-            case TW_KEY_IL:        /* Insert-line key, if present */
+            case TWT_KEY_IL:        /* Insert-line key, if present */
                 new_line (files + af, &options, &cut_buff, time_diff);
                 break;
             case FILE_TWC_MENU:
@@ -376,21 +376,21 @@ int     main (int argc, char *argv[])
             case EDIT_TWC_MENU:
                 menu_key = edit_menu (files, &af, &cut_buff, &options,
                                   &event);
-                TW_WRESTORE_WIN (files[af].window);
+                TWW_RESTORE_WIN (files[af].window);
                 break;
-            case TW_KEY_F9:
+            case TWT_KEY_F9:
             case INVOKE_MACRO:
                 /* Pretend edit menu was invoked for menu switching */
                 key = EDIT_TWC_MENU;
                 menu_key = macro_menu (files, &af, &options, &event, MACRO_EXPAND);
-                TW_WRESTORE_WIN (files[af].window);
+                TWW_RESTORE_WIN (files[af].window);
                 break;
             case MARK_COL1:
                 begin_line (files + af, &options, &cut_buff);
                 /* No break */
             case MARK_AREA:
-            case TW_KEY_F4:
-            case TW_KEY_MARK:
+            case TWT_KEY_F4:
+            case TWT_KEY_MARK:
                 if (!area_started (&cut_buff))
                     begin_area (files + af, &cut_buff);
                 else if (!area_ended (&cut_buff) &&
@@ -399,15 +399,15 @@ int     main (int argc, char *argv[])
                 else
                     cancel_area (files+af,&cut_buff, &options);
                 break;
-            case TW_KEY_PASTE_AREA:
-            case TW_KEY_COPY:
+            case TWT_KEY_PASTE_AREA:
+            case TWT_KEY_COPY:
                 paste_area (files + af, &options, &cut_buff, 0);
                 break;
             case SEARCH_TWC_MENU:
                 menu_key = search_menu (files + af, search_string, &options, &cut_buff, &event);
                 break;
             case FIND_NEXT:
-            case TW_KEY_F3:
+            case TWT_KEY_F3:
                 if (*search_string != '\0')
                 {
                     size_t  curline = files[af].curline;
@@ -415,11 +415,11 @@ int     main (int argc, char *argv[])
                     move_search (files + af, search_string, &options,
                                  &cut_buff, files[af].curline,
                            files[af].curchar - files[af].line[curline].buff,
-                                 TW_WLINES (files[af].text));
+                                 TWW_LINES (files[af].text));
                     break;
                 }
             case QUICK_FIND:
-            case TW_KEY_FIND:
+            case TWT_KEY_FIND:
                 find_string(files+af, search_string, &options, &cut_buff);
                 break;
             case RESUME_SEARCH:
@@ -432,7 +432,7 @@ int     main (int argc, char *argv[])
             case OPTIONS_TWC_MENU:
                 menu_key = options_menu (files, af, &options, &cut_buff,
                                      &event);
-                TW_WRESTORE_WIN (files[af].window);
+                TWW_RESTORE_WIN (files[af].window);
                 break;
             case CUSTOM_TWC_MENU:
                 menu_key = custom_menu (files, &af, &options, &event);
@@ -440,18 +440,18 @@ int     main (int argc, char *argv[])
             case HELP_TWC_MENU:
                 menu_key = help_menu (files + af, &options, &event);
                 break;
-            case TW_KEY_F1:        /* Context sensitive help */
-            case TW_KEY_HELP:
+            case TWT_KEY_F1:        /* Context sensitive help */
+            case TWT_KEY_HELP:
                 get_word_at_cursor (files + af, help_str);
                 man (help_str,NULL);
-                TW_WRESTORE_WIN (files[af].window);
+                TWW_RESTORE_WIN (files[af].window);
                 break;
             case TOGGLE_FILE:   /* Switch to another file */
                 toggle_file (files, &af, &options, &cut_buff);
                 break;
             case SAVE_FILE:     /* Esc-Esc */
-            case TW_KEY_SAVE_FILE:
-            case TW_KEY_SAVE:
+            case TWT_KEY_SAVE_FILE:
+            case TWT_KEY_SAVE:
                 /* Check for invalid sequences like Esc-F2 */
                 if (eat_keys (12500, key_seq) == 0)
                 {
@@ -463,24 +463,24 @@ int     main (int argc, char *argv[])
                 }
                 else
                 {
-                    snprintf (temp_seq, TW_SEQ_LEN + 3, "\033\033%s", key_seq);
+                    snprintf (temp_seq, TWT_SEQ_LEN + 3, "\033\033%s", key_seq);
                     invalid_key (27, temp_seq);
                 }
                 restore_bar_help = TRUE;
                 break;
-            case TW_KEY_UP:
+            case TWT_KEY_UP:
                 move_up (files + af, &options, &cut_buff);
                 break;
-            case TW_KEY_DOWN:
+            case TWT_KEY_DOWN:
                 move_down (files + af, &options, &cut_buff);
                 break;
-            case TW_KEY_LEFT:
+            case TWT_KEY_LEFT:
                 move_left (files + af, &options, &cut_buff);
                 break;
-            case TW_KEY_RIGHT:
+            case TWT_KEY_RIGHT:
                 move_right (files + af, &options, &cut_buff);
                 break;
-            case TW_KEY_BACKSPACE:
+            case TWT_KEY_BACKSPACE:
             case BACKSPACE:
                 /* Unindent if area marked, delete otherwise */
                 if (area_started (&cut_buff) &&
@@ -494,12 +494,12 @@ int     main (int argc, char *argv[])
                 else
                     del_left (files + af, &options, &cut_buff);
                 break;
-            case TW_KEY_DC:
+            case TWT_KEY_DC:
             case DELETE_TWC_CHAR:
                 del_under (files + af, &options, &cut_buff);
                 break;
             case CUT_AREA:
-            case TW_KEY_DL:
+            case TWT_KEY_DL:
                 /* Delete area if marked or character otherwise */
                 if (area_started (&cut_buff) && (cut_buff.file == files + af))
                     cut_area (files + af, &options, &cut_buff);
@@ -510,25 +510,25 @@ int     main (int argc, char *argv[])
                 del_word (files + af, &options, &cut_buff);
                 break;
             case DEL_TO_EOLN:
-            case TW_KEY_EOL:
+            case TWT_KEY_EOL:
                 cut_to_end (files + af, &options, &cut_buff);
                 break;
             case UNDO:
-            case TW_KEY_UNDO:
+            case TWT_KEY_UNDO:
                 // Disabled until undo feature is finished
                 // file_undo (files + af, &options, &cut_buff);
                 break;
-            case TW_KEY_NPAGE:
+            case TWT_KEY_NPAGE:
             case NEXT_PAGE:
                 page_down (files + af, &options, &cut_buff);
                 break;
-            case TW_KEY_PPAGE:
+            case TWT_KEY_PPAGE:
             case PREVIOUS_PAGE:
                 page_up (files + af, &options, &cut_buff);
                 break;
             case TOGGLE_INS:    /* Toggle insert and replace mode */
-            case TW_KEY_IC:
-            case TW_KEY_REPLACE:
+            case TWT_KEY_IC:
+            case TWT_KEY_REPLACE:
                 files[af].insert = !files[af].insert;
                 display_mode (files + af);
                 break;
@@ -548,14 +548,14 @@ int     main (int argc, char *argv[])
                 page_top (files + af, &options, &cut_buff);
                 break;
             case END_LINE:      /* Go to eoln */
-            case TW_KEY_END:
+            case TWT_KEY_END:
                 end_line (files + af, &options, &cut_buff);
                 break;
             case BEGIN_LINE:    /* Go to boln */
-            case TW_KEY_HOME:
+            case TWT_KEY_HOME:
                 begin_line (files + af, &options, &cut_buff);
                 break;
-            case TW_KEY_BTAB:
+            case TWT_KEY_BTAB:
                 /* Unindent area if marked, or goto previous tab stop otherwise */
                 if (area_started (&cut_buff) &&
                     (cut_buff.file == files + af))
@@ -576,39 +576,39 @@ int     main (int argc, char *argv[])
                 join_lines (files + af, &options, &cut_buff);
                 break;
             case RUN_PROG:
-            case TW_KEY_F5:
+            case TWT_KEY_F5:
             case UPLOAD_PROG:
                 status = run_prog (files, af, &project, &errfile, &options, key);
                 if ( errors(status, &errfile) )
                     next_error (files, &af, &errfile, &options, &cut_buff);
-                TW_WRESTORE_WIN (files[af].window);
+                TWW_RESTORE_WIN (files[af].window);
                 break;
             case COMPILE_PROG:
-            case TW_KEY_F6:
+            case TWT_KEY_F6:
                 status = compile_prog (files, af, &errfile, &options, OBJECT);
                 if ( errors(status, &errfile) )
                     next_error (files, &af, &errfile, &options, &cut_buff);
-                TW_WRESTORE_WIN (files[af].window);
+                TWW_RESTORE_WIN (files[af].window);
                 break;
             case SYNTAX_CHECK:
-            case TW_KEY_F8:
+            case TWT_KEY_F8:
                 status = syntax_check (files, af, &options, &errfile);
                 if ( errors(status, &errfile) )
                     next_error (files, &af, &errfile, &options, &cut_buff);
-                TW_WRESTORE_WIN (files[af].window);
+                TWW_RESTORE_WIN (files[af].window);
                 break;
             case BUILD_PROG:
-            case TW_KEY_F7:
+            case TWT_KEY_F7:
                 status = build(files, af, &project, &errfile, &options);
                 if ( errors(status, &errfile) )
                     next_error(files, &af, &errfile, &options, &cut_buff);
-                TW_WRESTORE_WIN (files[af].window);
+                TWW_RESTORE_WIN (files[af].window);
                 break;
             case UPDATE_WIN:
-            case TW_KEY_REFRESH:
+            case TWT_KEY_REFRESH:
                 synhigh_tag_lines(files+af,0,files[af].total_lines-1);
-                TW_WREDRAW_WIN(Bar_win);
-                TW_WREDRAW_WIN(Swin);
+                TWW_REDRAW_WIN(Bar_win);
+                TWW_REDRAW_WIN(Swin);
                 edit_border(files+af,&options);
                 update_win(files+af,&options,&cut_buff);
                 break;
@@ -616,17 +616,17 @@ int     main (int argc, char *argv[])
                 next_error (files, &af, &errfile, &options, &cut_buff);
                 restore_bar_help = FALSE;
                 break;
-            case TW_KEY_F10:
+            case TWT_KEY_F10:
                 /* Old: run_unix (files, &options);
-                TW_WRESTORE_WIN (files[af].window);*/
+                TWW_RESTORE_WIN (files[af].window);*/
                 suspend(&options);
-                Terminal->button_status = TW_BUTTON_UNKNOWN;
-                TW_WRESTORE_WIN(files[af].window);
+                Terminal->button_status = TWT_BUTTON_UNKNOWN;
+                TWW_RESTORE_WIN(files[af].window);
                 break;
-            case TW_KEY_F11:
+            case TWT_KEY_F11:
                 // format_paragraph (files + af, &options, &cut_buff);
                 break;
-            case TW_UNDEFINED_KEY:
+            case TWT_UNDEFINED_KEY:
                 invalid_key (key, key_seq);
                 break;
             default:
@@ -655,7 +655,7 @@ int     main (int argc, char *argv[])
                     /*len = files[af].line[files[af].curline].length; */
                     len = ACTUAL_COL(files + af);
                     if (USE_AUTO_WRAP (files + af) &&
-                        ((int) len >= TW_WCOLS (files[af].text) - 4))
+                        ((int) len >= TWW_COLS (files[af].text) - 4))
                         auto_wrap (files + af, &options, &cut_buff);
 
                     /* Insert new char */
@@ -676,28 +676,28 @@ int     main (int argc, char *argv[])
             /* Move to adjacent menu if arrow key was pressed */
             switch (menu_key)
             {
-            case TW_KEY_LEFT:
+            case TWT_KEY_LEFT:
                 if (key == FILE_TWC_MENU)
                     key = HELP_TWC_MENU;
                 else
                     --key;
                 break;
-            case TW_KEY_RIGHT:
+            case TWT_KEY_RIGHT:
                 if (key == HELP_TWC_MENU)
                     key = FILE_TWC_MENU;
                 else
                     ++key;
                 break;
-            case TW_WOUTSIDE_WIN:   /* Kill menus */
-                key = TW_KEY_MOUSE;
+            case TWW_OUTSIDE_WIN:   /* Kill menus */
+                key = TWT_KEY_MOUSE;
                 break;
             default:
                 break;
             }
             /* Continue while new menus are being selected */
         }
-        while ((menu_key == TW_KEY_LEFT) || (menu_key == TW_KEY_RIGHT));
-        /* || ((menu_key == TW_WOUTSIDE_WIN) &&
+        while ((menu_key == TWT_KEY_LEFT) || (menu_key == TWT_KEY_RIGHT));
+        /* || ((menu_key == TWW_OUTSIDE_WIN) &&
                 (event.mouse_line == 0) && (event.repeat == 0))); */
 
         /* Highlight marked area if area started */
@@ -726,21 +726,21 @@ void    nice_exit (int retval, err_t *errfile, char *message)
     unlink(".untitled.undo");           /* Created when last file is closed */
     if (Terminal->windowid != -1)
     {
-        TW_TERMINFO_MOUSE_OFF (Terminal);
+        TWT_TERMINFO_MOUSE_OFF (Terminal);
         /* Change cursor back */
     }
-    tw_tset_startup_tty (Terminal);
-    tw_tset_modes (Terminal, TW_MODE_NORMAL);
+    twt_set_startup_tty (Terminal);
+    twt_set_modes (Terminal, TWC_MODE_NORMAL);
     err_close (errfile);
-    tw_tclear_screen(Terminal);    /* Needed by cygwin */
-    //TW_TFLUSH_OUT(Terminal);
+    twt_clear_screen(Terminal);    /* Needed by cygwin */
+    //TWT_FLUSH_OUT(Terminal);
     
     // Fixes color reset problem in KDE3 Terminal
-    tw_traw_print(Terminal, Terminal->reset_1string);
-    tw_traw_print(Terminal, Terminal->reset_2string);
-    tw_traw_print(Terminal, Terminal->reset_3string);
+    twt_raw_print(Terminal, Terminal->reset_1string);
+    twt_raw_print(Terminal, Terminal->reset_2string);
+    twt_raw_print(Terminal, Terminal->reset_3string);
     
-    TW_TFLUSH_OUT(Terminal);
+    TWT_FLUSH_OUT(Terminal);
     if (*message)
         puts (message);
     

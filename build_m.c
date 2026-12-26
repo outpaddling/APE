@@ -46,7 +46,7 @@
  *******************************************************/
 
 int 
-build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t *errfile, buff_t *cut_buff, tw_event_t *event)
+build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t *errfile, buff_t *cut_buff, twt_event_t *event)
 
 {
     extern tw_term_t   *Terminal;
@@ -56,13 +56,13 @@ build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t 
     static char *build_text[20];
 
     create_build_menu(build_text, project, files[*af_ptr].lang);
-    build_pop = tw_wmenu(Terminal, 1, 20, build_text, &options->border,
+    build_pop = tww_menu(Terminal, 1, 20, build_text, &options->border,
                      options->no_acs, MONO_MODE(options),
                      options->menu_fg, options->menu_bg,
                      options->menu_hl_fg, options->menu_hl_bg);
-    tw_wset_attr(build_pop, TW_MODE_REVERSE, options->menu_fg, options->menu_bg,
-                    TW_MODE_BOLD, options->menu_hl_fg, options->menu_hl_bg);
-    ch = tw_wget_item(build_pop, build_text, event, &start_row,
+    tww_set_attr(build_pop, TWC_MODE_REVERSE, options->menu_fg, options->menu_bg,
+                    TWC_MODE_BOLD, options->menu_hl_fg, options->menu_hl_bg);
+    ch = tww_get_item(build_pop, build_text, event, &start_row,
                     options->reverse_menu, NULL);
     switch (ch)
     {
@@ -142,7 +142,7 @@ build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t 
                 set_makefile(project, "makefile", files+*af_ptr, options);
             else
                 panel_get_string(files+*af_ptr, options, APE_CMD_MAX,
-                    "Command? ", "", TW_WVERBATIM, files[*af_ptr].run_cmd);
+                    "Command? ", "", TWT_VERBATIM, files[*af_ptr].run_cmd);
             break;
         case 'm':
             if ( stat("makefile", &mkst) == 0 )
@@ -163,8 +163,8 @@ build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t 
             break;
     }
 
-    TW_WRESTORE_WIN(files[*af_ptr].window);
-    tw_wdel_win(&build_pop);
+    TWW_RESTORE_WIN(files[*af_ptr].window);
+    tww_del_win(&build_pop);
     return(ch);
 }
 
@@ -213,7 +213,7 @@ void    create_build_menu(char *build_text[], proj_t *project, lang_t *lang)
     if ( (lang != NULL) && !xt_strblank(lang->preprocess_only_flag) )
         build_text[c++] = "View .Preprocessor output";
     
-    build_text[c++] = TW_WHLINE;
+    build_text[c++] = TWW_HLINE;
     line_c = c;
     
     /* Feature: Make this work while viewing a non-source file */
@@ -233,7 +233,7 @@ void    create_build_menu(char *build_text[], proj_t *project, lang_t *lang)
         build_text[c++] = "View e.Xecution profile";
     
     if ( line_c != c )
-        build_text[c++] = TW_WHLINE;
+        build_text[c++] = TWW_HLINE;
     
     build_text[c++] = "Select .Makefile";
     /*"Set execute d.Irectory",*/
@@ -402,9 +402,9 @@ run_prog (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *option
         }
         if ( chdir(project->make_directory) == -1 )
         {
-            sprintw(2, TW_PST_LEN, "Cannot chdir to %s",
+            sprintw(2, TWP_ST_LEN, "Cannot chdir to %s",
                     project->make_directory);
-            tw_tgetc(Terminal);
+            twt_getc(Terminal);
         }
     }
     else
@@ -420,9 +420,9 @@ run_prog (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *option
         }
         if ( chdir(files[af].run_directory) == -1 )
         {
-            sprintw(2, TW_PST_LEN, "Cannot chdir to %s",
+            sprintw(2, TWP_ST_LEN, "Cannot chdir to %s",
                     files[af].run_directory);
-            tw_tgetc(Terminal);
+            twt_getc(Terminal);
         }
     }
 
@@ -455,7 +455,7 @@ run_prog (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *option
 
     fprintf(stderr, "Exit status = %d\n", status);
     end_full_screen(EFS_PAUSE);
-    sprintw(2, TW_PST_LEN, "Return code: 0x%x", status);
+    sprintw(2, TWP_ST_LEN, "Return code: 0x%x", status);
     
     /* Switch back to source directory */
     chdir(files[af].cwd);
@@ -563,7 +563,7 @@ build (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *options)
         {
             popup_mesg("\"%s\" is up to date.  Save file to force rebuild.",
                 ok_button, options, files[af].executable);
-            /*sprintw(2, TW_PST_LEN,
+            /*sprintw(2, TWP_ST_LEN,
                 "\"%s\" is up to date.  Save file to force rebuild.",
                 files[af].executable);*/
             return 0;
@@ -680,7 +680,7 @@ install (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *options
     /* For single file programs, check mod times to avoid unnecessary build */
     if (*project->makefile == '\0')
     {
-        sprintw(2, TW_PST_LEN, "Sorry, no Makefile.");
+        sprintw(2, TWP_ST_LEN, "Sorry, no Makefile.");
         return 0;
     }
     else
@@ -754,7 +754,7 @@ void    set_makefile(proj_t *project, char *makefile, file_t *file,
 
 {
     tw_win_t   *win;
-    tw_panel_t panel = TW_PPANEL_INIT;
+    tw_panel_t panel = TWP_PANEL_INIT;
     int     nogood, status;
     char    *ok_button[2] = OK_BUTTON;
     
@@ -763,34 +763,34 @@ void    set_makefile(proj_t *project, char *makefile, file_t *file,
     if ( *project->makefile == '\0' )
         init_makefile(project, makefile, file, options);
         
-    tw_pinit_string(&panel, 2, 2, APE_CMD_MAX, 40, TW_WVERBATIM,
+    twp_init_string(&panel, 2, 2, APE_CMD_MAX, 40, TWT_VERBATIM,
         "Make command:    ",
             " Name of make command (make, gmake, etc.) ", project->make_cmd);
-    tw_pinit_string(&panel, 3, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
+    twp_init_string(&panel, 3, 2, APE_PATH_MAX, 40, TWT_VERBATIM,
         "Makefile:        ",
             " Enter name of makefile in the current directory. ", project->makefile);
-    tw_pinit_string(&panel, 4, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
+    twp_init_string(&panel, 4, 2, APE_PATH_MAX, 40, TWT_VERBATIM,
         "Executable:      ",
             " Name of executable produced by makefile. ", project->executable);
-    tw_pinit_string(&panel, 5, 2, APE_PATH_MAX, 40, TW_WVERBATIM,
+    twp_init_string(&panel, 5, 2, APE_PATH_MAX, 40, TWT_VERBATIM,
         "Directory:       ",
             " Directory where makefile is located. ", project->make_directory);
-    tw_pinit_string(&panel, 6, 2, OPTION_LEN, 40, TW_WVERBATIM,
+    twp_init_string(&panel, 6, 2, OPTION_LEN, 40, TWT_VERBATIM,
         "Make Arguments:  ",
             " Additional command line arguments to make command.",
             project->make_args);
-    tw_pinit_string(&panel, 7, 2, APE_CMD_MAX, 40, TW_WVERBATIM,
+    twp_init_string(&panel, 7, 2, APE_CMD_MAX, 40, TWT_VERBATIM,
         "Run prefix:      ",
             " Prefixed to executable when running program. ",
             project->run_prefix);
-    tw_pinit_string(&panel, 8, 2, OPTION_LEN, 40, TW_WVERBATIM,
+    twp_init_string(&panel, 8, 2, OPTION_LEN, 40, TWT_VERBATIM,
         "Run Arguments:   ",
             " Command line arguments to executable.",
             project->run_args);
     do
     {
-        status = tw_pinput_panel(win, &panel, TW_WLINES(win)-2);
-        nogood = ( (TW_PEXIT_KEY(status) == TW_WINPUT_DONE)
+        status = twp_input_panel(win, &panel, TWW_LINES(win)-2);
+        nogood = ( (TWP_EXIT_KEY(status) == TWW_INPUT_DONE)
             && (*project->makefile != '\0')
             && (*project->executable == '\0') );
         if ( nogood )
@@ -798,13 +798,13 @@ void    set_makefile(proj_t *project, char *makefile, file_t *file,
             popup_mesg("You must enter an executable name here or assign\n"
                         "it to the variable BIN or BIN1 in the makefile.",
                     ok_button, options);
-            TW_WRESTORE_WIN(win);
+            TWW_RESTORE_WIN(win);
         }
     }   while ( nogood );
     
     /* Reset run command */
     set_project_run_cmd(project,file);
-    tw_wdel_win(&win);
+    tww_del_win(&win);
 }
 
 
@@ -1168,7 +1168,7 @@ void    parse_makefile(proj_t *project, char *makefile, opt_t *options)
     fp = fopen(makefile, "r");
     if ( fp == NULL )
     {
-        sprintw(2, TW_PST_LEN, "Error: Cannot open %s.", makefile);
+        sprintw(2, TWP_ST_LEN, "Error: Cannot open %s.", makefile);
         return;
     } 
     while ( fgets(line, MAKEFILE_LINE_MAX, fp) != NULL )
@@ -1179,7 +1179,7 @@ void    parse_makefile(proj_t *project, char *makefile, opt_t *options)
         if ( *ident != '\0' )
         {
             //sprintw(2,50,"Parsed %s", ident);
-            //tw_tgetc(Terminal);
+            //twt_getc(Terminal);
             skip_space(&p);
             
             if ( (strcmp(ident, "include") == 0) ||

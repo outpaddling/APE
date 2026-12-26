@@ -39,7 +39,7 @@
 extern tw_term_t   *Terminal;
 
 int 
-edit_menu (file_t files[], int *aw, buff_t *cut_buff, opt_t *options, tw_event_t *event)
+edit_menu (file_t files[], int *aw, buff_t *cut_buff, opt_t *options, twt_event_t *event)
 
 {
     extern tw_term_t   *Terminal;
@@ -53,7 +53,7 @@ edit_menu (file_t files[], int *aw, buff_t *cut_buff, opt_t *options, tw_event_t
 	"C.Opy area (Ctrl+c or F4)",
 	".Paste area (Ctrl+v)",
 	"C.Ancel area (Ctrl+c or F4)",
-	TW_WHLINE,
+	TWW_HLINE,
 	".New macro",
 	/* "New macro .Submenu", */
 	/*".Modify macro",*/
@@ -61,19 +61,19 @@ edit_menu (file_t files[], int *aw, buff_t *cut_buff, opt_t *options, tw_event_t
 	"Remo.ve macro",
 	".Edit macro text",
 	".Invoke macro (F9 or Esc-Enter)",
-	TW_WHLINE,
+	TWW_HLINE,
 	// ".Undo (Ctrl+z)",
 	".Goto line (Ctrl+g)",
 	//".Format paragraph (F11)",
 	""};
 
-    edit_pop = tw_wmenu (Terminal, 1, 6, edit_text, &options->border,
+    edit_pop = tww_menu (Terminal, 1, 6, edit_text, &options->border,
 		      options->no_acs, MONO_MODE(options),
 		      options->menu_fg, options->menu_bg,
 		      options->menu_hl_fg, options->menu_hl_bg);
-    tw_wset_attr (edit_pop, TW_MODE_REVERSE, options->menu_fg, options->menu_bg,
-		   TW_MODE_BOLD, options->menu_hl_fg, options->menu_hl_bg);
-    ch = tw_wget_item (edit_pop, edit_text, event, &start_row,
+    tww_set_attr (edit_pop, TWC_MODE_REVERSE, options->menu_fg, options->menu_bg,
+		   TWC_MODE_BOLD, options->menu_hl_fg, options->menu_hl_bg);
+    ch = tww_get_item (edit_pop, edit_text, event, &start_row,
 		    options->reverse_menu,NULL);
     switch (ch)
     {
@@ -128,7 +128,7 @@ edit_menu (file_t files[], int *aw, buff_t *cut_buff, opt_t *options, tw_event_t
     default:
 	break;
     }
-    tw_wdel_win (&edit_pop);
+    tww_del_win (&edit_pop);
     return (ch);
 }
 
@@ -165,13 +165,13 @@ end_area (file_t *file, opt_t *options, buff_t *cut_buff)
     if (!area_started (cut_buff))
     {
 	popup_mesg ("You must begin an area first.",ok_button,options);
-	TW_WRESTORE_WIN(file->window);
+	TWW_RESTORE_WIN(file->window);
 	return;
     }
 
     if (file != cut_buff->file)
     {
-	sprintw (2, TW_PST_LEN, "Error: Area was started in %s.", cut_buff->file->source);
+	sprintw (2, TWP_ST_LEN, "Error: Area was started in %s.", cut_buff->file->source);
 	return;
     }
 
@@ -209,7 +209,7 @@ pull_area (file_t *file, buff_t *cut_buff)
 
     if ((cut_buff->fp = tmpfile ()) == NULL)
     {
-	sprintw (2, TW_PST_LEN, "Could not open buffer.");
+	sprintw (2, TWP_ST_LEN, "Could not open buffer.");
 	return;
     }
 
@@ -287,13 +287,13 @@ cut_area (file_t *file, opt_t *options, buff_t *cut_buff)
     if (!area_started (cut_buff))
     {
 	popup_mesg ("Cannot delete: no area marked.",ok_button,options);
-	TW_WRESTORE_WIN(file->window);
+	TWW_RESTORE_WIN(file->window);
 	return;
     }
     if (cut_buff->deleted)
     {
 	popup_mesg ("Area already deleted.", ok_button, options);
-	TW_WRESTORE_WIN(file->window);
+	TWW_RESTORE_WIN(file->window);
 	return;
     }
     if (!area_ended (cut_buff))
@@ -311,7 +311,7 @@ cut_area (file_t *file, opt_t *options, buff_t *cut_buff)
     {
 	popup_mesg ("Cannot delete - merged lines are too long.",
 		ok_button, options);
-	TW_WRESTORE_WIN(file->window);
+	TWW_RESTORE_WIN(file->window);
 	return;
     }
 
@@ -446,7 +446,7 @@ insert_lines (file_t *file, buff_t *cut_buff, int indent)
     char    temp[MAX_LINE_LEN + 1];
 
     //sprintw(2, 50, "Indent = %d", indent);
-    //tw_tgetc(Terminal);
+    //twt_getc(Terminal);
     
     /* If new line, blank it up to indent */
     memset (temp, ' ', indent);
@@ -461,7 +461,7 @@ insert_lines (file_t *file, buff_t *cut_buff, int indent)
 	((ch = getc(fp)) != EOF) )
     {
 	//sprintw(2, 50, "%ld %lx", line_count, cut_buff->marked_lines);
-	//tw_tgetc(Terminal);
+	//twt_getc(Terminal);
 	if (ch == '\n') 
 	{
 	    /* End current line */
@@ -479,7 +479,7 @@ insert_lines (file_t *file, buff_t *cut_buff, int indent)
     }
     
     //sprintw(2, 50, "temp = %s", temp);
-    //tw_tgetc(Terminal);
+    //twt_getc(Terminal);
     
     /* Insert partial last line if present */
     //sprintw(2, 50, "Inserting partial last line.");
@@ -540,7 +540,7 @@ paste_area (file_t *file, opt_t *options, buff_t *cut_buff, int auto_indent)
     if (cut_buff->fp == NULL)
     {
 	popup_mesg ("Cannot paste: No area marked.", ok_button, options);
-	TW_WRESTORE_WIN(file->window);
+	TWW_RESTORE_WIN(file->window);
 	return;
     }
 
@@ -552,12 +552,12 @@ paste_area (file_t *file, opt_t *options, buff_t *cut_buff, int auto_indent)
 		(file->line[file->curline].length - ACTUAL_COL(file));
 	if ((len1 >= file->max_line_len) || (len2 >= file->max_line_len))
 	{
-	    sprintw(2,TW_PST_LEN,"%d+%d %d+%d",cut_buff->start_line_len,
+	    sprintw(2,TWP_ST_LEN,"%d+%d %d+%d",cut_buff->start_line_len,
 		    file->curcol,cut_buff->end_col,
 		    (file->line[file->curline].length - file->curcol));
 	    popup_mesg ("Cannot paste: Combined lines too long.",
 		    ok_button, options);
-	    TW_WRESTORE_WIN(file->window);
+	    TWW_RESTORE_WIN(file->window);
 	    return;
 	}
 
@@ -587,10 +587,10 @@ paste_area (file_t *file, opt_t *options, buff_t *cut_buff, int auto_indent)
 		file->line[file->curline].length;
 	if (len1 >= file->max_line_len)
 	{
-	    //sprintw(2,TW_PST_LEN,"%d",len1);
+	    //sprintw(2,TWP_ST_LEN,"%d",len1);
 	    popup_mesg ("Cannot paste: Combined lines too long.",
 		    ok_button, options);
-	    TW_WRESTORE_WIN(file->window);
+	    TWW_RESTORE_WIN(file->window);
 	    return;
 	}
 
@@ -651,7 +651,7 @@ unmark_area (buff_t *cut_buff)
 {
     cut_buff->start_line = cut_buff->end_line = -1;
     cut_buff->old_line = cut_buff->old_col = -1;
-    sprintw (2, TW_PST_LEN, "Area unmarked.");
+    sprintw (2, TWP_ST_LEN, "Area unmarked.");
 }
 
 
@@ -724,9 +724,9 @@ int
 further (buff_t *cut_buff, int new_line, int new_col)
 
 {
-    int     dol = TW_ABS ((int) (cut_buff->old_line - cut_buff->start_line)),
-	    dnl = TW_ABS ((int) (new_line - cut_buff->start_line)), doc = TW_ABS ((int) (cut_buff->old_col - cut_buff->start_col)),
-	    dnc = TW_ABS ((int) (new_col - cut_buff->start_col));
+    int     dol = TWC_ABS ((int) (cut_buff->old_line - cut_buff->start_line)),
+	    dnl = TWC_ABS ((int) (new_line - cut_buff->start_line)), doc = TWC_ABS ((int) (cut_buff->old_col - cut_buff->start_col)),
+	    dnc = TWC_ABS ((int) (new_col - cut_buff->start_col));
 
     if (dnl != dol)
 	return dnl - dol;
@@ -789,13 +789,13 @@ void
 set_highlight (file_t *file, opt_t *options)
 
 {
-    if (TW_TCOLOR_TERM (file->text->terminal) && !MONO_MODE(options))
+    if (TWT_COLOR_TERM (file->text->terminal) && !MONO_MODE(options))
     {
-	tw_wset_foreground (file->text, options->text_bg);
-	tw_wset_background (file->text, options->text_fg);
+	tww_set_foreground (file->text, options->text_bg);
+	tww_set_background (file->text, options->text_fg);
     }
     else
-	TW_WSET_MODES (file->text, TW_MODE_HIGHLIGHT);
+	TWW_SET_MODES (file->text, TWC_MODE_HIGHLIGHT);
 }
 
 
@@ -803,13 +803,13 @@ void
 unset_highlight (file_t *file, opt_t *options)
 
 {
-    if (TW_TCOLOR_TERM (file->text->terminal) && !MONO_MODE(options))
+    if (TWT_COLOR_TERM (file->text->terminal) && !MONO_MODE(options))
     {
-	tw_wset_foreground (file->text, options->text_fg);
-	tw_wset_background (file->text, options->text_bg);
+	tww_set_foreground (file->text, options->text_fg);
+	tww_set_background (file->text, options->text_bg);
     }
     else
-	TW_WSET_MODES (file->text, TW_MODE_NORMAL);
+	TWW_SET_MODES (file->text, TWC_MODE_NORMAL);
 }
 
 
@@ -831,21 +831,21 @@ rewrite (file_t *file, opt_t *options, buff_t *cut_buff, size_t line1,
     /* Adjust in case of page left or right */
     if (col1 < file->leftcol)
 	col1 = file->leftcol;
-    if (col2 >= file->leftcol + TW_WCOLS (file->text))
-	col2 = file->leftcol + TW_WCOLS (file->text) - 1;
+    if (col2 >= file->leftcol + TWW_COLS (file->text))
+	col2 = file->leftcol + TWW_COLS (file->text) - 1;
 
-    right_margin = file->leftcol + TW_WCOLS (file->text);
+    right_margin = file->leftcol + TWW_COLS (file->text);
 
     if (line1 == line2)
     {
 	if ((line1 < file->topline) ||
-	    (line1 >= file->topline + TW_WLINES (file->text)))
+	    (line1 >= file->topline + TWW_LINES (file->text)))
 	    return;
 	if (col1 < right_margin)
 	{
-	    tw_wmove_to (file->text, line1 - file->topline, col1 - file->leftcol);
+	    tww_move_to (file->text, line1 - file->topline, col1 - file->leftcol);
 	    for (c = col1; (c < col2) && ((ch = file->line[line2].buff[c]) != '\0'); ++c)
-		tw_wputc (file->text, ch);
+		tww_putc (file->text, ch);
 	}
     }
     else
@@ -856,32 +856,32 @@ rewrite (file_t *file, opt_t *options, buff_t *cut_buff, size_t line1,
 	    line1 = file->topline;
 	    col1 = 0;
 	}
-	if (line2 >= file->topline + TW_WLINES (file->text))
+	if (line2 >= file->topline + TWW_LINES (file->text))
 	{
-	    line2 = file->topline + TW_WLINES (file->text) - 1;
+	    line2 = file->topline + TWW_LINES (file->text) - 1;
 	    col2 = file->line[line2].length;
 	}
 
 	/* Redraw first line */
 	if (col1 < right_margin)
 	{
-	    tw_wmove_to (file->text, line1 - file->topline, col1 - file->leftcol);
+	    tww_move_to (file->text, line1 - file->topline, col1 - file->leftcol);
 	    for (c = col1; ((ch = file->line[line1].buff[c]) != '\0') && (c < right_margin); ++c)
-		tw_wputc (file->text, ch);
+		tww_putc (file->text, ch);
 	}
 
 	/* Redraw whole lines */
 	for (l = line1 + 1; l < line2; ++l)
 	{
-	    tw_wmove_to (file->text, l - file->topline, 0);
+	    tww_move_to (file->text, l - file->topline, 0);
 	    for (c = file->leftcol; ((ch = file->line[l].buff[c]) != '\0') && (c < right_margin); ++c)
-		tw_wputc (file->text, ch);
+		tww_putc (file->text, ch);
 	}
 
 	/* Redraw last line */
-	tw_wmove_to (file->text, line2 - file->topline, 0);
+	tww_move_to (file->text, line2 - file->topline, 0);
 	for (c = file->leftcol; (c < col2) && ((ch = file->line[line2].buff[c]) != '\0'); ++c)
-	    tw_wputc (file->text, ch);
+	    tww_putc (file->text, ch);
     }
     update_cursor (file, options, cut_buff);
 }

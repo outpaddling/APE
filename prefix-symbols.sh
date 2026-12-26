@@ -6,9 +6,9 @@ while [ -n "$sym" ]; do
     read -p "Sym? " sym
     if [ -n "$sym" ]; then
 	if echo $sym | cut -c 1,1 | grep -q '[a-z]'; then
-	    prefix="tw_p"
+	    prefix="twt_"
 	else
-	    prefix="TW_P"
+	    prefix="TWT_"
 	fi
 	prefixed_sym=${prefix}${sym#*_}
 	read -p "Replace with? [$prefixed_sym] " new_sym
