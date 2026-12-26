@@ -33,7 +33,7 @@
 #include "edit.h"
 #include "protos.h"
 
-extern tw_term_t   *Terminal;
+extern twt_term_t   *Terminal;
 
 void    insert_char(file_t *file, int key, opt_t *options, buff_t *cut_buff)
 
@@ -566,7 +566,7 @@ new_line (file_t *file, opt_t *options, buff_t *cut_buff, unsigned long time_dif
 {
     int     line, col, already_inserted = 0;
     size_t  curline = file->curline;
-    //extern tw_term_t *Terminal;
+    //extern twt_term_t *Terminal;
     
     //sprintw(2,50, "new_line(): curline = %d", curline);
     //twt_getc(Terminal);

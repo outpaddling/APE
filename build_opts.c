@@ -96,52 +96,52 @@ language_options (file_t *file, opt_t *options)
     win = centered_panel_win(20, 75, options);
 
     /* Input options */
-    twp_init_string(&panel, 2, 2, LANG_ID_LEN, 15, TWT_VERBATIM,
+    twp_init_string(&panel, 2, 2, LANG_ID_LEN, 15, TWC_VERBATIM,
                    "Language name:   ",
                    " Common name of the language. (Case sensitive) ",
                    file->lang->lang_name);
     twp_init_string(&panel, 2, 35, SPEC_LEN, 23,
-                    TWT_VERBATIM, "File spec(s): ",
+                    TWC_VERBATIM, "File spec(s): ",
             " Filespec matching source file name, e.g. '*.c', 'Makefile'. ",
                    file->lang->name_spec);
-    twp_init_string(&panel, 3, 2, LANG_ID_LEN, TWW_COLS(win) - 21, TWT_VERBATIM,
+    twp_init_string(&panel, 3, 2, LANG_ID_LEN, TWW_COLS(win) - 21, TWC_VERBATIM,
                    "Language ID:     ",
                    " Comment on first line of script identifying language. ",
                    file->lang->id_comment);
-    twp_init_string(&panel, 4, 2, APE_PATH_MAX, TWW_COLS(win) - 21, TWT_VERBATIM, "Compiler:        ",
+    twp_init_string(&panel, 4, 2, APE_PATH_MAX, TWW_COLS(win) - 21, TWC_VERBATIM, "Compiler:        ",
                    " Compile command name. ", file->lang->compiler_cmd);
-    twp_init_string(&panel, 5, 2, OPTION_LEN, TWW_COLS(win) - 21, TWT_VERBATIM, "Compile options: ",
+    twp_init_string(&panel, 5, 2, OPTION_LEN, TWW_COLS(win) - 21, TWC_VERBATIM, "Compile options: ",
     " Compiler options preceding source file name in all compile commands. ",
                    file->lang->compile_flags);
-    twp_init_string(&panel, 6, 2, COMPILE_ONLY_LEN, TWW_COLS(win) - 21, TWT_VERBATIM,
+    twp_init_string(&panel, 6, 2, COMPILE_ONLY_LEN, TWW_COLS(win) - 21, TWC_VERBATIM,
                    "Compile only:    ",
                    " Options used to compile to object (no link). ",
                    file->lang->compile_only_flag);
-    twp_init_string(&panel, 7, 2, OPTION_LEN, TWW_COLS(win) - 21, TWT_VERBATIM, "Link options:    ",
+    twp_init_string(&panel, 7, 2, OPTION_LEN, TWW_COLS(win) - 21, TWC_VERBATIM, "Link options:    ",
                    " Compiler options that go after the source file name. ",
                    file->lang->link_flags);
-    twp_init_string(&panel, 8, 2, SYNTAX_CHECK_LEN, TWW_COLS(win) - 21, TWT_VERBATIM, "Syntax check:    ",
+    twp_init_string(&panel, 8, 2, SYNTAX_CHECK_LEN, TWW_COLS(win) - 21, TWC_VERBATIM, "Syntax check:    ",
                    " Compiler options to run syntax check only. ",
                    file->lang->syntax_check_flag);
     twp_init_string(&panel, 9, 2, APE_PATH_MAX, TWW_COLS(win) - 21,
-                   TWT_VERBATIM, "Run prefix:      ",
+                   TWC_VERBATIM, "Run prefix:      ",
                    " Command preceding executable name in execute command. ",
                    file->lang->run_prefix);
     twp_init_string(&panel, 10, 2, APE_PATH_MAX, TWW_COLS(win) - 21,
-                   TWT_VERBATIM, "Upload prefix:   ",
+                   TWC_VERBATIM, "Upload prefix:   ",
                    " Command preceding executable name in upload command. ",
                    file->lang->upload_prefix);
-    twp_init_string(&panel, 11, 2, ERR_FORMAT_LEN, TWW_COLS(win) - 21, TWT_VERBATIM, "Error format:    ",
+    twp_init_string(&panel, 11, 2, ERR_FORMAT_LEN, TWW_COLS(win) - 21, TWC_VERBATIM, "Error format:    ",
          " \\fn=filename, \\ln=line #, \\te=message, \\ig=text to ignore. ",
                    file->lang->error_msg_format);
-    twp_init_string(&panel, 12, 2, APE_PATH_MAX, TWW_COLS(win) - 21, TWT_VERBATIM, "Executable name: ",
+    twp_init_string(&panel, 12, 2, APE_PATH_MAX, TWW_COLS(win) - 21, TWC_VERBATIM, "Executable name: ",
          " \\fn = source file name, \\st = source name without extension. ",
                    file->lang->executable_name);
     twp_init_enum(&panel, 13, 2, EXE_SRC_LEN, exe_options, "Compiler output: ",
                  " Where does compiler output go?  Hit <space> to toggle. ",
                  file->lang->executable_spec);
     twp_init_string(&panel, 13, 40, OUTPUT_FLAG_LEN, TWW_COLS(win) - 63,
-                   TWT_VERBATIM, "Compile output flag: ",
+                   TWC_VERBATIM, "Compile output flag: ",
                    " E.g. '-o ', '-O='.  Include trailing space! ",
                    file->lang->compile_output_flag);
     twp_init_enum(&panel, 14, 2, 4, yes_no, "Auto wrap?       ",
@@ -347,7 +347,7 @@ int     read_language_opts(lang_t **head)
     DIR     *dp;
     struct dirent *dir_entry;
     struct stat     st;
-    extern tw_term_t *Terminal;
+    extern twt_term_t *Terminal;
     
     /* For each directory under Languages, read language opts and syntax opts */
     get_language_parent_dir(language_parent_dir,APE_PATH_MAX); 

@@ -42,7 +42,7 @@
 
 
 void 
-load_keymap (tw_term_t *terminal)
+load_keymap (twt_term_t *terminal)
 
 {
     char    *term_type;
@@ -269,7 +269,7 @@ void
 setup_terminal (void)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     
     if ((Terminal = twt_init_term(stdin, stdout, stderr,
                               NULL, TWT_MOUSE_ON)) == NULL)

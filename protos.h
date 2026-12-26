@@ -203,7 +203,7 @@ void get_word_at_cursor(file_t *file, char *word);
 void apropos(char *topic);
 void browse(char *file, opt_t *options);
 /* init.c */
-void load_keymap(tw_term_t *terminal);
+void load_keymap(twt_term_t *terminal);
 int do_args(int argc, char *argv[], file_t files[], opt_t *options);
 int check_makefile(proj_t *project, char *makefile, file_t *file, opt_t *options);
 void check_hostname(void);
@@ -260,7 +260,7 @@ void display_mode(file_t *file);
 void show_cursor_pos(opt_t *options, file_t *file);
 int popup_mesg(char *format, char *buttons[], opt_t *options, ...);
 /* mouse.c */
-int col_to_menu(int col, tw_term_t *term);
+int col_to_menu(int col, twt_term_t *term);
 int button1_press(twt_event_t *event, opt_t *options);
 size_t get_release_line(file_t *file, twt_event_t *event);
 /* options.c */

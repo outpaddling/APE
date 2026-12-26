@@ -35,7 +35,7 @@
 #include "edit.h"
 #include "protos.h"
 
-extern tw_term_t   *Terminal;
+extern twt_term_t   *Terminal;
 
 /*
  * Simple view of error message file

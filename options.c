@@ -43,7 +43,7 @@
 int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,twt_event_t *event)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     int     ch, save=1, start_row = 1,
             max_files = options->max_files,
             old_no_color = MONO_MODE(options);
@@ -260,7 +260,7 @@ int     load_options (char *filename, opt_t *options)
                     config_dir[APE_PATH_MAX + 1],
                     extra_buff[200];
     unsigned char   *cp;
-    boolean         *bp;
+    twc_boolean         *bp;
     unsigned int    *ip,
                     temp_ch;
 
@@ -367,7 +367,7 @@ void    save_options(char *filename, opt_t *options)
                     config_dir[APE_PATH_MAX+1], 
                     *button[2] = OK_BUTTON;
     unsigned char   *cp;
-    boolean         *bp;
+    twc_boolean         *bp;
     unsigned int    *ip;
     
     /* Get pathname for user's options file */
@@ -459,7 +459,7 @@ int     create_lang_options_if_missing(file_t *file, opt_t *options)
 int     debug_options(file_t *file, opt_t *options)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     tw_panel_t panel = TWP_PANEL_INIT;
     tw_win_t  *win;
     int     status;
@@ -470,10 +470,10 @@ int     debug_options(file_t *file, opt_t *options)
     
     win = centered_panel_win(9, 75, options);
 
-    twp_init_string(&panel, 2, 2, APE_PATH_MAX, TWW_COLS(win)-22, TWT_VERBATIM,
+    twp_init_string(&panel, 2, 2, APE_PATH_MAX, TWW_COLS(win)-22, TWC_VERBATIM,
                 "Debugger command:  ",
                 " \\ex = executable name ", file->lang->debugger_cmd);
-    twp_init_string(&panel, 3, 2, BACKTRACE_LEN, TWW_COLS(win)-22, TWT_VERBATIM,
+    twp_init_string(&panel, 3, 2, BACKTRACE_LEN, TWW_COLS(win)-22, TWC_VERBATIM,
                 "Backtrace command: ",
                 " Debugger command that shows function call trace. ",
                 file->lang->debugger_backtrace_cmd);
@@ -518,7 +518,7 @@ void    draw_color_bar(tw_win_t *win, int  line, opt_t   *options)
 int     screen_options(opt_t *options)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     tw_panel_t panel = TWP_PANEL_INIT;
     tw_win_t  *win;
     bord_t  borders;
@@ -586,23 +586,23 @@ int     screen_options(opt_t *options)
                 " Hit <space> to toggle. ",
                 enable_sb );
         
-    twp_init_string(&panel, 5, 4, 4, 4, TWT_VERBATIM, "Top left:     ",
+    twp_init_string(&panel, 5, 4, 4, 4, TWC_VERBATIM, "Top left:     ",
              border_help, borders.top_left);
-    twp_init_string(&panel, 5, 24, 4, 4, TWT_VERBATIM, "Top:          ",
+    twp_init_string(&panel, 5, 24, 4, 4, TWC_VERBATIM, "Top:          ",
              border_help, borders.top);
-    twp_init_string(&panel, 5, 44, 4, 4, TWT_VERBATIM, "Top right:    ",
+    twp_init_string(&panel, 5, 44, 4, 4, TWC_VERBATIM, "Top right:    ",
              border_help, borders.top_right);
-    twp_init_string(&panel, 6, 4, 4, 4, TWT_VERBATIM, "Right:        ",
+    twp_init_string(&panel, 6, 4, 4, 4, TWC_VERBATIM, "Right:        ",
              border_help, borders.right);
-    twp_init_string(&panel, 6, 24, 4, 4, TWT_VERBATIM, "Bottom right: ",
+    twp_init_string(&panel, 6, 24, 4, 4, TWC_VERBATIM, "Bottom right: ",
              border_help, borders.bottom_right);
-    twp_init_string(&panel, 6, 44, 4, 4, TWT_VERBATIM, "Bottom:       ",
+    twp_init_string(&panel, 6, 44, 4, 4, TWC_VERBATIM, "Bottom:       ",
              border_help, borders.bottom);
-    twp_init_string(&panel, 7, 4, 4, 4, TWT_VERBATIM, "Bottom left:  ",
+    twp_init_string(&panel, 7, 4, 4, 4, TWC_VERBATIM, "Bottom left:  ",
              border_help, borders.bottom_left);
-    twp_init_string(&panel, 7, 24, 4, 4, TWT_VERBATIM, "Left:         ",
+    twp_init_string(&panel, 7, 24, 4, 4, TWC_VERBATIM, "Left:         ",
              border_help, borders.left);
-    twp_init_string(&panel, 7, 44, 4, 4, TWT_VERBATIM, "Edit border:  ",
+    twp_init_string(&panel, 7, 44, 4, 4, TWC_VERBATIM, "Edit border:  ",
              border_help, borders.edit_border);
 
     twp_init_uint(&panel,  9, 4, 0, 7, "Menu bar Fg:   ",
@@ -674,7 +674,7 @@ int     screen_options(opt_t *options)
 int     misc_options(opt_t *options)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     tw_panel_t panel = TWP_PANEL_INIT;
     tw_win_t  *win;
     int     status;
@@ -687,7 +687,7 @@ int     misc_options(opt_t *options)
     twp_init_uint(&panel, 2, 2, 1, 1000, "Maximum open files:   ",
                 " Limit on number of files users can edit at once. ",
                 &options->max_files);
-    twp_init_string(&panel, 2, 32, APE_PATH_MAX,TWW_COLS(win)-56, TWT_VERBATIM,
+    twp_init_string(&panel, 2, 32, APE_PATH_MAX,TWW_COLS(win)-56, TWC_VERBATIM,
                 "Command shell:    ",
                 " Shell used to run programs from build and custom menus. ",
                 options->shell);
@@ -697,29 +697,29 @@ int     misc_options(opt_t *options)
     twp_init_enum(&panel, 3, 32, 4, yes_no,
                 "Detect makefiles: ",
                 " Hit <space> to toggle. Looks for makefiles at startup time. ", seek_make );
-    twp_init_string(&panel, 4, 2, APE_PATH_MAX,TWW_COLS(win)-26, TWT_VERBATIM,
+    twp_init_string(&panel, 4, 2, APE_PATH_MAX,TWW_COLS(win)-26, TWC_VERBATIM,
                 "Interactive shell:    ",
                 " Shell used for File menu/Unix shell prompt. ",
                 options->ishell);
-    twp_init_string(&panel, 5, 2, APE_PATH_MAX,TWW_COLS(win)-26, TWT_VERBATIM,
+    twp_init_string(&panel, 5, 2, APE_PATH_MAX,TWW_COLS(win)-26, TWC_VERBATIM,
                 "Include search path:  ",
                 " Extra include directory for \"Search Header files\" and \"View Header\". ",
                 options->include_path);
-    twp_init_string(&panel, 6, 2, APE_PATH_MAX,TWW_COLS(win)-26, TWT_VERBATIM,
+    twp_init_string(&panel, 6, 2, APE_PATH_MAX,TWW_COLS(win)-26, TWC_VERBATIM,
                 "Library search path:  ",
                 " Additional lib directory for \"Search Libraries\". ",
                 options->lib_path);
-    twp_init_string(&panel, 7, 2, TWP_SPEC_LEN,TWW_COLS(win)-26, TWT_VERBATIM,
+    twp_init_string(&panel, 7, 2, TWP_SPEC_LEN,TWW_COLS(win)-26, TWC_VERBATIM,
                 "Default file spec:    ",
                 " File specification for File menu \"List Files\" item. ",
                 options->file_spec);
     twp_init_enum(&panel, 8, 2, 5, html,
                 "Documentation type:   ",
                 " Hit <space> to toggle. ", docs);
-    twp_init_string(&panel, 9, 2, APE_PATH_MAX,TWW_COLS(win)-26, TWT_VERBATIM,
+    twp_init_string(&panel, 9, 2, APE_PATH_MAX,TWW_COLS(win)-26, TWC_VERBATIM,
                 "Browser:              ",
                 " Browser and options to use for HTML docs. ",options->browser);
-    twp_init_string(&panel, 10, 2, APE_PATH_MAX,TWW_COLS(win)-26, TWT_VERBATIM,
+    twp_init_string(&panel, 10, 2, APE_PATH_MAX,TWW_COLS(win)-26, TWC_VERBATIM,
                 "Install prefix:       ",
                 " Location of APE installation. ",
                 options->install_prefix);

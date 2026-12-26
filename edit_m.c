@@ -36,13 +36,13 @@
 #include "protos.h"
 
 
-extern tw_term_t   *Terminal;
+extern twt_term_t   *Terminal;
 
 int 
 edit_menu (file_t files[], int *aw, buff_t *cut_buff, opt_t *options, twt_event_t *event)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     int     ch, start_row = 1;
     tw_win_t  *edit_pop;
     static char *edit_text[] =

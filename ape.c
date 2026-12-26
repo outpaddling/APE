@@ -44,7 +44,7 @@
 
 /* Globals. Ick. */
 tw_win_t  *Bar_win = NULL, *Swin = NULL;
-tw_term_t *Terminal;
+twt_term_t *Terminal;
 
 /**************************************************************************
  * Title:   Ape ( Another Programmers Editor )
@@ -69,7 +69,7 @@ int     main (int argc, char *argv[])
             last_page = 0,      /* last page move for vbar click */
             marked;             /* Area marked in this file */
     buff_len_t   len;
-    boolean restore_bar_help = FALSE;
+    twc_boolean restore_bar_help = FALSE;
 
     twt_event_t event;              /* Keyboard and mouse event */
     char   *key_seq = event.seq,
@@ -223,7 +223,7 @@ int     main (int argc, char *argv[])
             /* Translate mouse events into codes for switch below */
             if ( key == TWT_KEY_MOUSE )
             {
-                switch (event.type)
+                switch (event.category)
                 {
                     /* Check first to override button being held */
                 case TWT_MOTION:

@@ -170,7 +170,7 @@ void
 set_color (file_t *file, int no_color, int fg, int bg)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     
     if ( TWT_COLOR_TERM(Terminal) && !no_color )
     {
@@ -193,7 +193,7 @@ void
 edit_border (file_t *file, opt_t *options)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     int     c, edit_border, top_right, name_len, left_tee, right_tee;
     char    full_path[FULL_PATH_MAX+10+1];
     

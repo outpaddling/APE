@@ -37,7 +37,7 @@ int
 main (void)
 
 {
-    tw_term_t  *term;
+    twt_term_t  *term;
     
     term = twt_init_term(stdin,stdout,stderr,NULL,0);
     twt_raw_mode(term);
@@ -56,7 +56,7 @@ main (void)
 
 
 void 
-show_chars (tw_term_t *term, charmode_t mode)
+show_chars (twt_term_t *term, charmode_t mode)
 
 {
     unsigned int     c,i;
@@ -107,7 +107,7 @@ show_chars (tw_term_t *term, charmode_t mode)
 
 
 void 
-pause (tw_term_t *term, int mode)
+pause (twt_term_t *term, int mode)
 
 {
     int     ch;

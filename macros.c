@@ -62,7 +62,7 @@ int     macro_get_key(file_t *file,opt_t *options,twt_event_t *event,
                     char selected_text[],int line,int col)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     extern tw_win_t    *Swin;
     
     int     ch, start_row = 1, count;
@@ -180,7 +180,7 @@ int     macro_new_item(file_t files[],
     
     /* do like custom menu, looping until valid action key or quit */
     /* Get macro name with action key */
-    twp_init_string(&panel,2,6,TWW_MENU_TEXT_LEN,TWW_MENU_TEXT_LEN,TWT_VERBATIM,"Menu text:   ",
+    twp_init_string(&panel,2,6,TWW_MENU_TEXT_LEN,TWW_MENU_TEXT_LEN,TWC_VERBATIM,"Menu text:   ",
         "Place a '.' before the character that invokes the macro",
         menu_text);
     twp_init_enum(&panel,3,6,4,yes_no,"Auto indent? ",
@@ -787,7 +787,7 @@ int     macro_new_submenu(file_t files[],
     int     done, status;
     tw_win_t   *win;
     tw_panel_t panel = TWP_PANEL_INIT;
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     
     strlcpy(menu_text,default_text,TWW_MENU_TEXT_LEN+1);
 
@@ -796,7 +796,7 @@ int     macro_new_submenu(file_t files[],
             return 0;
     /* do like custom menu, looping until valid action key or quit */
     /* Get macro name with action key */
-    twp_init_string(&panel,2,6,TWW_MENU_TEXT_LEN,TWW_MENU_TEXT_LEN,TWT_VERBATIM,"Menu text:   ",
+    twp_init_string(&panel,2,6,TWW_MENU_TEXT_LEN,TWW_MENU_TEXT_LEN,TWC_VERBATIM,"Menu text:   ",
         "Place a '.' before the character that invokes the macro",
         menu_text);
     win = centered_panel_win(8, 65, options);

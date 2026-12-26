@@ -44,7 +44,7 @@ int     custom_menu(file_t files[],
 		    twt_event_t *event)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     extern tw_win_t    *Swin;
     static int ch, item_count;
     int     c, ch2, start_row = 1, skip;
@@ -173,7 +173,7 @@ int     run_unix(file_t files[], int aw, opt_t *options)
     int     status;
     
     status = panel_get_string(files + aw, options, APE_CMD_MAX, "Command? ", "",
-	TWT_VERBATIM, cmd);
+	TWC_VERBATIM, cmd);
 
     if ( (cmd[0] != '\0') && (status != TWW_INPUT_CANCEL) )
     {
@@ -263,7 +263,7 @@ int     edit_item(cust_t menu_items[],
 	int new_item)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     tw_win_t  *win;
     tw_panel_t panel = TWP_PANEL_INIT;
     static char *execution_modes[] = {"Foreground", "Background", NULL}, *echo_options[] = {"Yes", "No", NULL}, echo[YES_NO_LEN + 1];
@@ -277,13 +277,13 @@ int     edit_item(cust_t menu_items[],
     else
 	strlcpy(echo, "No", YES_NO_LEN);
 
-    twp_init_string(&panel, 2, 2, TWW_MENU_TEXT_LEN, TWW_COLS(win)-24, TWT_VERBATIM, "Menu text?         ",
+    twp_init_string(&panel, 2, 2, TWW_MENU_TEXT_LEN, TWW_COLS(win)-24, TWC_VERBATIM, "Menu text?         ",
 		"Place a '.' before the character which selects the option.",
 		item->text);
-    twp_init_string(&panel, 3, 2, APE_PATH_MAX, TWW_COLS(win)-24, TWT_VERBATIM, "Working directory? ",
+    twp_init_string(&panel, 3, 2, APE_PATH_MAX, TWW_COLS(win)-24, TWC_VERBATIM, "Working directory? ",
 	 "A \"cd\" to this directory will occur before running the command.",
 		item->directory);
-    twp_init_string(&panel, 4, 2, APE_CMD_MAX, TWW_COLS(win)-24, TWT_VERBATIM, "Command or script? ",
+    twp_init_string(&panel, 4, 2, APE_CMD_MAX, TWW_COLS(win)-24, TWC_VERBATIM, "Command or script? ",
 		"\\fn = current file, \\st = \\fn without extension, \\in = key input.", item->command);
     twp_init_enum(&panel, 5, 2, MIN(OPTION_LEN, TWW_COLS(win)-24), execution_modes, "Execution mode?    ",
 	      "Hit <space> to toggle value.", item->run_mode);
@@ -507,7 +507,7 @@ void    expand_command(char *source_file, char *executable,
 		command += 3;
 		*temp = *input = '\0';
 		stat_mesg(expanded);
-		tww_get_string(Swin, input, APE_PATH_MAX, TWP_ST_LEN-TWW_CUR_COL(Swin)-2, TWT_VERBATIM, NULL);
+		tww_get_string(Swin, input, APE_PATH_MAX, TWP_ST_LEN-TWW_CUR_COL(Swin)-2, TWC_VERBATIM, NULL);
 		for (p = input; *p != '\0';)
 		    *temp++ = *p++;
 	    }

@@ -47,7 +47,7 @@ win_resize (void)
 
 {
     extern tw_win_t    *Swin, *Bar_win;
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     static volatile int  too_small = 0;
     int             c, min_lines=24, min_cols=80;
     static char     msg[]="APE: Resize your terminal to at least %d x %d...";

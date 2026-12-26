@@ -49,7 +49,7 @@ int
 build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t *errfile, buff_t *cut_buff, twt_event_t *event)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     int     ch, start_row = 1, c, status = 0;
     tw_win_t *build_pop;
     struct stat mkst;
@@ -142,7 +142,7 @@ build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t 
                 set_makefile(project, "makefile", files+*af_ptr, options);
             else
                 panel_get_string(files+*af_ptr, options, APE_CMD_MAX,
-                    "Command? ", "", TWT_VERBATIM, files[*af_ptr].run_cmd);
+                    "Command? ", "", TWC_VERBATIM, files[*af_ptr].run_cmd);
             break;
         case 'm':
             if ( stat("makefile", &mkst) == 0 )
@@ -374,7 +374,7 @@ int
 run_prog (file_t files[], int af, proj_t *project, err_t *errfile, opt_t *options, int flags)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     char    run_cmd[APE_CMD_MAX + 6] = "",
             upload_cmd[APE_CMD_MAX + 6] = "";
     int     run_status,
@@ -763,27 +763,27 @@ void    set_makefile(proj_t *project, char *makefile, file_t *file,
     if ( *project->makefile == '\0' )
         init_makefile(project, makefile, file, options);
         
-    twp_init_string(&panel, 2, 2, APE_CMD_MAX, 40, TWT_VERBATIM,
+    twp_init_string(&panel, 2, 2, APE_CMD_MAX, 40, TWC_VERBATIM,
         "Make command:    ",
             " Name of make command (make, gmake, etc.) ", project->make_cmd);
-    twp_init_string(&panel, 3, 2, APE_PATH_MAX, 40, TWT_VERBATIM,
+    twp_init_string(&panel, 3, 2, APE_PATH_MAX, 40, TWC_VERBATIM,
         "Makefile:        ",
             " Enter name of makefile in the current directory. ", project->makefile);
-    twp_init_string(&panel, 4, 2, APE_PATH_MAX, 40, TWT_VERBATIM,
+    twp_init_string(&panel, 4, 2, APE_PATH_MAX, 40, TWC_VERBATIM,
         "Executable:      ",
             " Name of executable produced by makefile. ", project->executable);
-    twp_init_string(&panel, 5, 2, APE_PATH_MAX, 40, TWT_VERBATIM,
+    twp_init_string(&panel, 5, 2, APE_PATH_MAX, 40, TWC_VERBATIM,
         "Directory:       ",
             " Directory where makefile is located. ", project->make_directory);
-    twp_init_string(&panel, 6, 2, OPTION_LEN, 40, TWT_VERBATIM,
+    twp_init_string(&panel, 6, 2, OPTION_LEN, 40, TWC_VERBATIM,
         "Make Arguments:  ",
             " Additional command line arguments to make command.",
             project->make_args);
-    twp_init_string(&panel, 7, 2, APE_CMD_MAX, 40, TWT_VERBATIM,
+    twp_init_string(&panel, 7, 2, APE_CMD_MAX, 40, TWC_VERBATIM,
         "Run prefix:      ",
             " Prefixed to executable when running program. ",
             project->run_prefix);
-    twp_init_string(&panel, 8, 2, OPTION_LEN, 40, TWT_VERBATIM,
+    twp_init_string(&panel, 8, 2, OPTION_LEN, 40, TWC_VERBATIM,
         "Run Arguments:   ",
             " Command line arguments to executable.",
             project->run_args);

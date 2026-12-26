@@ -41,7 +41,7 @@
 #include "edit.h"
 #include "protos.h"
 
-extern tw_term_t   *Terminal;
+extern twt_term_t   *Terminal;
 
 /*************************************************
  * Display file pop-down menu and get a selection
@@ -51,7 +51,7 @@ int
 file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, twt_event_t *event)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     //extern tw_win_t    *File_list;
     //char    path_name[APE_PATH_MAX + 1] = "";
     int     ch, af, cancel, start_row = 1;
@@ -171,7 +171,7 @@ int     load_new_file(int ch, file_t files[], opt_t *options, unsigned int flags
 
 {
     extern tw_win_t    *File_list;
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     char    path_name[APE_PATH_MAX + 1] = "", *pn, *button[2] = OK_BUTTON,
             *message = "Sorry, can't open any more files.";
     int     af;
@@ -221,7 +221,7 @@ save_as (file_t files[], int af, opt_t *options)
 
     /* Get new filename */
     panel_get_string(files + af, options, APE_PATH_MAX, "Save as? ", "",
-        TWT_VERBATIM, temp);
+        TWC_VERBATIM, temp);
     if (*temp == '\0')
     {
         stat_mesg("File not saved.");
@@ -315,7 +315,7 @@ void    view_header(file_t *file, opt_t *options)
             *x11_include = X11_INCLUDE;
 
     panel_get_string(file, options, APE_PATH_MAX, "Header? ", "",
-        TWT_VERBATIM, path_name);
+        TWC_VERBATIM, path_name);
     
     sprintw(2, 50, "path_name = %s", path_name);
     if ( *path_name == '\0' )
@@ -413,7 +413,7 @@ int     prompt_tabs(file_t *file, opt_t *options)
     char    *buttons[] = YES_NO_ASK_BUTTONS,
             msg[TABS_WARNING_MAX + 1],
             name[TABS_FILENAME_MAX + 1];
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     
     if ( options->prompt_tabs )
     {
@@ -514,7 +514,7 @@ int     open_file(file_t files[], char *path_name, opt_t *options, unsigned int 
         // tunset_tty(Terminal,C_LFLAG,ECHO);
         *key = '\0';
         panel_get_string(files+af, options, MCRYPT_KEY_LEN,
-                            "Key? ", "", TWT_SECURE, key);
+                            "Key? ", "", TWC_SECURE, key);
         snprintf(cmd, APE_CMD_MAX, "mcrypt --flush -q -F -d -k %s < %s",
             key, files[af].source);
         fp = popen(cmd, "r");
@@ -617,7 +617,7 @@ void
 create_edit_win (file_t *file, opt_t *options)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     
     /* Create edit window */
     file->window = tww_new_win(Terminal, TWT_LINES(Terminal) - 2, TWT_COLS(Terminal),
@@ -641,7 +641,7 @@ void
 set_colors (file_t *file, opt_t *options)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     
     if (TWT_COLOR_TERM(Terminal) && !MONO_MODE(options))
     {
@@ -724,7 +724,7 @@ void    close_file(file_t files[],int af,opt_t *options,int prompt)
 int     load_file(file_t *file, FILE *fp, opt_t *options)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     int     len, line = 0, nbytes = 0;
     struct stat st;
     char    temp[MAX_LINE_LEN + 1];
@@ -939,9 +939,9 @@ int     save_file(file_t *file, opt_t   *options)
             twp_init_enum(&panel, 2, 3, MCRYPT_ALGO_LEN, encryption_algorithms,
                         "Algorithm?  ",
                         " mcrypt -a algorithm?  Hit <space> to toggle. ",algo);
-            twp_init_string(&panel, 3, 3, MCRYPT_KEY_LEN, 40, TWT_SECURE,
+            twp_init_string(&panel, 3, 3, MCRYPT_KEY_LEN, 40, TWC_SECURE,
                         "Key?        "," Encryption Key ", key);
-            twp_init_string(&panel, 4, 3, MCRYPT_KEY_LEN, 40, TWT_SECURE,
+            twp_init_string(&panel, 4, 3, MCRYPT_KEY_LEN, 40, TWC_SECURE,
                         "Verify Key: "," Encryption Key ", key2);
             status = twp_input_panel(win, &panel, TWW_LINES(win) - 3);
             match = (strcmp(key, key2) == 0);

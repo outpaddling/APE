@@ -44,7 +44,7 @@ void
 kamakaze (void)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     
     twt_set_modes(Terminal, TWC_MODE_NORMAL);
     twt_set_foreground(Terminal, TWC_WHITE);

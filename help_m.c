@@ -40,7 +40,7 @@
 int     help_menu(file_t *file, opt_t *options, twt_event_t *event)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     int     ch, start_row = 1;
     tw_win_t *help_pop;
     static char cmd[APE_CMD_MAX + 1] = "",
@@ -81,12 +81,12 @@ int     help_menu(file_t *file, opt_t *options, twt_event_t *event)
             break;
         case 'u':
             panel_get_string(file, options, APE_CMD_MAX, 
-                            "Command or function? ", "", TWT_VERBATIM, cmd);
+                            "Command or function? ", "", TWC_VERBATIM, cmd);
             man(cmd, NULL);
             break;
         case 's':
             panel_get_string(file, options, APE_CMD_MAX, 
-                            "Topic? ", "", TWT_VERBATIM, topic);
+                            "Topic? ", "", TWC_VERBATIM, topic);
             apropos(topic);
             break;
         case 'b':

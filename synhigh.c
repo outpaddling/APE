@@ -50,7 +50,7 @@ void
 synhigh_tag_which_lines (file_t *file, size_t first_guess, size_t last_guess, size_t *first_line, size_t *last_line)
 
 {
-    //extern tw_term_t   *Terminal;
+    //extern twt_term_t   *Terminal;
     //sprintw(2, 50, "total_lines = %d fg = %d lg = %d",
     //    file->total_lines, first_guess, last_guess);
     //twt_getc(Terminal);
@@ -171,7 +171,7 @@ synhigh_check_pattern_color (file_t *file, size_t line, char *ptr, char **end_pa
         if ( (ptr == file->line[line].buff) &&
              ((pattern_num = file->line[line].start_pattern) >= 0) )
         {
-            //extern tw_term_t *Terminal;
+            //extern twt_term_t *Terminal;
             *in_pattern = TRUE;
             //sprintw(2, 50, "pattern_num = %d line = %d %p %d", pattern_num, line,
             //    file->line[line].buff, file->line[line].length);
@@ -245,7 +245,7 @@ void
 synhigh_set_pattern_color (file_t *file, opt_t *options, pattern_t *pattern)
 
 {
-    extern tw_term_t *Terminal;
+    extern twt_term_t *Terminal;
     static int  alternate[8] = {4,5,3,2,6,1,4,3};
 
     if (TWT_COLOR_TERM (Terminal) && !MONO_MODE(options))
@@ -499,7 +499,7 @@ int
 synhigh_options (file_t *file, opt_t *options, buff_t *cut_buff)
 
 {
-    extern tw_term_t *Terminal;
+    extern twt_term_t *Terminal;
     tw_panel_t panel = TWP_PANEL_INIT;
     tw_win_t  *win;
     int     status, c, line, save, max_colors = TWT_MAX_COLORS (Terminal),
@@ -540,7 +540,7 @@ synhigh_options (file_t *file, opt_t *options, buff_t *cut_buff)
         twp_init_int (&panel, line, 16, 0, 255, "Modes: ",
                   " Modes may be combined by adding mode values. ", &modes[c]);
         twp_init_string (&panel, line, 27, MAX_RE, TWW_COLS (win) - 38,
-                     TWT_VERBATIM, "Pattern: ",
+                     TWC_VERBATIM, "Pattern: ",
                      " Regular expression identifying token. ", str[c]);
     }
     

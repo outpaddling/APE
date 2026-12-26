@@ -37,7 +37,7 @@ int     argc;
 char    *argv[];
 
 {
-    tw_term_t  *term;
+    twt_term_t  *term;
     
     term = twt_init_term(stdin,stdout,stderr,NULL,0);
     switch(argc)

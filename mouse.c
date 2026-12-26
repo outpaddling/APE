@@ -30,7 +30,7 @@
 #include "protos.h"
 
 
-int     col_to_menu(int col, tw_term_t *term)
+int     col_to_menu(int col, twt_term_t *term)
 
 {
     if ( col >= TWT_COLS(term)-11 )
@@ -54,7 +54,7 @@ int
 button1_press (twt_event_t *event, opt_t *options)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     int     line = event->mouse_line,
 	    col = event->mouse_col;
     

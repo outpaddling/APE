@@ -241,7 +241,7 @@ init_options (opt_t *options)
     synhigh_add_pattern (patterns, "\".*[\"$]|'.*['$]", TWC_CYAN, TEXT_BG, TWC_MODE_BOLD);
     synhigh_add_pattern (patterns, "import|native|package|break|continue|if|else|switch|while|for|do|true|false|null|this|super|new|instanceof|return|default",
                  TWC_GREEN, TEXT_BG, TWC_MODE_BOLD);
-    synhigh_add_pattern (patterns, "boolean|char|byte|short|int|long|float|double|void|static|class|synchronized|transient|volatile|final|throws|extends|implements|interface|public|protected|private|abstract",
+    synhigh_add_pattern (patterns, "twc_boolean|char|byte|short|int|long|float|double|void|static|class|synchronized|transient|volatile|final|throws|extends|implements|interface|public|protected|private|abstract",
                  TWC_RED, TEXT_BG, TWC_MODE_DIM);
 
     /* bc */
@@ -264,7 +264,7 @@ init_options (opt_t *options)
     synhigh_add_pattern (patterns, "'.*['$]|\".*[\"$]", TWC_CYAN, TEXT_BG, TWC_MODE_DIM);
     synhigh_add_pattern (patterns, "{.*}", TWC_YELLOW, TEXT_BG, TWC_MODE_BRIGHT);
     synhigh_add_pattern (patterns, "program|label|const|type|var|procedure|function|forward|begin|end|if|then|else|case|of|while|for|to|downto|with|do|repeat|until", TWC_GREEN, TEXT_BG, TWC_MODE_BRIGHT);
-    synhigh_add_pattern (patterns, "integer|real|boolean|string|set|array|record|file|packed", TWC_RED, TEXT_BG, TWC_MODE_DIM);
+    synhigh_add_pattern (patterns, "integer|real|twc_boolean|string|set|array|record|file|packed", TWC_RED, TEXT_BG, TWC_MODE_DIM);
     synhigh_add_pattern (patterns, "writeln|write|readln|read|rewrite|reset|put|get|page|new|dispose|pack|unpack|eoln|eof|abs|sqrt|sqr|sin|cos|arctan|ln|exp|trunc|round|ord|chr|succ|pred|odd", TWC_MAGENTA, TEXT_BG, TWC_MODE_DIM);
 
     /* Assembly */

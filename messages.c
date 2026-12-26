@@ -147,7 +147,7 @@ show_cursor_pos (opt_t *options, file_t *file)
 int     popup_mesg(char *format,char *buttons[],opt_t *options,...)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     char    *msg2[20], temp[1024];
     size_t  c;
     int     status;

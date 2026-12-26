@@ -45,7 +45,7 @@ void
 begin_full_screen (void)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
 
     Shelled_out = TRUE;
     
@@ -85,7 +85,7 @@ void
 end_full_screen (int pause)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     extern tw_win_t    *Swin, *Bar_win;
     twt_event_t event;
     

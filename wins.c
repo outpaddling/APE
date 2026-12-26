@@ -34,7 +34,7 @@
 #include "edit.h"
 #include "protos.h"
 
-extern tw_term_t  *Terminal;
+extern twt_term_t  *Terminal;
 
 /***************************************************************
  * Print a message in the Swin window, blanking out a specified
@@ -94,7 +94,7 @@ global_wins (opt_t *options)
 
 {
     extern tw_win_t    *Swin, *Bar_win;
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
 
     /* Set up menu bar on top of screen */
     Bar_win = tww_new_win(Terminal, 1, TWT_COLS(Terminal), 0, 0,
@@ -143,7 +143,7 @@ draw_menu_bar (opt_t *options)
 void    draw_status_bar(opt_t *options)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     extern tw_win_t    *Swin;
 
     if ( TWT_COLOR_TERM(Terminal) && !MONO_MODE(options) )
@@ -167,7 +167,7 @@ tw_win_t    *panel_win(int rows, int cols,
 		    int start_row, int start_col, opt_t *options)
 
 {
-    extern tw_term_t   *Terminal;
+    extern twt_term_t   *Terminal;
     tw_win_t   *win;
     
     win = tww_new_win(Terminal, rows, cols,
