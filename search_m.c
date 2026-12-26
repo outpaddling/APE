@@ -43,7 +43,7 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, twt_e
 
 {
     extern twt_term_t   *Terminal;
-    tw_win_t  *search_pop;
+    tww_win_t  *search_pop;
     int     ch = 'f', start_row = 1;
     static char search_direction[] = ".Direction: Forward ", case_sensitive[] = ".Case sensitive: No ", *search_text[] = {
         ".Find (Esc-/)",
@@ -149,7 +149,7 @@ search_menu (file_t *file, char *string, opt_t *options, buff_t *cut_buff, twt_e
 
 
 void 
-display_case_sens (tw_win_t *search_pop, opt_t *options)
+display_case_sens (tww_win_t *search_pop, opt_t *options)
 
 {
     twi_move_to(&search_pop->image, CSENS + 1, 2);
@@ -168,7 +168,7 @@ display_case_sens (tw_win_t *search_pop, opt_t *options)
  */
 
 void 
-display_search_direction (tw_win_t *search_pop, opt_t *options)
+display_search_direction (tww_win_t *search_pop, opt_t *options)
 
 {
     twi_move_to(&search_pop->image, DIREC + 1, 2);
@@ -229,8 +229,8 @@ replace_string (file_t *file, char *string, opt_t *options, buff_t *cut_buff, in
 
 {
     extern twt_term_t   *Terminal;
-    tw_win_t  *win = NULL, *resp_win = NULL;
-    tw_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t  *win = NULL, *resp_win = NULL;
+    twp_panel_t panel = TWP_PANEL_INIT;
     int     response, c, old_len, new_len, x, y, start_col,
             save, status = 0, cap, choice, len, bytes;
     static char replace_str[4][SEARCH_STR_LEN + 1] = {"","","",""},
@@ -618,7 +618,7 @@ void    search_libs(file_t *file, opt_t *options)
 
 
 void 
-set_popup_color (tw_win_t *win, opt_t *options)
+set_popup_color (tww_win_t *win, opt_t *options)
 
 {
     if (TWT_COLOR_TERM(win->terminal) && !MONO_MODE(options))

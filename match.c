@@ -118,7 +118,7 @@ void    set_group_standout(file_t *file,opt_t *options)
 
 {
     int     mode;
-    tw_win_t   *win = file->text;
+    tww_win_t   *win = file->text;
     
     /* Leave this in place in case NCV problems show up in the future */
     if ( TWT_COLOR_TERM(win->terminal) && !MONO_MODE(options) &&

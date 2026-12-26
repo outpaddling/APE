@@ -79,8 +79,8 @@ language_options (file_t *file, opt_t *options)
     int     options_ok,
             status;
     size_t  len;
-    tw_panel_t panel = TWP_PANEL_INIT;
-    tw_win_t  *win;
+    twp_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t  *win;
     lang_t  old_opt;
     char   *exe_options[5] = {"", "Command Line Flag", "Standard Output", "Fixed", NULL},
            *yes_no[3] = YES_NO_ENUM, auto_wrap[4], *p;

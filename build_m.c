@@ -51,7 +51,7 @@ build_menu (file_t files[], int *af_ptr, proj_t *project, opt_t *options, err_t 
 {
     extern twt_term_t   *Terminal;
     int     ch, start_row = 1, c, status = 0;
-    tw_win_t *build_pop;
+    tww_win_t *build_pop;
     struct stat mkst;
     static char *build_text[20];
 
@@ -753,8 +753,8 @@ void    set_makefile(proj_t *project, char *makefile, file_t *file,
                     opt_t *options)
 
 {
-    tw_win_t   *win;
-    tw_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t   *win;
+    twp_panel_t panel = TWP_PANEL_INIT;
     int     nogood, status;
     char    *ok_button[2] = OK_BUTTON;
     

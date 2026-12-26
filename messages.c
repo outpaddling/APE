@@ -43,7 +43,7 @@ void
 invalid_key (int key, char key_seq[])
 
 {
-    extern tw_win_t    *Swin;
+    extern tww_win_t    *Swin;
     
     sprintw(2, TWP_ST_LEN, "Invalid key sequence: %d: ", key);
     print_seq(Swin, key_seq);
@@ -55,7 +55,7 @@ invalid_key (int key, char key_seq[])
  */
  
 void 
-print_seq (tw_win_t *win, char *key_seq)
+print_seq (tww_win_t *win, char *key_seq)
 
 {
     char   *p;
@@ -102,7 +102,7 @@ void
 display_mode (file_t *file)
 
 {
-    extern tw_win_t    *Swin;
+    extern tww_win_t    *Swin;
     
     if (file->insert)
 	sprintw(TWW_COLS(Swin) - 22, 9, "<insert>");
@@ -115,7 +115,7 @@ void
 show_cursor_pos (opt_t *options, file_t *file)
 
 {
-    extern tw_win_t    *Swin;
+    extern tww_win_t    *Swin;
     static int  oldline = -1, len, old_len=0;
     char    num_str[20];
     

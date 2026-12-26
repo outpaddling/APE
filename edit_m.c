@@ -44,7 +44,7 @@ edit_menu (file_t files[], int *aw, buff_t *cut_buff, opt_t *options, twt_event_
 {
     extern twt_term_t   *Terminal;
     int     ch, start_row = 1;
-    tw_win_t  *edit_pop;
+    tww_win_t  *edit_pop;
     static char *edit_text[] =
     {
 	".Begin area (Ctrl+c or F4)",

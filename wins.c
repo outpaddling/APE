@@ -44,7 +44,7 @@ extern twt_term_t  *Terminal;
 void    sprintw(int start_col, int field_len, char *format,...)
 
 {
-    extern tw_win_t    *Swin;
+    extern tww_win_t    *Swin;
     int     c, len;
     char    string[1024] = "";
     va_list arg_ptr;
@@ -93,7 +93,7 @@ void
 global_wins (opt_t *options)
 
 {
-    extern tw_win_t    *Swin, *Bar_win;
+    extern tww_win_t    *Swin, *Bar_win;
     extern twt_term_t   *Terminal;
 
     /* Set up menu bar on top of screen */
@@ -113,7 +113,7 @@ draw_menu_bar (opt_t *options)
 
 {
     char    menu_bar[256];
-    extern tw_win_t    *Bar_win;
+    extern tww_win_t    *Bar_win;
     
     twi_clear_image(&Bar_win->image);
     snprintf(menu_bar, 256, "  .File  .Edit  .Search  .Build  .Options  .Custom  %*s  .Help       ",
@@ -144,7 +144,7 @@ void    draw_status_bar(opt_t *options)
 
 {
     extern twt_term_t   *Terminal;
-    extern tw_win_t    *Swin;
+    extern tww_win_t    *Swin;
 
     if ( TWT_COLOR_TERM(Terminal) && !MONO_MODE(options) )
     {
@@ -163,12 +163,12 @@ void    draw_status_bar(opt_t *options)
 }
 
 
-tw_win_t    *panel_win(int rows, int cols,
+tww_win_t    *panel_win(int rows, int cols,
 		    int start_row, int start_col, opt_t *options)
 
 {
     extern twt_term_t   *Terminal;
-    tw_win_t   *win;
+    tww_win_t   *win;
     
     win = tww_new_win(Terminal, rows, cols,
 	    start_row, start_col,
@@ -182,7 +182,7 @@ tw_win_t    *panel_win(int rows, int cols,
 }
 
 
-tw_win_t   *centered_panel_win(int rows, int cols, opt_t *options)
+tww_win_t   *centered_panel_win(int rows, int cols, opt_t *options)
 
 {
     return panel_win(rows, cols, TWW_CENTER_WIN, TWW_CENTER_WIN, options);
@@ -195,8 +195,8 @@ int     panel_get_string(file_t *file, opt_t *options,
 
 {
     int     status;
-    tw_win_t   *win = NULL;
-    tw_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t   *win = NULL;
+    twp_panel_t panel = TWP_PANEL_INIT;
 
     /* Set up input window */
     win = centered_panel_win(7, 65, options);

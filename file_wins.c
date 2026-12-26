@@ -46,7 +46,7 @@ void
 update_win (file_t *file, opt_t *options, buff_t *cut_buff)
 
 {
-    tw_win_t   *text = file->text;
+    tww_win_t   *text = file->text;
     int     line, l;
 
     /* Redraw - check for marked area and highlight if necessary */
@@ -76,7 +76,7 @@ update_line (file_t *file, opt_t *options, buff_t *cut_buff, size_t line, int st
 	    area=0;
     int     in_pattern = FALSE;
     char    *p, *endp;
-    tw_win_t   *text = file->text;
+    tww_win_t   *text = file->text;
     char    *end_pattern = NULL;
     size_t  line1,line2;
     buff_len_t   col1,col2;
@@ -511,7 +511,7 @@ void
 merge_file (file_t *file, char *path_name, opt_t *options, buff_t *cut_buff)
 
 {
-    extern tw_win_t    *Swin;
+    extern tww_win_t    *Swin;
     int     len, l, curline;
     FILE   *fp;
     char    temp[MAX_LINE_LEN + 1] = "";
@@ -576,7 +576,7 @@ more_lines (file_t *file)
 }
 
 
-int     ape_putc(tw_win_t *text,int ch)
+int     ape_putc(tww_win_t *text,int ch)
 
 {
     switch(ch)

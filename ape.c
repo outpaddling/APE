@@ -43,7 +43,7 @@
 #include "protos.h"
 
 /* Globals. Ick. */
-tw_win_t  *Bar_win = NULL, *Swin = NULL;
+tww_win_t  *Bar_win = NULL, *Swin = NULL;
 twt_term_t *Terminal;
 
 /**************************************************************************

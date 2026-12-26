@@ -42,7 +42,7 @@ int     help_menu(file_t *file, opt_t *options, twt_event_t *event)
 {
     extern twt_term_t   *Terminal;
     int     ch, start_row = 1;
-    tw_win_t *help_pop;
+    tww_win_t *help_pop;
     static char cmd[APE_CMD_MAX + 1] = "",
                 topic[APE_CMD_MAX + 1];
     static char *help_text[] = {

@@ -86,7 +86,7 @@ end_full_screen (int pause)
 
 {
     extern twt_term_t   *Terminal;
-    extern tw_win_t    *Swin, *Bar_win;
+    extern tww_win_t    *Swin, *Bar_win;
     twt_event_t event;
     
     /* Restore xterm mouse */

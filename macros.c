@@ -63,11 +63,11 @@ int     macro_get_key(file_t *file,opt_t *options,twt_event_t *event,
 
 {
     extern twt_term_t   *Terminal;
-    extern tw_win_t    *Swin;
+    extern tww_win_t    *Swin;
     
     int     ch, start_row = 1, count;
     char    *menu_text[MACRO_MAX_MENU_ITEMS+2], *ok_button[2] = OK_BUTTON;
-    tw_win_t   *macro_menu;
+    tww_win_t   *macro_menu;
     
     if ( (count = read_macros(file,menu_text)) == -1 )
     {
@@ -144,8 +144,8 @@ int     macro_new_item(file_t files[],
     int     ch, done, flags, status;
     size_t  save_line, save_col, save_topline;
     char    *save_curchar;
-    tw_win_t   *win;
-    tw_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t   *win;
+    twp_panel_t panel = TWP_PANEL_INIT;
     
     strlcpy(menu_text,default_text,TWW_MENU_TEXT_LEN+1);
 
@@ -785,8 +785,8 @@ int     macro_new_submenu(file_t files[],
     struct stat st;
     FILE    *fp;
     int     done, status;
-    tw_win_t   *win;
-    tw_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t   *win;
+    twp_panel_t panel = TWP_PANEL_INIT;
     extern twt_term_t   *Terminal;
     
     strlcpy(menu_text,default_text,TWW_MENU_TEXT_LEN+1);

@@ -47,7 +47,7 @@ int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,twt_
     int     ch, save=1, start_row = 1,
             max_files = options->max_files,
             old_no_color = MONO_MODE(options);
-    tw_win_t  *options_pop;
+    tww_win_t  *options_pop;
     opt_t   old_options;
     lang_t   old_lang;
     char    /* *buttons[3] = YES_NO_BUTTONS, */
@@ -205,7 +205,7 @@ int     options_menu(file_t file[], int af, opt_t *options,buff_t *cut_buff,twt_
 void    redraw_globals(opt_t *options, int old_no_color)
 
 {
-    extern tw_win_t   *Swin, *Bar_win;
+    extern tww_win_t   *Swin, *Bar_win;
     
     /* Check for changes to color options */
     if ( MONO_MODE(options) != old_no_color )
@@ -253,7 +253,7 @@ void    redraw_screen(opt_t *options, file_t *file, buff_t *cut_buff)
 int     load_options (char *filename, opt_t *options)
 
 {
-    extern          tw_win_t *Swin;
+    extern          tww_win_t *Swin;
     FILE            *fp;
     int             extra;
     char            pathname[FULL_PATH_MAX + 2], 
@@ -460,8 +460,8 @@ int     debug_options(file_t *file, opt_t *options)
 
 {
     extern twt_term_t   *Terminal;
-    tw_panel_t panel = TWP_PANEL_INIT;
-    tw_win_t  *win;
+    twp_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t  *win;
     int     status;
 
     /* Check for options and create if desired */
@@ -483,7 +483,7 @@ int     debug_options(file_t *file, opt_t *options)
 }
 
 
-void    draw_color_bar(tw_win_t *win, int  line, opt_t   *options)
+void    draw_color_bar(tww_win_t *win, int  line, opt_t   *options)
 
 {
     int     c, save_fg = TWW_CUR_FOREGROUND(win),
@@ -519,8 +519,8 @@ int     screen_options(opt_t *options)
 
 {
     extern twt_term_t   *Terminal;
-    tw_panel_t panel = TWP_PANEL_INIT;
-    tw_win_t  *win;
+    twp_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t  *win;
     bord_t  borders;
     int     status;
     char    *yes_no[3] = YES_NO_ENUM,
@@ -675,8 +675,8 @@ int     misc_options(opt_t *options)
 
 {
     extern twt_term_t   *Terminal;
-    tw_panel_t panel = TWP_PANEL_INIT;
-    tw_win_t  *win;
+    twp_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t  *win;
     int     status;
     char    *yes_no[] = YES_NO_ENUM,
             *html[] = {"man","HTML",NULL},

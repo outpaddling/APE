@@ -171,7 +171,7 @@ int get_free_win(file_t file[], char *dir_name, char *file_name, opt_t *options)
 int open_in_aw(file_t files[], char *filename, char *dirname, opt_t *options);
 void merge_file(file_t *file, char *path_name, opt_t *options, buff_t *cut_buff);
 int more_lines(file_t *file);
-int ape_putc(tw_win_t *text, int ch);
+int ape_putc(tww_win_t *text, int ch);
 /* files.c */
 int file_menu(file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, twt_event_t *event);
 int load_new_file(int ch, file_t files[], opt_t *options, unsigned int flags);
@@ -255,7 +255,7 @@ void unmatch_group(file_t *file, opt_t *options, buff_t *cut_buff);
 void highlight_char(file_t *file, char *p, size_t line, opt_t *options, buff_t *cut_buff);
 /* messages.c */
 void invalid_key(int key, char key_seq[]);
-void print_seq(tw_win_t *win, char *key_seq);
+void print_seq(tww_win_t *win, char *key_seq);
 void display_mode(file_t *file);
 void show_cursor_pos(opt_t *options, file_t *file);
 int popup_mesg(char *format, char *buttons[], opt_t *options, ...);
@@ -271,7 +271,7 @@ int load_options(char *filename, opt_t *options);
 void save_options(char *filename, opt_t *options);
 int create_lang_options_if_missing(file_t *file, opt_t *options);
 int debug_options(file_t *file, opt_t *options);
-void draw_color_bar(tw_win_t *win, int line, opt_t *options);
+void draw_color_bar(tww_win_t *win, int line, opt_t *options);
 int screen_options(opt_t *options);
 int misc_options(opt_t *options);
 void get_borders(opt_t *options, bord_t *borders);
@@ -286,8 +286,8 @@ void win_resize(void);
 void setup_resize(file_t file[], int *aw, opt_t *options, buff_t *cut_buff);
 /* search_m.c */
 int search_menu(file_t *file, char *string, opt_t *options, buff_t *cut_buff, twt_event_t *event);
-void display_case_sens(tw_win_t *search_pop, opt_t *options);
-void display_search_direction(tw_win_t *search_pop, opt_t *options);
+void display_case_sens(tww_win_t *search_pop, opt_t *options);
+void display_search_direction(tww_win_t *search_pop, opt_t *options);
 void find_string(file_t *file, char *string, opt_t *options, buff_t *cut_buff);
 void replace_string(file_t *file, char *string, opt_t *options, buff_t *cut_buff, int resume_old_search);
 int move_search(file_t *file, char *string, opt_t *options, buff_t *cut_buff, int start_line, int start_col, int visible_lines);
@@ -297,7 +297,7 @@ int search_backward(file_t *file, char *string, opt_t *options, int start_line, 
 char *get_x11_include(void);
 void grep_headers(file_t *file, opt_t *options);
 void search_libs(file_t *file, opt_t *options);
-void set_popup_color(tw_win_t *win, opt_t *options);
+void set_popup_color(tww_win_t *win, opt_t *options);
 int set_search(char *search_string, buff_t *cut_buff, size_t str_max);
 int wsmemcmp(char *buff, char *str);
 int wsmemicmp(char *buff, char *str);
@@ -325,7 +325,7 @@ int synhigh_load_opts(char *filename, lang_t *lang);
 int synhigh_add_pattern(pattern_t *patterns[], char *re, int fg, int bg, int modes);
 int synhigh_save_opts(char *lang_dir, lang_t *lang);
 int synhigh_compile_pattern(pattern_t *pattern);
-void draw_modes_bar(tw_win_t *win, int line, int col);
+void draw_modes_bar(tww_win_t *win, int line, int col);
 int synhigh_options(file_t *file, opt_t *options, buff_t *cut_buff);
 void synhigh_free_patterns(pattern_t *patterns[]);
 void update_lines(file_t *file, opt_t *options, buff_t *cut_buff, size_t first, size_t last);
@@ -341,7 +341,7 @@ void stat_mesg(char *mesg);
 void global_wins(opt_t *options);
 void draw_menu_bar(opt_t *options);
 void draw_status_bar(opt_t *options);
-tw_win_t *panel_win(int rows, int cols, int start_row, int start_col, opt_t *options);
-tw_win_t *centered_panel_win(int rows, int cols, opt_t *options);
+tww_win_t *panel_win(int rows, int cols, int start_row, int start_col, opt_t *options);
+tww_win_t *centered_panel_win(int rows, int cols, opt_t *options);
 int panel_get_string(file_t *file, opt_t *options, size_t len, const char *prompt, const char *help, twc_str_t string_type, char *string);
 

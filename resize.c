@@ -38,7 +38,7 @@ file_t          *File;
 int             *Aw;
 opt_t           *Options;
 buff_t          *Cut_buff;
-tw_win_t           *File_list;
+tww_win_t           *File_list;
 extern int      Shelled_out;
 int             Resized = 0;
 
@@ -46,7 +46,7 @@ void
 win_resize (void)
 
 {
-    extern tw_win_t    *Swin, *Bar_win;
+    extern tww_win_t    *Swin, *Bar_win;
     extern twt_term_t   *Terminal;
     static volatile int  too_small = 0;
     int             c, min_lines=24, min_cols=80;
@@ -77,7 +77,7 @@ win_resize (void)
     
     /* Reopen terminal in resized window */
     twi_del_image(&Terminal->image,0);
-    resize_terminal(Terminal);
+    twt_resize_terminal(Terminal);
 
     /* Check screen size */
     if ( File_list != NULL )

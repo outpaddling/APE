@@ -383,8 +383,8 @@ gotoline (file_t *file, opt_t *options, buff_t *cut_buff)
 {
     int     status;
     long    linenum = 0;
-    tw_win_t   *win;
-    tw_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t   *win;
+    twp_panel_t panel = TWP_PANEL_INIT;
 
     win = centered_panel_win(7, 65, options);
     twp_init_long(&panel, 2, 3, 0, file->total_lines,

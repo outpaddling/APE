@@ -64,7 +64,7 @@ notify (void)
 
 {
     int     pid, status;
-    extern tw_win_t    *Swin;
+    extern tww_win_t    *Swin;
 
     pid = wait(&status);
     if (pid == Pid)

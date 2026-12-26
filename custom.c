@@ -45,10 +45,10 @@ int     custom_menu(file_t files[],
 
 {
     extern twt_term_t   *Terminal;
-    extern tw_win_t    *Swin;
+    extern tww_win_t    *Swin;
     static int ch, item_count;
     int     c, ch2, start_row = 1, skip;
-    tw_win_t  *custom_pop;
+    tww_win_t  *custom_pop;
     char    *pos, *ok_button[2] = OK_BUTTON;
     static char *custom_text[MAX_CUSTOM_ITEMS + FIXED_CUSTOM_ITEMS + 1] = {
 					".Unix shell prompt (F10)",
@@ -168,7 +168,7 @@ int     custom_menu(file_t files[],
 int     run_unix(file_t files[], int aw, opt_t *options)
 
 {
-    extern tw_win_t    *Swin;
+    extern tww_win_t    *Swin;
     static char    cmd[APE_CMD_MAX+1] = "";
     int     status;
     
@@ -264,8 +264,8 @@ int     edit_item(cust_t menu_items[],
 
 {
     extern twt_term_t   *Terminal;
-    tw_win_t  *win;
-    tw_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t  *win;
+    twp_panel_t panel = TWP_PANEL_INIT;
     static char *execution_modes[] = {"Foreground", "Background", NULL}, *echo_options[] = {"Yes", "No", NULL}, echo[YES_NO_LEN + 1];
     int     no_hot_key=0, key_taken = 0, status;
     char   *key, *ok_button[2] = OK_BUTTON;
@@ -474,7 +474,7 @@ void    expand_command(char *source_file, char *executable,
 		       char *command, char *expanded, size_t maxlen)
 
 {
-    extern tw_win_t    *Swin;
+    extern tww_win_t    *Swin;
     char    base[APE_PATH_MAX + 1], input[APE_CMD_MAX + 1], *p, *temp = expanded;
 
     while ( (*command != '\0') && (temp - expanded < maxlen) )

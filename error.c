@@ -327,7 +327,7 @@ int     display_error(file_t *file, size_t line, char *msg, opt_t *options)
     //stat_mesg(msg);
     
     /* New format using error window */
-    static tw_win_t   *win = NULL, *text_win;
+    static tww_win_t   *win = NULL, *text_win;
     static char *buttons[] = {"[ Next ]", "[ Quit ]", NULL};
     int     c;
     

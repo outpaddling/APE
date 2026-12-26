@@ -265,10 +265,10 @@ typedef struct
 typedef struct
 {
     /* Window info */
-    tw_win_t   *window;        /* Outer window boundary */
-    tw_win_t   *text;          /* Writable area of window */
-    tw_win_t   *vscroll_bar;
-    tw_win_t   *hscroll_bar;
+    tww_win_t   *window;        /* Outer window boundary */
+    tww_win_t   *text;          /* Writable area of window */
+    tww_win_t   *vscroll_bar;
+    tww_win_t   *hscroll_bar;
 
     /* Buffer manipulation info */
     line_t  *line;

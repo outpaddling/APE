@@ -474,7 +474,7 @@ synhigh_compile_pattern (pattern_t *pattern)
 
 
 void 
-draw_modes_bar (tw_win_t *win, int line, int col)
+draw_modes_bar (tww_win_t *win, int line, int col)
 
 {
     int     mode, save_modes = TWW_CUR_MODES (win), save_fg = TWW_CUR_FOREGROUND (win),
@@ -500,8 +500,8 @@ synhigh_options (file_t *file, opt_t *options, buff_t *cut_buff)
 
 {
     extern twt_term_t *Terminal;
-    tw_panel_t panel = TWP_PANEL_INIT;
-    tw_win_t  *win;
+    twp_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t  *win;
     int     status, c, line, save, max_colors = TWT_MAX_COLORS (Terminal),
             fg[MAX_PATTERNS], bg[MAX_PATTERNS], modes[MAX_PATTERNS];
     char    str[MAX_PATTERNS][MAX_RE + 1];

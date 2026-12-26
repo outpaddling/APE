@@ -52,10 +52,10 @@ file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, twt_ev
 
 {
     extern twt_term_t   *Terminal;
-    //extern tw_win_t    *File_list;
+    //extern tww_win_t    *File_list;
     //char    path_name[APE_PATH_MAX + 1] = "";
     int     ch, af, cancel, start_row = 1;
-    tw_win_t  *file_pop;
+    tww_win_t  *file_pop;
     static char *file_text[] = {".New",".Open file",//"Open .Encrypted file",
                                 ".Close", ".Save (Ctrl+s)",
                                 "Save .As", //"Save Encr.Ypted",
@@ -170,7 +170,7 @@ file_menu (file_t files[], int *af_ptr, opt_t *options, buff_t *cut_buff, twt_ev
 int     load_new_file(int ch, file_t files[], opt_t *options, unsigned int flags)
 
 {
-    extern tw_win_t    *File_list;
+    extern tww_win_t    *File_list;
     extern twt_term_t   *Terminal;
     char    path_name[APE_PATH_MAX + 1] = "", *pn, *button[2] = OK_BUTTON,
             *message = "Sorry, can't open any more files.";
@@ -876,8 +876,8 @@ int     read_line(char string[], FILE *fp, file_t *file, opt_t *options)
 int     save_file(file_t *file, opt_t   *options)
 
 {
-    tw_win_t   *win = NULL;
-    tw_panel_t panel = TWP_PANEL_INIT;
+    tww_win_t   *win = NULL;
+    twp_panel_t panel = TWP_PANEL_INIT;
     int     l = 0, nbytes = 0, lines, status, match;
     FILE   *fp;
     char    pipe[APE_PATH_MAX + 1],
